@@ -1,0 +1,105 @@
+{
+  "title": "A股纸面模拟账户",
+  "owner": "Edward Zhang / Vivy",
+  "currency": "CNY",
+  "created_at": "2026-11-05T17:40:00+08:00",
+  "updated_at": "2026-11-06T16:12:00+08:00",
+  "review_target": "约一个月后复盘（约2026-12-05）",
+  "rules": {
+    "initial_cash": 20000.0,
+    "markets": [
+      "上证A股",
+      "深圳A股",
+      "A股场内ETF"
+    ],
+    "lot_size": "通常100股整数倍",
+    "settlement": "T+1（当日买入次日可卖）",
+    "fees": {
+      "commission": "双边各0.025%，单笔最低5元",
+      "stamp_tax_sell": "卖出印花税0.05%（ETF通常免印花税，卖个股时计入）",
+      "transfer_fee": "可忽略或按0.001%"
+    },
+    "paper_only": true
+  },
+  "market_snapshot": {
+    "date": "2026-11-06",
+    "shanghai_composite": {
+      "close": 3649.18,
+      "chg_pct": -1.1
+    },
+    "shenzhen_component": {
+      "close": 11175.78,
+      "chg_pct": -2.57
+    },
+    "chinext": {
+      "close": 2465.23,
+      "chg_pct": -3.96
+    },
+    "star50": {
+      "close": 1253.2,
+      "chg_pct": -2.6
+    },
+    "turnover_yi": null,
+    "note": "成长/科创承压；两市量能未在此接口可靠给出",
+    "hot_sectors": [],
+    "weak_sectors": [
+      "科创成长",
+      "创业板",
+      "贵金属跟跌"
+    ],
+    "sources": [
+      "tencent:qt.gtimg.cn 收盘快照 2026-11-06"
+    ]
+  },
+  "strategy": {
+    "style": "防守锁现金，周末观望非农",
+    "summary": "今日已清科创50与紫金；收盘仅留通威一腿，现金约七成。隔夜美国非农未出，周末不加仓。",
+    "risks": [
+      "隔夜美国非农扰动风险偏好",
+      "通威仍属成长链，板块共振时可砍",
+      "现金占比高，错过反弹机会",
+      "小账户最低佣金5元摩擦偏高"
+    ]
+  },
+  "cash": 13346.2,
+  "holdings_market_value": 6125.0,
+  "total_assets": 19471.2,
+  "pnl_vs_initial": -528.8,
+  "pnl_pct_vs_initial": -2.64,
+  "positions": [
+    {
+      "code": "600438",
+      "name": "通威股份",
+      "market": "上证A股",
+      "shares": 500,
+      "avg_cost": 12.39,
+      "cost_basis": 6195.0,
+      "cost_with_fees": 6200.0,
+      "last_price": 12.25,
+      "market_value": 6125.0,
+      "price_source": "tencent:qt.gtimg.cn",
+      "price_asof": "2026-11-06 15:00 收盘 Asia/Shanghai (tencent qt.gtimg.cn)",
+      "buy_date": "2026-11-05",
+      "tradable_from": "2026-11-06"
+    }
+  ],
+  "canvas": {
+    "url": "https://cursor.com/canvas/store-7d09e07a-b35c-408c-a6c1-c32c319e5b12/3b13245f-815e-42b4-9aa5-ce66e3a558af",
+    "canvas_id": "3b13245f-815e-42b4-9aa5-ce66e3a558af",
+    "title": "A股纸面模拟账户追踪"
+  },
+  "ledger_paths": {
+    "account": "/workspace/ashare-sim/account.json",
+    "trades": "/workspace/ashare-sim/trades.jsonl",
+    "notes": "/workspace/ashare-sim/notes.md"
+  },
+  "last_trade": {
+    "id": "T005",
+    "side": "sell",
+    "code": "601899",
+    "shares": 200,
+    "price": 28.03,
+    "net_proceeds": 5598.2,
+    "time": "2026-11-06T13:21:12+08:00"
+  }
+}
