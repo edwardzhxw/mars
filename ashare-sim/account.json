@@ -3,7 +3,7 @@
   "owner": "Edward Zhang / Vivy",
   "currency": "CNY",
   "created_at": "2026-11-05T17:40:00+08:00",
-  "updated_at": "2026-11-09T13:22:32+08:00",
+  "updated_at": "2026-11-09T16:06:00+08:00",
   "review_target": "约一个月后复盘（约2026-12-05）",
   "rules": {
     "initial_cash": 20000.0,
@@ -23,18 +23,14 @@
   },
   "market_snapshot": {
     "date": "2026-11-09",
-    "note": "盘中盯市：通威12.0（−2.04%）；上午上证/深成指曾收涨，通威跑输。完整收盘快照待15:00后更新。",
-    "intraday_ref": {
-      "shanghai_am": "10:08 3677.27 +0.77%（人工/公开行情）",
-      "shenzhen_am": "10:08 11292.90 +1.05%（人工/公开行情）"
-    },
+    "note": "收盘：通威12.03（−1.80%，高12.55低11.95）；上证3660.79（+0.32%），深成指11145.49（−0.27%），创业板2458.56（−0.27%）。通威跑输上证。",
     "sources": [
-      "tencent:qt.gtimg.cn 2026-11-09T13:22:28+08:00"
+      "tencent:qt.gtimg.cn 2026-11-09T16:05:19+08:00"
     ]
   },
   "strategy": {
     "style": "防守锁现金，通威单腿+约七成现金",
-    "summary": "通威单腿+约69%现金；止损~11.77、止盈参考~13.38；不加高beta算力/光模块/存储/科创。",
+    "summary": "通威减至200股守~11.77止损，现金约88%；PPI上游涨价挤压中游、光伏跑输大盘。不加高beta，等风格与盈利确认的新主线再用现金。",
     "risks": [
       "通威相对大盘弱势（盘中跑输），需在11.77前评估是否减仓",
       "外盘偏弱（纳指期货约−0.5%~−0.8%）压制风险偏好",
@@ -42,24 +38,24 @@
       "小账户最低佣金5元摩擦偏高"
     ]
   },
-  "cash": 13346.2,
-  "holdings_market_value": 6000.0,
-  "total_assets": 19346.2,
-  "pnl_vs_initial": -653.8,
-  "pnl_pct_vs_initial": -3.269,
+  "cash": 16933.4,
+  "holdings_market_value": 2406.0,
+  "total_assets": 19339.4,
+  "pnl_vs_initial": -660.6,
+  "pnl_pct_vs_initial": -3.3,
   "positions": [
     {
       "code": "600438",
       "name": "通威股份",
       "market": "上证A股",
-      "shares": 500,
+      "shares": 200,
       "avg_cost": 12.39,
-      "cost_basis": 6195.0,
-      "cost_with_fees": 6200.0,
-      "last_price": 12.0,
-      "market_value": 6000.0,
+      "cost_basis": 2478.0,
+      "cost_with_fees": 2480.0,
+      "last_price": 12.03,
+      "market_value": 2406.0,
       "price_source": "tencent:qt.gtimg.cn",
-      "price_asof": "2026-11-09 13:22:28 Asia/Shanghai (tencent qt.gtimg.cn continuous auction)",
+      "price_asof": "2026-11-09 16:05:19 收盘 Asia/Shanghai (tencent qt.gtimg.cn)",
       "buy_date": "2026-11-05",
       "tradable_from": "2026-11-06"
     }
@@ -75,12 +71,12 @@
     "notes": "/workspace/ashare-sim/notes.md"
   },
   "last_trade": {
-    "id": "T005",
+    "id": "T006",
     "side": "sell",
-    "code": "601899",
-    "shares": 200,
-    "price": 28.03,
-    "net_proceeds": 5598.2,
-    "time": "2026-11-06T13:21:12+08:00"
+    "code": "600438",
+    "shares": 300,
+    "price": 11.98,
+    "net_proceeds": 3587.2,
+    "time": "2026-11-09T14:12:52+08:00"
   }
 }
