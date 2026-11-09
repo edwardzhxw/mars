@@ -3,7 +3,7 @@
   "owner": "Edward Zhang / Vivy",
   "currency": "CNY",
   "created_at": "2026-11-05T17:40:00+08:00",
-  "updated_at": "2026-11-07T08:15:00+08:00",
+  "updated_at": "2026-11-09T13:22:32+08:00",
   "review_target": "约一个月后复盘（约2026-12-05）",
   "rules": {
     "initial_cash": 20000.0,
@@ -22,52 +22,31 @@
     "paper_only": true
   },
   "market_snapshot": {
-    "date": "2026-11-06",
-    "shanghai_composite": {
-      "close": 3649.18,
-      "chg_pct": -1.1
+    "date": "2026-11-09",
+    "note": "盘中盯市：通威12.0（−2.04%）；上午上证/深成指曾收涨，通威跑输。完整收盘快照待15:00后更新。",
+    "intraday_ref": {
+      "shanghai_am": "10:08 3677.27 +0.77%（人工/公开行情）",
+      "shenzhen_am": "10:08 11292.90 +1.05%（人工/公开行情）"
     },
-    "shenzhen_component": {
-      "close": 11175.78,
-      "chg_pct": -2.57
-    },
-    "chinext": {
-      "close": 2465.23,
-      "chg_pct": -3.96
-    },
-    "star50": {
-      "close": 1253.2,
-      "chg_pct": -2.6
-    },
-    "turnover_yi": null,
-    "note": "成长/科创承压；两市量能未在此接口可靠给出",
-    "hot_sectors": [],
-    "weak_sectors": [
-      "科创成长",
-      "创业板",
-      "贵金属跟跌"
-    ],
     "sources": [
-      "tencent:qt.gtimg.cn 收盘快照 2026-11-06"
+      "tencent:qt.gtimg.cn 2026-11-09T13:22:28+08:00"
     ]
   },
   "strategy": {
-    "style": "防守锁现金，非农后继续控beta",
-    "summary": "强非农后12月加息押注升至约八成；维持通威单腿+约七成现金。周一不追算力反抽，通威仍按~11.77止损带；电力/光伏叙事仅参考、不加仓等量价确认。",
+    "style": "防守锁现金，通威单腿+约七成现金",
+    "summary": "通威单腿+约69%现金；止损~11.77、止盈参考~13.38；不加高beta算力/光模块/存储/科创。",
     "risks": [
-      "强非农→加息定价升温，成长链波动率仍高",
-      "隔夜芯片反抽或诱使周一追高开，易成假突破",
-      "通威仍属成长/光伏链，板块共振时可砍",
+      "通威相对大盘弱势（盘中跑输），需在11.77前评估是否减仓",
+      "外盘偏弱（纳指期货约−0.5%~−0.8%）压制风险偏好",
       "现金占比高，错过反弹机会",
-      "下周美CPI、地缘油价、CTA卖压未尽",
       "小账户最低佣金5元摩擦偏高"
     ]
   },
   "cash": 13346.2,
-  "holdings_market_value": 6125.0,
-  "total_assets": 19471.2,
-  "pnl_vs_initial": -528.8,
-  "pnl_pct_vs_initial": -2.64,
+  "holdings_market_value": 6000.0,
+  "total_assets": 19346.2,
+  "pnl_vs_initial": -653.8,
+  "pnl_pct_vs_initial": -3.269,
   "positions": [
     {
       "code": "600438",
@@ -77,10 +56,10 @@
       "avg_cost": 12.39,
       "cost_basis": 6195.0,
       "cost_with_fees": 6200.0,
-      "last_price": 12.25,
-      "market_value": 6125.0,
+      "last_price": 12.0,
+      "market_value": 6000.0,
       "price_source": "tencent:qt.gtimg.cn",
-      "price_asof": "2026-11-06 15:00 收盘 Asia/Shanghai (tencent qt.gtimg.cn)",
+      "price_asof": "2026-11-09 13:22:28 Asia/Shanghai (tencent qt.gtimg.cn continuous auction)",
       "buy_date": "2026-11-05",
       "tradable_from": "2026-11-06"
     }
