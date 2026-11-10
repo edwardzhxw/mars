@@ -61,8 +61,28 @@
 - @TeddyVallee：中国 M1/信贷与全球 PMI 的领先关系。https://threadreaderapp.com/thread/1121393242417913861.html
 - @macrotradecn（杰克船长）关于 A 股对外部变量过度敏感的反讽帖，提醒不要把一切外部噪音都当信号。https://twiscan.com/zh_CN/x/macrotradecn/2108550018840039889
 
+## 三-补、2026-11-10 两轮验证时新增的方法论来源
+
+- Gibbs & Candès (2021), Adaptive Conformal Inference Under Distribution Shift. https://arxiv.org/html/2106.00170v3
+- Zaffran et al. (2022), Adaptive Conformal Predictions for Time Series (AgACI). https://proceedings.mlr.press/v162/zaffran22a.html
+- tsbootstrap：时间序列保形区间（ACI / NexCP）教程。https://tsbootstrap.readthedocs.io/en/latest/tutorials/adaptive_drift_aci_nexcp.html
+- Quantpedia (2026-10-14), Does More History Help? A Market-Regime HMM and the Trouble with Out-of-Sample Evaluation. https://quantpedia.com/does-more-history-help-a-market-regime-hmm-and-the-trouble-with-out-of-sample-evaluation/
+- Goyal, Welch & Zafirov (2024), A Comprehensive 2022 Look at the Empirical Performance of Equity Premium Prediction, RFS. https://academic.oup.com/rfs/article/37/11/3490/7749383
+- Lin, Wu, Zhou & Zhu (2025), Equity Risk Premium Predictability: Return Decomposition and Forecast Combination. https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5497858
+- Yang, Wu, Kuo & Ma (2026), Forecasting Chinese equity premium: A dimensionality reduction combination approach, JEDC. https://ideas.repec.org/a/eee/dyncon/v186y2026ics0165188926000540.html
+- Ma & Cao (2023), The Chinese equity premium predictability: Evidence from a long historical data. https://ideas.repec.org/a/eee/finlet/v53y2023ics1544612323000429.html
+- 动态模型平均综述（J. Econ. Surveys）。https://doi.org/10.1111/joes.12410
+- Buncic (2025), Simplified: A Closer Look at the Virtue of Complexity in Return Prediction. https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5239006
+- (Mis)Understanding Benign Overfitting in Equity Return Prediction. https://arxiv.org/html/2608.23761
+- 广发宏观：股债性价比择时的宏观改进。https://m.hibor.com.cn/wap_detail.aspx?id=e9b70934e248dfd7a51ec7bccab4f4b5
+- 借鉴历史看风险溢价极值时的胜率。https://pdf.dfcfw.com/pdf/H3_AP202310121601268328_1.pdf
+- 天风：A 股动静框架之静态指标。https://pdf.dfcfw.com/pdf/H3_AP202502031642741259_1.pdf
+- 华泰金工：A 股多维择时框架（2025）。https://finance.sina.com.cn/roll/2025-05-31/doc-ineynauf4664903.shtml
+- 华西：货币信用环境如何驱动权益行情。https://www.fxbaogao.com/detail/4472982
+- X 线索（只作线索，已回到原文核对）：@quantpedia https://x.com/quantpedia/status/2110290912932667854 ；@predict_addict https://x.com/predict_addict/status/2022725171367329851 ；@texttoquant https://x.com/texttoquant/status/2119792793883209879
+
 ## 四、每月方法论检索清单
 
-- 关键词：A 股择时 新框架、ERP 修正、信用脉冲 中国、库存周期 2026、regime switching China equity、forecast combination equity premium、superforecasting finance。
+- 关键词：A 股择时 新框架、ERP 修正、信用脉冲 中国、库存周期 2026、regime switching China equity、forecast combination equity premium、superforecasting finance、conformal prediction finance、HMM market regime out-of-sample。
 - 渠道：Google、X、SSRN/知网、券商金工与策略报告。
 - 候选方法写入 `lessons/errors-and-fixes.md` 的观察项，通过验证门槛才进入模型。

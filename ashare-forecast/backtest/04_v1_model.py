@@ -21,7 +21,8 @@ def stable_select(tr, facs, y, win, min_ic=.03):
         if all(np.sign(s) == np.sign(ic) for s in subs): sel.append((f, np.sign(ic), x[f].mean(), x[f].std()))
     return sel
 
-def run(df, facs, y, start, gap, win, k=20, min_train=150):
+def run(df, facs, y, start, gap, win, k=20, min_train=150, band=.03):
+    # v1.1 修正：三分类阈值 band 由调用方传入（v1 在此处写死 ±3%，导致 5 日层与 3 个月层的三分类训练标签与评分口径不一致）
     rec = []
     for i, t in enumerate(df.index):
         if t < start: continue
@@ -38,10 +39,10 @@ def run(df, facs, y, start, gap, win, k=20, min_train=150):
             q = ctr.quantile([1 / 3, 2 / 3]).values
             m = (ctr < q[0]) if c < q[0] else ((ctr > q[1]) if c > q[1] else ((ctr >= q[0]) & (ctr <= q[1])))
             p = (up[m].sum() + k * base) / (m.sum() + k)
-            y3 = np.where(yt > .03, 2, np.where(yt < -.03, 0, 1)); clim = np.bincount(y3, minlength=3) / len(y3)
+            y3 = np.where(yt > band, 2, np.where(yt < -band, 0, 1)); clim = np.bincount(y3, minlength=3) / len(y3)
             p3 = (np.bincount(y3[m.values], minlength=3) + k * clim) / (m.sum() + k)
         else:
-            p = base; y3 = np.where(yt > .03, 2, np.where(yt < -.03, 0, 1)); clim = np.bincount(y3, minlength=3) / len(y3); p3 = clim
+            p = base; y3 = np.where(yt > band, 2, np.where(yt < -band, 0, 1)); clim = np.bincount(y3, minlength=3) / len(y3); p3 = clim
         rec.append({'t': t, 'comp': c, 'nsel': len(sel), 'sel': '|'.join(f for f, *_ in sel), 'p_up': p, 'base': base,
                     'p_dn3': p3[0], 'p_flat3': p3[1], 'p_up3': p3[2], 'c_dn3': clim[0], 'c_flat3': clim[1], 'c_up3': clim[2], 'y': df.at[t, y]})
     return pd.DataFrame(rec).set_index('t').dropna(subset=['y'])
@@ -73,7 +74,7 @@ rd.to_csv(f'{R}/v1_daily_oos.csv')
 rv = run(w, ['dy_spread_pct', 'erp_pct', 'pe_pct'], 'fwd20', pd.Timestamp('2013-01-01'), gap=4, win=156, min_train=300)
 # 5日（周度预测）
 w5 = d[d.index >= '2005-01-01'].iloc[::5].copy()
-r5 = run(w5, DF, 'fwd5', pd.Timestamp('2013-01-01'), gap=1, win=156, min_train=300)
+r5 = run(w5, DF, 'fwd5', pd.Timestamp('2013-01-01'), gap=1, win=156, min_train=300, band=.015)
 # ---- 月度宏观层 ----
 Mm = M.copy()
 LAG = ['m1', 'm1_chg3', 'm1m2', 'm1m2_chg3', 'm2', 'credit_imp', 'credit_imp_chg3', 'ppi', 'ppi_chg3', 'cpi', 'cpi_chg3', 'ppi_cpi', 'ip']
@@ -83,7 +84,7 @@ MF = ['m1', 'm1_chg3', 'm1m2', 'm1m2_chg3', 'm2', 'credit_imp_chg3', 'pmi', 'pmi
 dd = d['dy_spread_pct'].resample('ME').last(); dd.index = dd.index.to_period('M'); Mm['dy_spread_pct'] = dd
 Mm = Mm.loc['2008-01':]
 rm1 = run(Mm, MF + ['dy_spread_pct'], 'fwd1m', pd.Period('2014-01', 'M'), gap=1, win=24, min_train=60, k=10)
-rm3 = run(Mm, MF + ['dy_spread_pct'], 'fwd3m', pd.Period('2014-01', 'M'), gap=3, win=24, min_train=60, k=10)
+rm3 = run(Mm, MF + ['dy_spread_pct'], 'fwd3m', pd.Period('2014-01', 'M'), gap=3, win=24, min_train=60, k=10, band=.06)
 rm1.to_csv(f'{R}/v1_macro_1m_oos.csv'); rm3.to_csv(f'{R}/v1_macro_3m_oos.csv')
 sc = pd.DataFrame([score(rd, '日度层v1(稳定性门槛,20日)'), score(rv, '仅估值层(20日)'), score(r5, '日度层v1(5日)', band=.015),
                    score(rm1, '宏观+估值月度层(1个月)'), score(rm3, '宏观+估值月度层(3个月)', band=.06)])

@@ -7,7 +7,7 @@ def ym(s):
 
 # ---------- 日度行情 ----------
 sh = pd.read_csv(f'{D}/sh_index_daily_em.csv', parse_dates=['date']).set_index('date').sort_index()
-sh = sh[sh.index <= '2026-11-09']            # 11-10 只有半日数据，不用于回测
+sh = sh[sh.index <= '2026-11-10']            # v1.1：11-10 已替换为全日收盘（新浪，3663.72）
 sh = sh[sh.index >= '2002-01-01']
 px = sh['close']; amt = sh['amount']
 d = pd.DataFrame({'close': px, 'amount': amt})
