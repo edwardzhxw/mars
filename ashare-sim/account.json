@@ -3,7 +3,7 @@
   "owner": "Edward Zhang / Vivy",
   "currency": "CNY",
   "created_at": "2026-11-05T17:40:00+08:00",
-  "updated_at": "2026-11-10T16:10:00+08:00",
+  "updated_at": "2026-11-11T15:52:00+08:00",
   "review_target": "约一个月后复盘（约2026-12-05）",
   "rules": {
     "initial_cash": 20000.0,
@@ -22,15 +22,15 @@
     "paper_only": true
   },
   "market_snapshot": {
-    "date": "2026-11-10",
-    "note": "收盘：通威11.97（−0.50%，高12.09低11.81）；圆通18.30（−1.40%，高18.58低18.20）；上证3663.72（+0.08%），深成指11241.54（+0.86%），创业板2494.40（+1.46%），沪深300 4059.11（+0.07%）。沪市成交约6739亿、深市约8309亿。",
+    "date": "2026-11-11",
+    "note": "收盘：圆通18.21（−0.49%，高18.41低18.09）；杭氧25.88（−1.71%）；上证3680.64（+0.46%），深成指11389.74（+1.32%），创业板2572.07（+3.11%），沪深300 4075.71（+0.41%）。沪市成交约7362亿、深市约9401亿。",
     "sources": [
-      "tencent:qt.gtimg.cn 2026-11-10T16:07+08:00"
+      "tencent:qt.gtimg.cn 2026-11-11T15:50+08:00"
     ]
   },
   "strategy": {
-    "style": "圆通主仓+通威小仓+约半仓现金",
-    "summary": "11-10买圆通400股@18.52（止损17.65）；收盘18.30小幅浮亏；通威200守11.77；现金约49%。",
+    "style": "圆通单仓+约62%现金",
+    "summary": "11-11通威止损清仓（T008）；圆通400股收18.21守17.65止损；杭氧未触发不买；现金约62%。",
     "risks": [
       "通威相对大盘弱势（盘中跑输），需在11.77前评估是否减仓",
       "外盘偏弱（纳指期货约−0.5%~−0.8%）压制风险偏好",
@@ -38,27 +38,12 @@
       "小账户最低佣金5元摩擦偏高"
     ]
   },
-  "cash": 9520.4,
-  "holdings_market_value": 9714.0,
-  "total_assets": 19234.4,
-  "pnl_vs_initial": -765.6,
-  "pnl_pct_vs_initial": -3.83,
+  "cash": 11862.23,
+  "holdings_market_value": 7284.0,
+  "total_assets": 19146.23,
+  "pnl_vs_initial": -853.77,
+  "pnl_pct_vs_initial": -4.27,
   "positions": [
-    {
-      "code": "600438",
-      "name": "通威股份",
-      "market": "上证A股",
-      "shares": 200,
-      "avg_cost": 12.39,
-      "cost_basis": 2478.0,
-      "cost_with_fees": 2480.0,
-      "last_price": 11.97,
-      "market_value": 2394.0,
-      "price_source": "tencent:qt.gtimg.cn",
-      "price_asof": "2026-11-10 16:07 Asia/Shanghai 收盘 (tencent qt.gtimg.cn)",
-      "buy_date": "2026-11-05",
-      "tradable_from": "2026-11-06"
-    },
     {
       "code": "600233",
       "name": "圆通速递",
@@ -67,10 +52,10 @@
       "avg_cost": 18.52,
       "cost_basis": 7408.0,
       "cost_with_fees": 7413.0,
-      "last_price": 18.3,
-      "market_value": 7320.0,
+      "last_price": 18.21,
+      "market_value": 7284.0,
       "price_source": "tencent:qt.gtimg.cn",
-      "price_asof": "2026-11-10 16:07 Asia/Shanghai 收盘 (tencent qt.gtimg.cn)",
+      "price_asof": "2026-11-11 15:50 Asia/Shanghai 收盘 (tencent qt.gtimg.cn)",
       "buy_date": "2026-11-10",
       "tradable_from": "2026-11-11",
       "stop": 17.65,
@@ -88,12 +73,12 @@
     "notes": "/workspace/ashare-sim/notes.md"
   },
   "last_trade": {
-    "id": "T007",
-    "side": "buy",
-    "code": "600233",
-    "shares": 400,
-    "price": 18.52,
-    "net_cost": 7413.0,
-    "time": "2026-11-10T10:01:42+08:00"
+    "id": "T008",
+    "side": "sell",
+    "code": "600438",
+    "shares": 200,
+    "price": 11.74,
+    "net_proceeds": 2341.83,
+    "time": "2026-11-11T10:05:24+08:00"
   }
 }
