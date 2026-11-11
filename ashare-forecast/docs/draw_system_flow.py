@@ -18,7 +18,7 @@ def arrow(x1, y1, x2, y2, style='-|>', color='#3C4043', lw=1.6, ls='-', rad=0.0)
     ax.add_patch(FancyArrowPatch((x1, y1), (x2, y2), arrowstyle=style, mutation_scale=16, color=color, lw=lw, linestyle=ls, connectionstyle=f'arc3,rad={rad}'))
 def band(y, label):
     ax.text(0.15, y, label, fontsize=13, fontweight='bold', color='#5F6368', va='center')
-ax.text(W / 2, 25.4, 'A股预测体系 v1.1 · 系统运行流程（输入 → 核实 → 分层分析 → 概率预测 → 输出 → 评分 → 归因 → 修订 → 回到分析层）', ha='center', fontsize=15, fontweight='bold')
+ax.text(W / 2, 25.4, 'A股预测体系 v1.2 · 系统运行流程（输入 → 核实 → 分层分析 → 概率预测 → 输出 → 评分 → 归因 → 修订 → 回到分析层）', ha='center', fontsize=15, fontweight='bold')
 # 1 输入
 band(24.1, '① 多源输入')
 ins = ['官方一手\n统计局/央行/财政部\n证监会/交易所', '国内财经媒体\n财联社/一财/证券时报\n上证报/东财', '海外媒体\n路透/CNBC/彭博/FT', '行情数据\n指数/成交/融资/ETF\nA50/美股/大宗', 'X 公开内容\n交易员/官方账号\n（仅作线索）', '阿基拉补充\n华尔街见闻早午报\n会员文章']
@@ -36,7 +36,7 @@ for x, t in zip(lx, lay): box(x, 18.2, 3.2, 2.0, t, C['ana'], fs=10.5)
 arrow(10.25, 21.0, 10.25, 20.25)
 # 4 概率预测
 band(16.6, '④ 概率预测')
-box(3.0, 15.7, 14.5, 1.9, '概率预测：方向 = 基准率先行 → 分层加权（3 个月用 17 因子等权组合）\n三分类 = 波动率条件分布 + 方向平移 · 区间 = 保形预测（期末 80% / 盘中路径 90%）\n关键假设 · 证伪条件 · 事件层人工调整（±10pct，单列）', C['pred'], fs=11.5, bold=True)
+box(3.0, 15.7, 14.5, 1.9, '概率预测：方向 = 基准率先行 → 分层加权（3 个月用 17 因子等权组合）\n三分类 = 波动率条件分布 + 方向平移；上证在衰退象限改用气候基准\n区间 = 保形预测（期末 80% / 盘中路径 90%）· 证伪条件 · 事件层 ±10pct', C['pred'], fs=11.5, bold=True)
 for x in lx: arrow(x + 1.6, 18.2, 10.25, 17.4)
 # 5 输出
 band(14.1, '⑤ 输出')
@@ -73,6 +73,6 @@ arrow(19.6, 19.2, 19.6, 19.2)
 ax.add_patch(FancyArrowPatch((19.6, 19.2), (19.0, 19.2), arrowstyle='-|>', mutation_scale=18, color='#C5221F', lw=2.2))
 ax.text(19.75, 12.8, '反馈闭环：新版本方法论回到分析层', rotation=90, color='#C5221F', fontsize=12, va='center', ha='left', fontweight='bold')
 ax.text(W / 2, 1.9, '说明：外部信息只是输入，不等于结论；每条预测都必须有概率、区间、证伪条件与结算日，事后用 Brier/命中率/覆盖率打分。', ha='center', fontsize=11.5, color='#3C4043')
-ax.text(W / 2, 1.2, '不构成投资建议 · v1.1 · 2026-11-10', ha='center', fontsize=10.5, color='#5F6368')
+ax.text(W / 2, 1.2, '不构成投资建议 · v1.2 · 2026-11-11', ha='center', fontsize=10.5, color='#5F6368')
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs', 'system-flow.png')
 plt.savefig(out, dpi=110, bbox_inches='tight', facecolor='white'); print(out)

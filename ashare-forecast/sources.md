@@ -81,8 +81,21 @@
 - 华西：货币信用环境如何驱动权益行情。https://www.fxbaogao.com/detail/4472982
 - X 线索（只作线索，已回到原文核对）：@quantpedia https://x.com/quantpedia/status/2110290912932667854 ；@predict_addict https://x.com/predict_addict/status/2022725171367329851 ；@texttoquant https://x.com/texttoquant/status/2119792793883209879
 
+
+### 2026-11-11 检索（v1.2）
+
+- Makridakis, Spiliotis & Michailidis (2025), Avoiding overconfidence: Evidence from the M6 financial competition, International Journal of Forecasting. https://doi.org/10.1016/j.ijforecast.2024.10.001
+- scikit-learn：概率校准（Platt、保序回归、温度缩放）。https://sklearn.org/stable/modules/calibration.html
+- Van der Laan & Alaa (2025), Generalized Venn and Venn-Abers Calibration with Applications in Conformal Prediction, ICML. https://proceedings.mlr.press/v267/van-der-laan25a.html
+- Gustafsson 等 (2026), Well-calibrated probabilities for prediction sets, COPA/PMLR 329. https://proceedings.mlr.press/v329/gustafsson26a.html
+- Oancea, Dynamic Regime-Aware Conformal Calibration for Reliable Economic Forecast Intervals, arXiv:2608.17079. https://arxiv.org/abs/2608.17079
+- 国信证券：A 股日历效应还有效吗？https://cn.investing.com/news/stock-market-news/article-3358161
+- 国家统计局月度数据（工业企业主要经济指标、制造业采购经理指数分项）。https://data.stats.gov.cn ；本仓库经 akshare `macro_china_nbs_nation` 拉取。
+- 库存周期文献：CFA 中期协研究 https://www.cfachina.org/servicesupport/analygarden/jrl/fxszh6/202311/P020231121395046020423.pdf
+- X 线索（只作线索，已用本仓库数据或原文复核）：@predict_addict https://x.com/predict_addict/status/2054226779468923144 ；组条件在线保形 https://x.com/StatsPapers/status/2061728546763014415 ；日历效应讨论 https://x.com/techeconomyana/status/1887697034628767778 https://x.com/BoosKrabs/status/2051609331372834960
+
 ## 四、每月方法论检索清单
 
-- 关键词：A 股择时 新框架、ERP 修正、信用脉冲 中国、库存周期 2026、regime switching China equity、forecast combination equity premium、superforecasting finance、conformal prediction finance、HMM market regime out-of-sample。
+- 关键词：A 股择时 新框架、ERP 修正、信用脉冲 中国、库存周期、日历效应、概率校准、温度缩放、Venn-Abers、regime-aware conformal、forecast combination equity premium。
 - 渠道：Google、X、SSRN/知网、券商金工与策略报告。
 - 候选方法写入 `lessons/errors-and-fixes.md` 的观察项，通过验证门槛才进入模型。
