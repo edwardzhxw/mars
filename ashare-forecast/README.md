@@ -2,7 +2,7 @@
 
 周度到月度的 A 股大势与板块预测体系，按预测误差持续迭代。外部信息只是输入，不等于结论；每条预测都写明概率、区间、证伪条件与结算日，事后打分、归因、修订。**不构成投资建议。**
 
-- 版本：v1.2（2026-11-11，两轮验证后修订；v1.1 为 11-10 晚）
+- 版本：v1.2（2026-11-11 中午两轮验证后修订；同日下午又做三轮复核，模型未改，不升级为 v1.3）
 - Page：https://cursor.com/canvas/store-7d09e07a-b35c-408c-a6c1-c32c319e5b12/fdc7359e-fd89-4880-8dd6-08fbf1b5f7e1
 - 预测对象：上证综指（主）、沪深 300（辅）、上证行业指数（板块映射）
 - 预测期限：1 周（5 个交易日）、1 个月（20 个交易日）、宏观阶段 1–3 个月与 6–12 个月
@@ -19,8 +19,8 @@
 | `methodology/06-index-vs-sector.md` | 指数与板块分开映射 |
 | `methodology/07-scoring-and-error-taxonomy.md` | 校准评分、错误归因分类、修正规则 |
 | `history/macro-episodes.md` | 历史宏观案例复盘与当前类比 |
-| `backtest/` | 数据拉取与回测脚本、`results/*.csv`、`backtest-report.md`；v1.1 验证 `07`–`14` 与 `validation-2026-11-10.md`；v1.2 验证 `15`–`17` 与 `validation-2026-11-11.md` |
-| `predictions/current-forecast.md` | 当前预测（v1.2 规则，数值与 v1.1 相同，基准 2026-11-10 收盘）；v1 版存档 `archive-v1-2026-11-10.md` |
+| `backtest/` | 数据拉取与回测脚本、`results/*.csv`、`backtest-report.md`；v1.1 验证 `07`–`14` 与 `validation-2026-11-10.md`；v1.2 验证 `15`–`17` 与 `validation-2026-11-11.md`；11-11 下午三轮复核 `18`–`20` 与 `validation-2026-11-11-pm.md` |
+| `predictions/current-forecast.md` | 当前预测（v1.2 规则，数值与 v1.1 相同，基准 2026-11-10 收盘；11-11 下午三轮复核后未改）；v1 版存档 `archive-v1-2026-11-10.md` |
 | `predictions/predictions_log.csv` | 预测日志（逐条结算） |
 | `lessons/errors-and-fixes.md` | 已知教训与修正 |
 | `sources.md` | 信息源清单与交叉核实规则 |
@@ -55,7 +55,7 @@ flowchart TD
   R[每月新方法论检索<br/>Google/X/学术/卖方] --> C
   C --> G{验证门槛·两轮<br/>①历史行情样本外+宏观阶段回测<br/>②换方法复核：换标的/起点/bootstrap/剔除因子}
   G -- 通过 --> U[采纳：版本号+1<br/>更新 methodology + CHANGELOG]
-  G -- 未通过或第二轮推翻 --> N[回退为观察项]
+  G -- 未通过或后两轮推翻 --> N[回退为观察项]
   U -. 反馈闭环 .-> L1
   U -. 反馈闭环 .-> L5
 ```
@@ -77,6 +77,9 @@ python backtest/15a_prep_inventory.py  # 清洗统计局库存与 PMI 分项（�
 python backtest/15_round1_v12.py       # v1.2 第一轮（校准/日历/库存）
 python backtest/16_round2_v12.py       # v1.2 第二轮（换标的/bootstrap）
 python backtest/17_forecast_v12.py     # v1.2 当前预测
+python backtest/18_round1_v13.py       # 11-11 下午第一轮（区间/组合新方法）
+python backtest/19_round2_v13.py       # 第二轮（换标的/起点/bootstrap）
+python backtest/20_round3_v13.py       # 第三轮（非重叠/逐年剔除/换块长）
 python docs/draw_system_flow.py         # 重画流程图
 ```
 

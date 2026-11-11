@@ -94,8 +94,23 @@
 - 库存周期文献：CFA 中期协研究 https://www.cfachina.org/servicesupport/analygarden/jrl/fxszh6/202311/P020231121395046020423.pdf
 - X 线索（只作线索，已用本仓库数据或原文复核）：@predict_addict https://x.com/predict_addict/status/2054226779468923144 ；组条件在线保形 https://x.com/StatsPapers/status/2061728546763014415 ；日历效应讨论 https://x.com/techeconomyana/status/1887697034628767778 https://x.com/BoosKrabs/status/2051609331372834960
 
+
+### 2026-11-11 下午检索（v1.2 三轮复核，未升版本）
+
+- Lin & Lin (2025), Asymmetric and Self-Adaptive Conformal Inference for Time-Series Forecasting with Distribution Shift, TAAI. https://www.csie.ntu.edu.tw/~htlin/paper/doc/taai25asaci.pdf
+- Barber, Candès, Ramdas & Tibshirani (2023), Conformal prediction beyond exchangeability, Annals of Statistics. https://doi.org/10.1214/23-aos2276 ；PDF https://www.stat.cmu.edu/~ryantibs/papers/nexcp.pdf
+- Denk & Löffler (2024), Predicting the Equity Premium with Combination Forecasts: A Reappraisal, Review of Asset Pricing Studies. https://doi.org/10.1093/rapstu/raae009
+- Ali & Naz (2025), Out-of-sample equity premium prediction: A voting approach to forecast combination, Annals of Finance. https://doi.org/10.1007/s10436-025-00466-9
+- Cenesizoglu 等 (2025), Out-of-Sample Predictability of the Equity Risk Premium, Mathematics 13(2):257. https://doi.org/10.3390/math13020257 ；PDF https://openaccess.city.ac.uk/id/eprint/34608/8/mathematics-13-00257.pdf
+- Yang, Wu, Kuo & Ma (2026), Forecasting Chinese equity premium: A dimensionality reduction combination approach, Journal of Economic Dynamics and Control 186:105308. https://doi.org/10.1016/j.jedc.2026.105308
+- Ranjan & Gneiting (2010), Combining Probability Forecasts, JRSS-B. https://academic.oup.com/jrsssb/article/72/1/71/7076442
+- Peker & Wilkening (2025), Robust recalibration of aggregate probability forecasts using meta-beliefs, International Journal of Forecasting. https://doi.org/10.1016/j.ijforecast.2024.09.005
+- 中邮证券（2025-08）：市场脉搏——基于隐马尔科夫链与动态调制的量化择时（PMI+信贷脉冲调制；HMM 本身已否定，只测可观测状态部分）。https://pdf.dfcfw.com/pdf/H3_AP202508201731109321_1.pdf
+- 招商证券（2025-08）：A 股趋势与风格定量观察（信贷脉冲、Beta 离散度、交易量能）。https://www.nxny.com/report/view_6047691.html
+- X 线索（只作线索，已用本仓库数据或原文复核）：非对称保形论文转发 https://x.com/mathSTb/status/2018195437191410170 ；@ml4trading 关于 ACI 的介绍 https://x.com/ml4trading/status/2116575937047195898 ；中国信贷脉冲讨论 https://x.com/mmiaosen/status/2032119736407064852
+
 ## 四、每月方法论检索清单
 
-- 关键词：A 股择时 新框架、ERP 修正、信用脉冲 中国、库存周期、日历效应、概率校准、温度缩放、Venn-Abers、regime-aware conformal、forecast combination equity premium。
+- 关键词：A 股择时 新框架、ERP 修正、信用脉冲 中国、库存周期、日历效应、概率校准、温度缩放、Venn-Abers、regime-aware conformal、forecast combination equity premium、NexCP、asymmetric conformal、complete subset regression、voting combination、beta-transformed linear pool。
 - 渠道：Google、X、SSRN/知网、券商金工与策略报告。
 - 候选方法写入 `lessons/errors-and-fixes.md` 的观察项，通过验证门槛才进入模型。
