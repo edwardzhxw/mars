@@ -8,4 +8,5 @@
 
 | 日期（Asia/Shanghai） | 笔记 | 说明 |
 |---|---|---|
-| 2026-11-11 | [2026-11-11-first-session.md](./2026-11-11-first-session.md) | 首次学习：多重检验、回测过拟合、如何检验“战胜市场”的策略 |
+| 2026-11-11 | [2026-11-11-first-session.md](./2026-11-11-first-session.md) | 首次学习：Harvey、Bailey、Damodaran Session 8。当时只能依据公开字幕与论文/讲义做**文本学习**，不能写成已完整观看视频。 |
+| 2026-11-11 | [2026-11-11-implied-erp-video.md](./2026-11-11-implied-erp-video.md) | 替代课程：Damodaran《Valuation Tools Webcast #4: Implied Equity Risk Premiums》，NYU 官方公开 MP4，不是原三条 YouTube。全片内容分析已完成；**1x 完整播放未完成，截至北京时间14:29仅核实到约06:16**。 |
