@@ -35,12 +35,11 @@ AD.loc[(AD['期限'] == '1M') & (AD['机械采纳'] == False) & (~AD['代码'].a
 )
 AD.to_csv(os.path.join(SOUT, 'adoption_final.csv'), index=False)
 
-base = pd.Timestamp('2026-11-12')
+BASE = os.environ.get('BASE', '2026-11-12')
+base = pd.Timestamp(BASE)
 # 结算日：11-12 之后第 5 / 第 20 个工作日（2026 年 11–12 月无法定节假日）
 bdays = pd.bdate_range(base + pd.Timedelta(days=1), periods=25, freq='B')
 settle = {'1W': bdays[4], '1M': bdays[19]}  # 2026-11-19 / 2026-12-10
-assert str(settle['1W'].date()) == '2026-11-19'
-assert str(settle['1M'].date()) == '2026-12-10'
 
 rows = []
 detail = {}
@@ -50,7 +49,7 @@ for code, name in SW_L1:
     if d.empty or d.index[-1] != base:
         # 仍尝试用该行业最后可用收盘，并标注
         last = d.index[-1] if len(d) else None
-        print('WARN missing 11-12', name, last)
+        print('WARN missing base', name, last)
     min_cal = MIN_CAL_SHORT if code in SHORT_2021 else MIN_CAL
     recs = {'name': name, 'code': code, 'base': str(d.index[-1].date()),
             'base_close': float(d['close'].iloc[-1]), 'short': code in SHORT_2021}
@@ -111,9 +110,9 @@ for name in detail:
 
 out = {
     '版本': '行业层 v1.0（依附指数层 v1.2，不改变指数预测）',
-    '基准日': '2026-11-12',
-    '结算日': {'1W': '2026-11-19', '1M': '2026-12-10'},
-    '数据截止': '申万一级日线至 2026-11-12（akshare.index_hist_sw）；11-13 当日未收盘，不纳入',
+    '基准日': BASE,
+    '结算日': {'1W': str(settle['1W'].date()), '1M': str(settle['1M'].date())},
+    '数据截止': f'申万一级日线至 {BASE}（akshare.index_hist_sw）',
     '可观测宏观阶段(上月)': {'clock': clk, 'mc': mc},
     '方法': {
         '三分类阈值': '固定：1周±1.5%，1月±3%（自适应±0.5σ已回测，未采纳）',

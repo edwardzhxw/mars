@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 行业层 · 2026-11-13 周五收盘 · 第二期预测与实盘跟踪（模型未改）
+
+- 新增 `backtest/results/sector/live-tracking/`（README、ledger.csv 表头、P1 中期快照）。P1（11-12→11-19）未到期，未计 Brier。
+- 用 11-13 收盘生成 P2（结算 1 周 11-20、1 月 12-11），`predictions/sector-current.md` 更新；P1 原文件归档到 `backtest/results/sector/periods/2026-11-12/`，P2 副本在 `periods/2026-11-13/`。
+- `21_fetch_sw_l1.py` 改为读取环境变量 CUTOFF，`25_sector_forecast.py` 改为读取 BASE 并自动推算结算日；采纳名单与方法不变。
+- 11-13 申万日线接口当时未入库，用申万官网实时行情收盘后快照补入；上证 11-13 由新浪行情补入（东方财富接口被限流）。
+- 周报：`monitoring/2026-11-13-weekly-report.md`。
+
 ## 行业层 v1.0 · 2026-11-13 · 三轮验证后新增（指数层 v1.2 不变）
 
 触发：Edward 要求板块预测也采用与指数相同的做法（概率、区间、回测验证）。报告：`backtest/sector-validation-2026-11-13.md`，方法：`methodology/08-sector-forecast.md`，当前预测：`predictions/sector-current.md`（基准 2026-11-12）。

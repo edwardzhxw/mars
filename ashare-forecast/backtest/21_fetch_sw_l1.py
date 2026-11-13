@@ -6,6 +6,7 @@
 import os, time, json, traceback
 import pandas as pd
 import akshare as ak
+CUTOFF = os.environ.get('CUTOFF', '2026-11-12')
 
 B = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(B, '..', 'data', 'sw_l1')
@@ -59,7 +60,7 @@ for code, name in SW_L1:
         df['date'] = pd.to_datetime(df['date'])
         df = df.sort_values('date').drop_duplicates('date')
         # 11-13 若为未收盘的不完整 bar，不纳入；本任务以 11-12 为最新完整收盘
-        df = df[df['date'] <= '2026-11-12']
+        df = df[df['date'] <= CUTOFF]
         path = os.path.join(OUT, f'{code}.csv')
         df.to_csv(path, index=False)
         rec.update(status='ok', rows=len(df),
@@ -82,7 +83,7 @@ try:
     sh = retry(lambda: ak.stock_zh_index_daily_em(symbol='sh000001'))
     sh['date'] = pd.to_datetime(sh['date'])
     sh = sh.sort_values('date')
-    sh = sh[sh['date'] <= '2026-11-12']
+    sh = sh[sh['date'] <= CUTOFF]
     sh.to_csv(os.path.join(OUT, 'sh000001.csv'), index=False)
     sh_rec.update(status='ok', rows=len(sh),
                   start=str(sh['date'].min().date()),
@@ -100,7 +101,7 @@ cov.to_csv(os.path.join(OUT, 'coverage.csv'), index=False)
 meta = {
     'fetched_at': pd.Timestamp.now(tz='Asia/Shanghai').isoformat(),
     'source': 'akshare.index_hist_sw -> swsresearch.com; sh000001=stock_zh_index_daily_em',
-    'cutoff': '2026-11-12',
+    'cutoff': CUTOFF,
     'n_ok': int((cov['status'] == 'ok').sum()),
     'n_fail': int((cov['status'] != 'ok').sum()),
     'realtime_ok': rt_ok,
