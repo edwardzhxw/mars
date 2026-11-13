@@ -1,0 +1,9 @@
+{
+ "fetched_at": "2026-11-13T13:38:04.729377+08:00",
+ "source": "akshare.index_hist_sw -> swsresearch.com; sh000001=stock_zh_index_daily_em",
+ "cutoff": "2026-11-12",
+ "n_ok": 31,
+ "n_fail": 1,
+ "realtime_ok": true,
+ "realtime_note": "n=31"
+}

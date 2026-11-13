@@ -2,7 +2,7 @@
 
 周度到月度的 A 股大势与板块预测体系，按预测误差持续迭代。外部信息只是输入，不等于结论；每条预测都写明概率、区间、证伪条件与结算日，事后打分、归因、修订。**不构成投资建议。**
 
-- 版本：v1.2（2026-11-11 中午两轮验证后修订；同日下午又做三轮复核，模型未改，不升级为 v1.3）
+- 版本：指数层 v1.2（2026-11-11，三轮复核后未改）；行业层 v1.0（2026-11-13，申万一级 31 行业，不改指数预测数字）
 - Page：https://cursor.com/canvas/store-7d09e07a-b35c-408c-a6c1-c32c319e5b12/fdc7359e-fd89-4880-8dd6-08fbf1b5f7e1
 - 预测对象：上证综指（主）、沪深 300（辅）、上证行业指数（板块映射）
 - 预测期限：1 周（5 个交易日）、1 个月（20 个交易日）、宏观阶段 1–3 个月与 6–12 个月
@@ -16,11 +16,13 @@
 | `methodology/03-valuation-erp.md` | 估值与风险溢价层 |
 | `methodology/04-flows-sentiment.md` | 资金与情绪层 |
 | `methodology/05-events-policy.md` | 事件、政策与外部冲击层 |
-| `methodology/06-index-vs-sector.md` | 指数与板块分开映射 |
+| `methodology/06-index-vs-sector.md` | 指数与板块分开映射（β 表仍适用；概率预测见 08） |
 | `methodology/07-scoring-and-error-taxonomy.md` | 校准评分、错误归因分类、修正规则 |
+| `methodology/08-sector-forecast.md` | 行业层（申万一级）方法、验证门槛与采纳纪律 |
 | `history/macro-episodes.md` | 历史宏观案例复盘与当前类比 |
-| `backtest/` | 数据拉取与回测脚本、`results/*.csv`、`backtest-report.md`；v1.1 验证 `07`–`14` 与 `validation-2026-11-10.md`；v1.2 验证 `15`–`17` 与 `validation-2026-11-11.md`；11-11 下午三轮复核 `18`–`20` 与 `validation-2026-11-11-pm.md` |
-| `predictions/current-forecast.md` | 当前预测（v1.2 规则，数值与 v1.1 相同，基准 2026-11-10 收盘；11-11 下午三轮复核后未改）；v1 版存档 `archive-v1-2026-11-10.md` |
+| `backtest/` | 数据拉取与回测脚本、`results/*.csv`、`backtest-report.md`；v1.1 验证 `07`–`14` 与 `validation-2026-11-10.md`；v1.2 验证 `15`–`17` 与 `validation-2026-11-11.md`；11-11 下午三轮复核 `18`–`20` 与 `validation-2026-11-11-pm.md`；行业层 `21`/`22`/`25`、`sectorlib.py` 与 `sector-validation-2026-11-13.md` |
+| `predictions/current-forecast.md` | 指数层当前预测（v1.2 规则，数值与 v1.1 相同，基准 2026-11-10 收盘；11-11 下午三轮复核后未改）；v1 版存档 `archive-v1-2026-11-10.md` |
+| `predictions/sector-current.md` | 行业层当前预测（基准 2026-11-12 收盘；指数数字不在此改写） |
 | `predictions/predictions_log.csv` | 预测日志（逐条结算） |
 | `lessons/errors-and-fixes.md` | 已知教训与修正 |
 | `sources.md` | 信息源清单与交叉核实规则 |
@@ -46,8 +48,8 @@ flowchart TD
   V --> L2[L2 估值与风险溢价<br/>股息率-10Y/ERP/PE 分位]
   V --> L3[L3 资金与情绪<br/>成交/融资/ETF/北向/波动率]
   V --> L4[L4 事件与外部冲击<br/>政策日程/地缘/油价/美联储]
-  V --> L5[L5 指数与板块分开映射]
-  L1 & L2 & L3 & L4 & L5 --> P[④ 概率预测<br/>方向：基准率先行→分层加权；3个月用等权组合<br/>三分类：波动率条件分布+方向平移；上证在衰退象限改用气候基准<br/>区间：保形预测（期末80%·盘中路径90%）]
+  V --> L5[L5 指数与板块分开映射 / 行业层三分类与区间]
+  L1 & L2 & L3 & L4 & L5 --> P[④ 概率预测<br/>方向：基准率先行→分层加权；3个月用等权组合<br/>三分类：波动率条件分布+方向平移；上证在衰退象限改用气候基准<br/>区间：保形预测（期末80%·盘中路径90%）；行业层独立输出]
   P --> O1[每日 8:30 盯盘] & O2[周五收盘后周报] & O3[紧急报告] & O4[参考版给 Vivy]
   O1 & O2 & O3 & O4 --> S[⑥ 实际结果对照与评分<br/>Brier/命中率 vs 基准/区间覆盖率]
   S --> E[⑦ 错误归因<br/>变量遗漏/权重错/数据错/regime 未识别/事件冲击/情绪资金误判]
@@ -80,6 +82,9 @@ python backtest/17_forecast_v12.py     # v1.2 当前预测
 python backtest/18_round1_v13.py       # 11-11 下午第一轮（区间/组合新方法）
 python backtest/19_round2_v13.py       # 第二轮（换标的/起点/bootstrap）
 python backtest/20_round3_v13.py       # 第三轮（非重叠/逐年剔除/换块长）
+python backtest/21_fetch_sw_l1.py      # 申万一级 31 行业日线（截止 11-12，写入 data/sw_l1/）
+python backtest/22_sector_validate.py  # 行业层三轮验证
+python backtest/25_sector_forecast.py  # 行业层当前预测（不改指数层文件）
 python docs/draw_system_flow.py         # 重画流程图
 ```
 
