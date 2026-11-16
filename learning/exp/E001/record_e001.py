@@ -67,6 +67,8 @@ def limit_pct(code: str, name: str) -> float:
 
 
 def mkt(code: str) -> str:
+    if code == "000300":  # 2026-11-13 修复：沪深300 指数在上交所，原先误拼成 sz000300 导致指数行情缺失
+        return "sh"
     return "sh" if code[0] in "569" else "sz"
 
 
