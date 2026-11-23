@@ -1,0 +1,45 @@
+{
+  "python": "3.13.5",
+  "numpy": "2.5.5",
+  "pandas": "3.0.6",
+  "protocol_sha256": "d6cdcdf904beaba46c5819cc3e14ca21d90d4c9d611543a3d9de9fbf1559dd97",
+  "calendar_amendment_sha256": "cb5834988fc664e7e6f7a95003651cb291b6f6afb1a4126e0fa2be3df0f9abf3",
+  "n_assets_input": 35,
+  "n_assets_eligible": 20,
+  "n_asset_horizon_interval_tests": 80,
+  "n_origin_horizon_rows": 15737,
+  "first_oos": "2013-01-07",
+  "last_origin": "2026-11-02",
+  "last_resolve": "2026-11-09",
+  "prefix_invariance_checks": 12,
+  "direct_path_index_checks": 179,
+  "availability_assertion": "all training endpoint positions <= forecast origin position",
+  "seed": 20261124,
+  "block_length": 12,
+  "bootstrap_draws": 999
+}
+
+Median across assets (not independent replications):
+         score_skill  width_change  coverage_change  bin_gap_base  bin_gap_mix
+h  type                                                                       
+5  end      0.014963     -0.051029        -0.001312      0.126798     0.049018
+   path     0.007480     -0.068007         0.000000      0.077000     0.044638
+20 end      0.028215     -0.050579         0.005420      0.165931     0.070187
+   path     0.029097     -0.075401        -0.000749      0.121086     0.066708
+
+SH:
+            asset  h type  n_base  n_mix  coverage_base  coverage_mix  lower_miss_base  lower_miss_mix  upper_miss_base  upper_miss_mix  width_base  width_mix  score_base  score_mix  low_cov_base  low_cov_mix  mid_cov_base  mid_cov_mix  high_cov_base  high_cov_mix  bin_gap_base  bin_gap_mix  score_skill  width_change  coverage_change  provisional_screen
+sh_index_daily_em  5  end     671    671       0.816692      0.806259         0.095380        0.101341         0.087928        0.092399    0.067285   0.064014    0.097305   0.095611      0.746988     0.804217      0.866029     0.789474       0.915385      0.838462      0.168397     0.048988     0.017413     -0.048615        -0.010432                True
+sh_index_daily_em  5 path     671    671       0.889717      0.900149         0.068554        0.061103         0.041729        0.038748    0.111304   0.103495    0.160611   0.159394      0.855422     0.891566      0.918660     0.909091       0.930769      0.907692      0.075348     0.017525     0.007571     -0.070162         0.010432                True
+sh_index_daily_em 20  end     668    668       0.814371      0.827844         0.085329        0.092814         0.100299        0.079341    0.144032   0.140552    0.206659   0.203035      0.740964     0.801205      0.868293     0.858537       0.916031      0.847328      0.175067     0.057332     0.017538     -0.024162         0.013473                True
+sh_index_daily_em 20 path     668    668       0.899701      0.898204         0.053892        0.056886         0.046407        0.044910    0.250063   0.242959    0.350826   0.348386      0.861446     0.873494      0.921951     0.921951       0.961832      0.923664      0.100386     0.050170     0.006954     -0.028408        -0.001497                True
+
+Screen counts:
+         sum  count
+h  type            
+5  end    18     20
+   path   16     20
+20 end    14     20
+   path   18     20
+
+FDR beneficial: 5 harmful: 0

@@ -1,0 +1,28 @@
+{
+  "checked_at_shanghai": "2026-11-24T06:29:17.218743+08:00",
+  "result": "exact match in all five numerical output files; column-label clarification did not alter statistics",
+  "checks": {
+    "coverage_audit.csv": {
+      "exact_dataframe_match": true,
+      "rows": 70
+    },
+    "summary.csv": {
+      "exact_dataframe_match": true,
+      "rows": 472
+    },
+    "paired_summary.csv": {
+      "exact_dataframe_match": true,
+      "rows": 80
+    },
+    "paired_score_tests.csv": {
+      "exact_dataframe_match": true,
+      "rows": 80
+    },
+    "oos_predictions.csv.gz": {
+      "exact_dataframe_match": true,
+      "rows": 15737
+    }
+  },
+  "independent_review": false,
+  "notes": "Repeated execution is reproducibility only, not second/third validation round."
+}

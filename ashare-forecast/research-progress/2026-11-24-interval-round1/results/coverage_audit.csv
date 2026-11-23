@@ -1,0 +1,71 @@
+asset,h,reference_calendar_rows,missing_close_sessions,first,last,oos_n,status
+sh_index_daily_em,5,6505,0,2000-01-04,2026-11-09,671,eligible
+sh_index_daily_em,20,6505,0,2000-01-04,2026-11-09,668,eligible
+hs300_daily_em,5,5305,0,2005-01-04,2026-11-09,490,eligible
+hs300_daily_em,20,5305,0,2005-01-04,2026-11-09,484,eligible
+csi500,5,5305,0,2005-01-04,2026-11-09,490,eligible
+csi500,20,5305,0,2005-01-04,2026-11-09,484,eligible
+cyb,5,3991,0,2010-06-01,2026-11-09,228,eligible
+cyb,20,3991,0,2010-06-01,2026-11-09,222,eligible
+801010,5,6505,18,2000-01-04,2026-11-09,381,eligible
+801010,20,6505,18,2000-01-04,2026-11-09,369,eligible
+801030,5,6505,18,2000-01-04,2026-11-09,381,eligible
+801030,20,6505,18,2000-01-04,2026-11-09,369,eligible
+801040,5,6505,18,2000-01-04,2026-11-09,381,eligible
+801040,20,6505,18,2000-01-04,2026-11-09,369,eligible
+801050,5,6505,18,2000-01-04,2026-11-09,381,eligible
+801050,20,6505,18,2000-01-04,2026-11-09,369,eligible
+801080,5,6505,18,2000-01-04,2026-11-09,381,eligible
+801080,20,6505,18,2000-01-04,2026-11-09,369,eligible
+801110,5,6505,18,2000-01-04,2026-11-09,381,eligible
+801110,20,6505,18,2000-01-04,2026-11-09,369,eligible
+801120,5,6505,18,2000-01-04,2026-11-09,381,eligible
+801120,20,6505,18,2000-01-04,2026-11-09,369,eligible
+801130,5,6505,18,2000-01-04,2026-11-09,381,eligible
+801130,20,6505,18,2000-01-04,2026-11-09,369,eligible
+801140,5,6505,18,2000-01-04,2026-11-09,381,eligible
+801140,20,6505,18,2000-01-04,2026-11-09,369,eligible
+801150,5,6505,18,2000-01-04,2026-11-09,381,eligible
+801150,20,6505,18,2000-01-04,2026-11-09,369,eligible
+801160,5,6505,18,2000-01-04,2026-11-09,381,eligible
+801160,20,6505,18,2000-01-04,2026-11-09,369,eligible
+801170,5,6505,18,2000-01-04,2026-11-09,381,eligible
+801170,20,6505,18,2000-01-04,2026-11-09,369,eligible
+801180,5,6505,18,2000-01-04,2026-11-09,381,eligible
+801180,20,6505,18,2000-01-04,2026-11-09,369,eligible
+801200,5,6505,18,2000-01-04,2026-11-09,381,eligible
+801200,20,6505,18,2000-01-04,2026-11-09,369,eligible
+801210,5,6505,18,2000-01-04,2026-11-09,381,eligible
+801210,20,6505,18,2000-01-04,2026-11-09,369,eligible
+801230,5,6505,18,2000-01-04,2026-11-09,381,eligible
+801230,20,6505,18,2000-01-04,2026-11-09,369,eligible
+801710,5,3092,18,2014-02-21,2026-11-09,0,excluded: fewer than 520 settled calibration origins
+801710,20,3092,18,2014-02-21,2026-11-09,0,excluded: fewer than 520 settled calibration origins
+801720,5,3092,18,2014-02-21,2026-11-09,0,excluded: fewer than 520 settled calibration origins
+801720,20,3092,18,2014-02-21,2026-11-09,0,excluded: fewer than 520 settled calibration origins
+801730,5,3092,18,2014-02-21,2026-11-09,0,excluded: fewer than 520 settled calibration origins
+801730,20,3092,18,2014-02-21,2026-11-09,0,excluded: fewer than 520 settled calibration origins
+801740,5,3092,18,2014-02-21,2026-11-09,0,excluded: fewer than 520 settled calibration origins
+801740,20,3092,18,2014-02-21,2026-11-09,0,excluded: fewer than 520 settled calibration origins
+801750,5,3092,18,2014-02-21,2026-11-09,0,excluded: fewer than 520 settled calibration origins
+801750,20,3092,18,2014-02-21,2026-11-09,0,excluded: fewer than 520 settled calibration origins
+801760,5,3092,18,2014-02-21,2026-11-09,0,excluded: fewer than 520 settled calibration origins
+801760,20,3092,18,2014-02-21,2026-11-09,0,excluded: fewer than 520 settled calibration origins
+801770,5,3092,18,2014-02-21,2026-11-09,0,excluded: fewer than 520 settled calibration origins
+801770,20,3092,18,2014-02-21,2026-11-09,0,excluded: fewer than 520 settled calibration origins
+801780,5,3092,18,2014-02-21,2026-11-09,0,excluded: fewer than 520 settled calibration origins
+801780,20,3092,18,2014-02-21,2026-11-09,0,excluded: fewer than 520 settled calibration origins
+801790,5,3092,18,2014-02-21,2026-11-09,0,excluded: fewer than 520 settled calibration origins
+801790,20,3092,18,2014-02-21,2026-11-09,0,excluded: fewer than 520 settled calibration origins
+801880,5,3092,18,2014-02-21,2026-11-09,0,excluded: fewer than 520 settled calibration origins
+801880,20,3092,18,2014-02-21,2026-11-09,0,excluded: fewer than 520 settled calibration origins
+801890,5,3092,18,2014-02-21,2026-11-09,0,excluded: fewer than 520 settled calibration origins
+801890,20,3092,18,2014-02-21,2026-11-09,0,excluded: fewer than 520 settled calibration origins
+801950,5,3092,11,2014-02-21,2026-11-09,0,excluded: fewer than 520 settled calibration origins
+801950,20,3092,11,2014-02-21,2026-11-09,0,excluded: fewer than 520 settled calibration origins
+801960,5,1188,8,2021-12-13,2026-11-09,0,excluded: fewer than 520 settled calibration origins
+801960,20,1188,8,2021-12-13,2026-11-09,0,excluded: fewer than 520 settled calibration origins
+801970,5,1188,8,2021-12-13,2026-11-09,0,excluded: fewer than 520 settled calibration origins
+801970,20,1188,8,2021-12-13,2026-11-09,0,excluded: fewer than 520 settled calibration origins
+801980,5,1188,8,2021-12-13,2026-11-09,0,excluded: fewer than 520 settled calibration origins
+801980,20,1188,8,2021-12-13,2026-11-09,0,excluded: fewer than 520 settled calibration origins

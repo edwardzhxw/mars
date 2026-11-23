@@ -1,0 +1,49 @@
+{
+  "candidate": "C-2026-11-14-a",
+  "created_at_shanghai": "2026-11-24T06:23:51.542161+08:00",
+  "status": "frozen before first execution; retrospective pseudo out-of-sample, not new holdout",
+  "cutoff": "2026-11-09",
+  "history_start": "2000-01-01",
+  "oos_start": "2013-01-01",
+  "horizons": [
+    5,
+    20
+  ],
+  "origin_step": 5,
+  "origin_phase": "indices 250,255,... of each series after history_start (same for both models)",
+  "calibration_n": 520,
+  "eligibility": "520 fully settled, finite weekly-origin observations; otherwise excluded, no window relaxation",
+  "scale_comparison": [
+    "rolling std20 annualized",
+    "sqrt(0.5*std20^2+0.5*std250^2) annualized"
+  ],
+  "intervals": {
+    "end80": "absolute close-to-close log return",
+    "path90": "max(0, log(max future intraday high/base close), -log(min future intraday low/base close))"
+  },
+  "quantile": "production-compatible numpy linear quantile at ceil((n+1)*p)/n, clipped at 1; same for both methods, not exact order-statistic conformal quantile",
+  "calibration_label_availability": "forecast origin at close t; all calibration endpoint indices <= t; may use label settled at t, never future",
+  "volatility_bins": "current sigma20 vs terciles of sigma20 at 520 calibration origins only",
+  "metrics": [
+    "coverage",
+    "lower and upper misses",
+    "mean total log width",
+    "end Winkler score",
+    "path envelope analogous score=2*w+2/alpha*max(path_abs-w,0), not proper joint scoring rule"
+  ],
+  "dependence": "h=5 nonoverlapping targets on five-session grid; h=20 overlap four origins; HAC lag12 and moving-block bootstrap length12, seed20261124, 999 draws",
+  "multiplicity": "one BH family of all eligible asset x horizon x endpoint/path paired-score HAC two-sided p values, q=0.10; correlated indices and industries not independent replications",
+  "subperiods": [
+    "2013-2019",
+    "2020-2026"
+  ],
+  "no_macro_in_round1": "Do not use monthly_panel shift(1) as point-in-time truth; no vintage/release calendar established. Stage tests deferred.",
+  "primary_pass_check": "provisional screen: both total coverages within target +/-3pp, volatility tercile spread narrower, average width no larger. Not an adoption test; no claim all stages pass.",
+  "prior_data_exposure": "2026-11-14 SH 5-day exploratory diagnostic already saw much of historical series. No truly untouched historical holdout is claimed.",
+  "forbidden": [
+    "methodology changes",
+    "predictions changes",
+    "trades",
+    "third-round completed claim"
+  ]
+}

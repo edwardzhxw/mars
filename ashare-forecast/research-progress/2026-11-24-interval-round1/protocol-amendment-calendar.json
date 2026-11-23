@@ -1,0 +1,7 @@
+{
+  "at_shanghai": "2026-11-24T06:26:19.614164+08:00",
+  "reason": "Calendar audit found 18 missing market sessions in most SW histories (2015-2026), 11 in coal and 8 in 2021-start series. Counting observed rows as sessions stretches some forecast horizons. First run completed while audit was in progress; its output log and metrics have NOT been read. Attempted interrupt found process already terminated.",
+  "amendment": "Use SH trading calendar as reference over each asset history; reindex WITHOUT forward fill. Preserve missing OHLC as NaN. Require all rolling volatility windows complete and all h target OHLC/close sessions available. Grid and horizon now use reference calendar positions. Calibration uses last 520 VALID fully settled samples. Do not interpolate or fetch replacements.",
+  "effect": "May extend calibration history and reduce eligible origins; excluded observations and periods must be reported. Data-integrity correction, not outcome-based parameter selection.",
+  "initial_outputs_status": "quarantined as invalid-rowcalendar-results; never counted in research conclusions or sample-out evidence"
+}

@@ -1,0 +1,21 @@
+{
+  "python": "3.13.5",
+  "numpy": "2.5.5",
+  "pandas": "3.0.6",
+  "script_sha256": "c611f80317ec87e258b3b81093c0e0fa19d89be57aa5a9c6fd7bd94536e2b27a",
+  "protocol_sha256": "d6cdcdf904beaba46c5819cc3e14ca21d90d4c9d611543a3d9de9fbf1559dd97",
+  "calendar_amendment_sha256": "cb5834988fc664e7e6f7a95003651cb291b6f6afb1a4126e0fa2be3df0f9abf3",
+  "n_assets_input": 35,
+  "n_assets_eligible": 20,
+  "n_asset_horizon_interval_tests": 80,
+  "n_origin_horizon_rows": 15737,
+  "first_oos": "2013-01-07",
+  "last_origin": "2026-11-02",
+  "last_resolve": "2026-11-09",
+  "prefix_invariance_checks": 12,
+  "direct_path_index_checks": 179,
+  "availability_assertion": "all training endpoint positions <= forecast origin position",
+  "seed": 20261124,
+  "block_length": 12,
+  "bootstrap_draws": 999
+}
