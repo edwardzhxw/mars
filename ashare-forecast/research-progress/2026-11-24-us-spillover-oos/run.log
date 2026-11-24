@@ -1,0 +1,50 @@
+loaded spx: 2004-01-02 -> 2026-11-09 n=5753
+loaded ndx: 2014-02-18 -> 2026-11-09 n=3201
+loaded sh: 1990-12-19 -> 2026-11-09 n=8759
+loaded hs300: 2005-01-04 -> 2026-11-09 n=5305
+running sh__spx__main ...
+  on: n_oos=5042 first=2006-02-13 00:00:00
+  ctc: n_oos=5042 first=2006-02-13 00:00:00
+  fwd5_incl: n_oos=5034 first=2006-02-17 00:00:00
+  fwd5_excl: n_oos=5033 first=2006-02-17 00:00:00
+running sh__spx__lastday ...
+  on: n_oos=5042 first=2006-02-13 00:00:00
+  ctc: n_oos=5042 first=2006-02-13 00:00:00
+  fwd5_incl: n_oos=5034 first=2006-02-17 00:00:00
+  fwd5_excl: n_oos=5033 first=2006-02-17 00:00:00
+running sh__ndx__main ...
+  on: n_oos=2589 first=2016-03-14 00:00:00
+  ctc: n_oos=2589 first=2016-03-14 00:00:00
+  fwd5_incl: n_oos=2581 first=2016-03-18 00:00:00
+  fwd5_excl: n_oos=2580 first=2016-03-18 00:00:00
+running sh__ndx__lastday ...
+  on: n_oos=2589 first=2016-03-14 00:00:00
+  ctc: n_oos=2589 first=2016-03-14 00:00:00
+  fwd5_incl: n_oos=2581 first=2016-03-18 00:00:00
+  fwd5_excl: n_oos=2580 first=2016-03-18 00:00:00
+running hs300__spx__main ...
+  on: n_oos=4800 first=2007-02-05 00:00:00
+  ctc: n_oos=4800 first=2007-02-05 00:00:00
+  fwd5_incl: n_oos=4792 first=2007-02-09 00:00:00
+  fwd5_excl: n_oos=4791 first=2007-02-09 00:00:00
+running hs300__spx__lastday ...
+  on: n_oos=4800 first=2007-02-05 00:00:00
+  ctc: n_oos=4800 first=2007-02-05 00:00:00
+  fwd5_incl: n_oos=4792 first=2007-02-09 00:00:00
+  fwd5_excl: n_oos=4791 first=2007-02-09 00:00:00
+running hs300__ndx__main ...
+  on: n_oos=2589 first=2016-03-14 00:00:00
+  ctc: n_oos=2589 first=2016-03-14 00:00:00
+  fwd5_incl: n_oos=2581 first=2016-03-18 00:00:00
+  fwd5_excl: n_oos=2580 first=2016-03-18 00:00:00
+running hs300__ndx__lastday ...
+  on: n_oos=2589 first=2016-03-14 00:00:00
+  ctc: n_oos=2589 first=2016-03-14 00:00:00
+  fwd5_incl: n_oos=2581 first=2016-03-18 00:00:00
+  fwd5_excl: n_oos=2580 first=2016-03-18 00:00:00
+prefix check on cut=2018-12-28 ...
+prefix check on cut=2022-12-30 ...
+prefix check fwd5_incl cut=2018-12-28 ...
+prefix check fwd5_incl cut=2022-12-30 ...
+wrote /workspace/ashare-forecast/research-progress/2026-11-24-us-spillover-oos/results
+prefix_all_ok True bh_family_size 320

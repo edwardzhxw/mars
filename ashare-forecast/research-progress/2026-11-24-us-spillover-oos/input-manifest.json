@@ -1,0 +1,34 @@
+[
+  {
+    "file": "spx.csv",
+    "source": "data/spx.csv",
+    "rows_bytes": 391242,
+    "sha256_raw": "9c275fa8ed3ff3a4bee8115696a207a52a4c39962a61ce86e647706c8f29502b",
+    "gz": "inputs/spx.csv.gz",
+    "sha256_gz": "9d44c922cc21112da17fc6923c6f2ca5eed06eae01c9e444001d284e77570f4f"
+  },
+  {
+    "file": "ndx.csv",
+    "source": "data/ndx.csv",
+    "rows_bytes": 226732,
+    "sha256_raw": "2ea0602a3bb10f45c4a910af4ca2fd41804355e12e270436b61aaa522b6bf8a6",
+    "gz": "inputs/ndx.csv.gz",
+    "sha256_gz": "9e98f8e83de7487f0270b5ae5d709e50cf20ca3680aa686adde135eb7035ad7e"
+  },
+  {
+    "file": "sh_index_daily_em.csv",
+    "source": "data/sh_index_daily_em.csv",
+    "rows_bytes": 576409,
+    "sha256_raw": "f8c3a30ed690970985ff959e5614212d630f9cadead28de0c385887f403712eb",
+    "gz": "inputs/sh_index_daily_em.csv.gz",
+    "sha256_gz": "14dbcafb96491bdbb3867577dec84c2b95c013969d5a54262de154b2a9633894"
+  },
+  {
+    "file": "hs300_daily_em.csv",
+    "source": "data/hs300_daily_em.csv",
+    "rows_bytes": 352381,
+    "sha256_raw": "8ce7d952c8c593426edb842be75bde82925e0101cf3b3682881cdb0a31ffcedf",
+    "gz": "inputs/hs300_daily_em.csv.gz",
+    "sha256_gz": "144e2372bb7854d729a49b7a66e24c38dcec39afcdaf2453ac593bb066b04385"
+  }
+]

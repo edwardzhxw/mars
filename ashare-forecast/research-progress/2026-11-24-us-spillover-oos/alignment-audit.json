@@ -1,0 +1,362 @@
+{
+  "audits": {
+    "sh__spx__main": {
+      "n_rows": 5546,
+      "n_new_info": 5369,
+      "n_zero_info_main": 177,
+      "n_multi_us_main": 127,
+      "max_n_us": 8,
+      "n_reused_if_lastday": 0,
+      "n_thresh_simple": 212,
+      "start": "2004-01-06",
+      "end": "2026-11-09",
+      "examples_multi_us": [
+        {
+          "cn_date": "2004-01-29",
+          "n_us": 8,
+          "first_us_date": "2004-01-16",
+          "last_us_date": "2004-01-28",
+          "us_simple": -0.0031535709553470737
+        },
+        {
+          "cn_date": "2005-02-16",
+          "n_us": 8,
+          "first_us_date": "2005-02-04",
+          "last_us_date": "2005-02-15",
+          "us_simple": 0.017001571573842744
+        },
+        {
+          "cn_date": "2006-02-06",
+          "n_us": 8,
+          "first_us_date": "2006-01-25",
+          "last_us_date": "2006-02-03",
+          "us_simple": -0.0022338695672770026
+        },
+        {
+          "cn_date": "2009-10-09",
+          "n_us": 7,
+          "first_us_date": "2009-09-30",
+          "last_us_date": "2009-10-08",
+          "us_simple": 0.00459169723083841
+        },
+        {
+          "cn_date": "2025-10-09",
+          "n_us": 7,
+          "first_us_date": "2025-09-30",
+          "last_us_date": "2025-10-08",
+          "us_simple": 0.013887897243893832
+        },
+        {
+          "cn_date": "2020-10-09",
+          "n_us": 7,
+          "first_us_date": "2020-09-30",
+          "last_us_date": "2020-10-08",
+          "us_simple": 0.03338662917070101
+        },
+        {
+          "cn_date": "2020-02-03",
+          "n_us": 7,
+          "first_us_date": "2020-01-23",
+          "last_us_date": "2020-01-31",
+          "us_simple": -0.02896966960186731
+        },
+        {
+          "cn_date": "2023-10-09",
+          "n_us": 7,
+          "first_us_date": "2023-09-28",
+          "last_us_date": "2023-10-06",
+          "us_simple": 0.007951835787110673
+        }
+      ]
+    },
+    "sh__spx__lastday": {
+      "n_rows": 5546,
+      "n_new_info": 5369,
+      "n_zero_info_main": 0,
+      "n_multi_us_main": 0,
+      "max_n_us": 1,
+      "n_reused_if_lastday": 177,
+      "n_thresh_simple": 210,
+      "start": "2004-01-06",
+      "end": "2026-11-09",
+      "examples_multi_us": []
+    },
+    "sh__ndx__main": {
+      "n_rows": 3093,
+      "n_new_info": 2993,
+      "n_zero_info_main": 100,
+      "n_multi_us_main": 73,
+      "max_n_us": 7,
+      "n_reused_if_lastday": 0,
+      "n_thresh_simple": 184,
+      "start": "2014-02-20",
+      "end": "2026-11-09",
+      "examples_multi_us": [
+        {
+          "cn_date": "2020-02-03",
+          "n_us": 7,
+          "first_us_date": "2020-01-23",
+          "last_us_date": "2020-01-31",
+          "us_simple": -0.02144730718514365
+        },
+        {
+          "cn_date": "2023-10-09",
+          "n_us": 7,
+          "first_us_date": "2023-09-28",
+          "last_us_date": "2023-10-06",
+          "us_simple": 0.026960062274215657
+        },
+        {
+          "cn_date": "2025-10-09",
+          "n_us": 7,
+          "first_us_date": "2025-09-30",
+          "last_us_date": "2025-10-08",
+          "us_simple": 0.02134264743103409
+        },
+        {
+          "cn_date": "2025-02-05",
+          "n_us": 7,
+          "first_us_date": "2025-01-27",
+          "last_us_date": "2025-02-04",
+          "us_simple": -0.009511049357983303
+        },
+        {
+          "cn_date": "2024-02-19",
+          "n_us": 7,
+          "first_us_date": "2024-02-08",
+          "last_us_date": "2024-02-16",
+          "us_simple": -0.0038913837596705747
+        },
+        {
+          "cn_date": "2020-10-09",
+          "n_us": 7,
+          "first_us_date": "2020-09-30",
+          "last_us_date": "2020-10-08",
+          "us_simple": 0.020127210103328963
+        },
+        {
+          "cn_date": "2015-10-08",
+          "n_us": 6,
+          "first_us_date": "2015-09-30",
+          "last_us_date": "2015-10-07",
+          "us_simple": 0.061245954658874835
+        },
+        {
+          "cn_date": "2015-02-25",
+          "n_us": 6,
+          "first_us_date": "2015-02-17",
+          "last_us_date": "2015-02-24",
+          "us_simple": 0.015282742831719487
+        }
+      ]
+    },
+    "sh__ndx__lastday": {
+      "n_rows": 3093,
+      "n_new_info": 2993,
+      "n_zero_info_main": 0,
+      "n_multi_us_main": 0,
+      "max_n_us": 1,
+      "n_reused_if_lastday": 100,
+      "n_thresh_simple": 185,
+      "start": "2014-02-20",
+      "end": "2026-11-09",
+      "examples_multi_us": []
+    },
+    "hs300__spx__main": {
+      "n_rows": 5304,
+      "n_new_info": 5135,
+      "n_zero_info_main": 169,
+      "n_multi_us_main": 123,
+      "max_n_us": 8,
+      "n_reused_if_lastday": 0,
+      "n_thresh_simple": 212,
+      "start": "2005-01-05",
+      "end": "2026-11-09",
+      "examples_multi_us": [
+        {
+          "cn_date": "2005-02-16",
+          "n_us": 8,
+          "first_us_date": "2005-02-04",
+          "last_us_date": "2005-02-15",
+          "us_simple": 0.017001571573842744
+        },
+        {
+          "cn_date": "2006-02-06",
+          "n_us": 8,
+          "first_us_date": "2006-01-25",
+          "last_us_date": "2006-02-03",
+          "us_simple": -0.0022338695672770026
+        },
+        {
+          "cn_date": "2009-10-09",
+          "n_us": 7,
+          "first_us_date": "2009-09-30",
+          "last_us_date": "2009-10-08",
+          "us_simple": 0.00459169723083841
+        },
+        {
+          "cn_date": "2023-10-09",
+          "n_us": 7,
+          "first_us_date": "2023-09-28",
+          "last_us_date": "2023-10-06",
+          "us_simple": 0.007951835787110673
+        },
+        {
+          "cn_date": "2025-10-09",
+          "n_us": 7,
+          "first_us_date": "2025-09-30",
+          "last_us_date": "2025-10-08",
+          "us_simple": 0.013887897243893832
+        },
+        {
+          "cn_date": "2025-02-05",
+          "n_us": 7,
+          "first_us_date": "2025-01-27",
+          "last_us_date": "2025-02-04",
+          "us_simple": -0.010384823072528082
+        },
+        {
+          "cn_date": "2024-02-19",
+          "n_us": 7,
+          "first_us_date": "2024-02-08",
+          "last_us_date": "2024-02-16",
+          "us_simple": 0.0021040187284231404
+        },
+        {
+          "cn_date": "2020-10-09",
+          "n_us": 7,
+          "first_us_date": "2020-09-30",
+          "last_us_date": "2020-10-08",
+          "us_simple": 0.03338662917070101
+        }
+      ]
+    },
+    "hs300__spx__lastday": {
+      "n_rows": 5304,
+      "n_new_info": 5135,
+      "n_zero_info_main": 0,
+      "n_multi_us_main": 0,
+      "max_n_us": 1,
+      "n_reused_if_lastday": 169,
+      "n_thresh_simple": 210,
+      "start": "2005-01-05",
+      "end": "2026-11-09",
+      "examples_multi_us": []
+    },
+    "hs300__ndx__main": {
+      "n_rows": 3093,
+      "n_new_info": 2993,
+      "n_zero_info_main": 100,
+      "n_multi_us_main": 73,
+      "max_n_us": 7,
+      "n_reused_if_lastday": 0,
+      "n_thresh_simple": 184,
+      "start": "2014-02-20",
+      "end": "2026-11-09",
+      "examples_multi_us": [
+        {
+          "cn_date": "2020-02-03",
+          "n_us": 7,
+          "first_us_date": "2020-01-23",
+          "last_us_date": "2020-01-31",
+          "us_simple": -0.02144730718514365
+        },
+        {
+          "cn_date": "2023-10-09",
+          "n_us": 7,
+          "first_us_date": "2023-09-28",
+          "last_us_date": "2023-10-06",
+          "us_simple": 0.026960062274215657
+        },
+        {
+          "cn_date": "2025-10-09",
+          "n_us": 7,
+          "first_us_date": "2025-09-30",
+          "last_us_date": "2025-10-08",
+          "us_simple": 0.02134264743103409
+        },
+        {
+          "cn_date": "2025-02-05",
+          "n_us": 7,
+          "first_us_date": "2025-01-27",
+          "last_us_date": "2025-02-04",
+          "us_simple": -0.009511049357983303
+        },
+        {
+          "cn_date": "2024-02-19",
+          "n_us": 7,
+          "first_us_date": "2024-02-08",
+          "last_us_date": "2024-02-16",
+          "us_simple": -0.0038913837596705747
+        },
+        {
+          "cn_date": "2020-10-09",
+          "n_us": 7,
+          "first_us_date": "2020-09-30",
+          "last_us_date": "2020-10-08",
+          "us_simple": 0.020127210103328963
+        },
+        {
+          "cn_date": "2015-10-08",
+          "n_us": 6,
+          "first_us_date": "2015-09-30",
+          "last_us_date": "2015-10-07",
+          "us_simple": 0.061245954658874835
+        },
+        {
+          "cn_date": "2015-02-25",
+          "n_us": 6,
+          "first_us_date": "2015-02-17",
+          "last_us_date": "2015-02-24",
+          "us_simple": 0.015282742831719487
+        }
+      ]
+    },
+    "hs300__ndx__lastday": {
+      "n_rows": 3093,
+      "n_new_info": 2993,
+      "n_zero_info_main": 0,
+      "n_multi_us_main": 0,
+      "max_n_us": 1,
+      "n_reused_if_lastday": 100,
+      "n_thresh_simple": 185,
+      "start": "2014-02-20",
+      "end": "2026-11-09",
+      "examples_multi_us": []
+    }
+  },
+  "first_oos": {
+    "sh__spx__main__on": "2006-02-13",
+    "sh__spx__main__ctc": "2006-02-13",
+    "sh__spx__main__fwd5_incl": "2006-02-17",
+    "sh__spx__main__fwd5_excl": "2006-02-17",
+    "sh__spx__lastday__on": "2006-02-13",
+    "sh__spx__lastday__ctc": "2006-02-13",
+    "sh__spx__lastday__fwd5_incl": "2006-02-17",
+    "sh__spx__lastday__fwd5_excl": "2006-02-17",
+    "sh__ndx__main__on": "2016-03-14",
+    "sh__ndx__main__ctc": "2016-03-14",
+    "sh__ndx__main__fwd5_incl": "2016-03-18",
+    "sh__ndx__main__fwd5_excl": "2016-03-18",
+    "sh__ndx__lastday__on": "2016-03-14",
+    "sh__ndx__lastday__ctc": "2016-03-14",
+    "sh__ndx__lastday__fwd5_incl": "2016-03-18",
+    "sh__ndx__lastday__fwd5_excl": "2016-03-18",
+    "hs300__spx__main__on": "2007-02-05",
+    "hs300__spx__main__ctc": "2007-02-05",
+    "hs300__spx__main__fwd5_incl": "2007-02-09",
+    "hs300__spx__main__fwd5_excl": "2007-02-09",
+    "hs300__spx__lastday__on": "2007-02-05",
+    "hs300__spx__lastday__ctc": "2007-02-05",
+    "hs300__spx__lastday__fwd5_incl": "2007-02-09",
+    "hs300__spx__lastday__fwd5_excl": "2007-02-09",
+    "hs300__ndx__main__on": "2016-03-14",
+    "hs300__ndx__main__ctc": "2016-03-14",
+    "hs300__ndx__main__fwd5_incl": "2016-03-18",
+    "hs300__ndx__main__fwd5_excl": "2016-03-18",
+    "hs300__ndx__lastday__on": "2016-03-14",
+    "hs300__ndx__lastday__ctc": "2016-03-14",
+    "hs300__ndx__lastday__fwd5_incl": "2016-03-18",
+    "hs300__ndx__lastday__fwd5_excl": "2016-03-18"
+  }
+}

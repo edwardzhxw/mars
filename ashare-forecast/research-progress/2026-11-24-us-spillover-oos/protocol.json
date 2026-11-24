@@ -1,0 +1,105 @@
+{
+  "title": "C-2026-11-21-a first-round expanding-window OOS: US close-to-open spillover with correct index identity and holiday accumulation",
+  "created_at": "2026-11-24T14:20:00+08:00",
+  "timezone_report": "Asia/Shanghai",
+  "candidate": "C-2026-11-21-a",
+  "not_tested_this_round": "C-2026-11-17-c (needs Nasdaq Composite and SOX histories; local ndx.csv is NASDAQ-100, not Composite)",
+  "status": "research only; not a formal adoption; methodology and published probabilities unchanged",
+  "data_cutoff": "2026-11-09",
+  "cutoff_note": "All price series hard-truncated at 2026-11-09 inclusive. SH and HS300 source files continue to 2026-11-10; that extra day is excluded so recent post-cutoff events cannot enter training, selection, or labels.",
+  "timezones": {
+    "us": "America/New_York",
+    "cn": "Asia/Shanghai",
+    "us_regular_close": "16:00",
+    "cn_open": "09:30",
+    "cn_close": "15:00",
+    "early_close_limitation": "No official early-close calendar is applied. Regular-session 16:00 ET is assumed. US early closes are still well before the next China 09:30, so availability is unlikely to be wrong; the close timestamp may be a few hours late."
+  },
+  "us_assets": {
+    "spx": {
+      "file": "spx.csv",
+      "identity": "S&P 500",
+      "sina_symbol": ".INX",
+      "not": null
+    },
+    "ndx": {
+      "file": "ndx.csv",
+      "identity": "NASDAQ-100",
+      "sina_symbol": ".NDX",
+      "not": "Nasdaq Composite / IXIC / COMP"
+    }
+  },
+  "cn_targets": {
+    "sh": {
+      "file": "sh_index_daily_em.csv",
+      "identity": "SSE Composite",
+      "role": "primary"
+    },
+    "hs300": {
+      "file": "hs300_daily_em.csv",
+      "identity": "CSI 300",
+      "role": "pre-registered robustness; Chen-Yu-Gang 2021 used CSI 300"
+    }
+  },
+  "alignments": {
+    "main": "For each China session t, accumulate all US sessions whose close timestamp (16:00 America/New_York, converted to Asia/Shanghai, DST-aware) is strictly after the previous China session close (15:00 Asia/Shanghai) and strictly before t's open (09:30 Asia/Shanghai). If none, shock=0 and new_info=false; do not reuse a previously applied shock.",
+    "sensitivity_lastday": "Old diagnostic: take the single most recent US session with calendar date strictly before China date t (max implicit lag unrestricted except presence in file). Reported only as sensitivity, never mixed into the main regression sample definition.",
+    "us_series_start": "China sessions whose 09:30 Asia/Shanghai open is not strictly after the first available US close timestamp are excluded. They are not coded as zero-shock days. Zero shock with new_info=false is reserved for later US holidays after the series has started."
+  },
+  "threshold": {
+    "rule": "I(simple_cumulative_us_return <= -0.02)",
+    "note": "Simple return, equivalent to log return <= log(0.98). Do not use log return <= -0.02."
+  },
+  "models": [
+    "hist_mean",
+    "linear",
+    "asymmetric",
+    "linear_thresh",
+    "thresh_only"
+  ],
+  "model_defs": {
+    "hist_mean": "expanding training mean of the target",
+    "linear": "y ~ 1 + us_log",
+    "asymmetric": "y ~ 1 + us_log_down + us_log_up, split by sign of simple US shock",
+    "linear_thresh": "y ~ 1 + us_log + I(simple <= -0.02)",
+    "thresh_only": "y ~ 1 + I(simple <= -0.02)"
+  },
+  "targets": {
+    "on": "overnight: log(open_t / close_{t-1}) and the matching simple return; forecast time t 09:30 Asia/Shanghai",
+    "ctc": "same-day close-to-close from previous close: log(close_t / close_{t-1}); forecast time t 09:30",
+    "fwd5_incl": "five trading-day return including the gap: log(close_{t+4} / close_{t-1}); forecast time t 09:30; official weekly +/-1.5% three-class is applied to the simple version of this target",
+    "fwd5_excl": "counterfactual residual drift after day t has closed: log(close_{t+5} / close_t); forecast time t 15:00 Asia/Shanghai. Pre-registered to have no stable OOS skill. Skill here would still not authorize a one-month three-class shift in this first round."
+  },
+  "training": {
+    "scheme": "expanding window",
+    "min_settled_obs": 504,
+    "settlement": "An origin u may enter training only if its target label is known given the forecast-time information set. For on and ctc: u <= previous China session (close already published). For fwd5_incl: close_{u+4} known, i.e. u+4 <= previous China session. For fwd5_excl (forecast at t close): close_{u+5} known, i.e. u+5 <= t.",
+    "ndx_note": "NASDAQ-100 local history starts 2014-02-18, so the first 504 settled observations after that start are training, not OOS. 2014 as a whole cannot be called NDX OOS. SPX may have earlier OOS; the common comparison window starts at the first NDX OOS origin.",
+    "no_fill": "Do not interpolate missing prices or invent earlier NDX history."
+  },
+  "metrics": {
+    "regression": "OOS R2 vs expanding historical mean (Campbell-Thompson / Clark-West style); RMSE; MAE; Diebold-Mariano on squared errors vs hist_mean and vs linear; Clark-West adjustment for models that nest hist_mean",
+    "three_class": "For fwd5_incl only. Classes by official weekly band: down if simple < -0.015, up if simple > 0.015, else flat. Probabilities from training residual distribution around the model's point forecast. Brier and Brier skill vs expanding historical class frequencies and vs a vol-mix baseline that does not use the US shock (sigma_mix = sqrt(0.5*sigma20^2+0.5*sigma250^2), scores = y_log / (sigma_mix * sqrt(5/252)), training score distribution scaled by current sigma_mix).",
+    "inference": "Newey-West lags: 5 for overnight/same-day, 10 for 5-day overlapping targets. BH-FDR within the pre-registered family of tests actually computed. Overlapping 5-day returns are not treated as independent."
+  },
+  "subsamples": [
+    "full_oos",
+    "2014-01-01_to_2019-12-31",
+    "2020-01-01_to_2026-11-09",
+    "common_ndx_oos_window"
+  ],
+  "exclusions": {
+    "no_macro_this_round": true,
+    "no_vix": true,
+    "no_parameter_search": true,
+    "no_winner_picking": true,
+    "recent_events_after_cutoff_not_used": true
+  },
+  "formal_model_unchanged": true,
+  "published_one_month_probs": {
+    "down": 0.28,
+    "flat": 0.56,
+    "up": 0.16,
+    "settle": "2026-12-08"
+  }
+}
