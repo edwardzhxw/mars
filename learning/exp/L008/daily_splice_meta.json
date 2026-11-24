@@ -1,0 +1,12 @@
+{
+  "overlap_n": 4996,
+  "overlap_from": "2006-04-24",
+  "overlap_to": "2026-11-13",
+  "max_rel_err": 0.000387696871020259,
+  "n_bad_gt_5bp": 0,
+  "sina_start": "2006-04-24",
+  "n_l004_prefix": 313,
+  "n_total": 5313,
+  "first": "2005-01-04",
+  "last": "2026-11-19"
+}

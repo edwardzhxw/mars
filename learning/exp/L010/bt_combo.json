@@ -1,0 +1,918 @@
+{
+  "us": {},
+  "m30": {
+    "000300_COMBO": {
+      "n": 624,
+      "n_veto": 40,
+      "tests": {
+        "r_rest": {
+          "flag": "SAFE",
+          "ret": "r_rest",
+          "n_safe": 584,
+          "n_veto": 40,
+          "mean_safe": 9.131059417028953e-05,
+          "mean_veto": 0.0014851925961046424,
+          "diff": -0.0013938820019343528,
+          "sd_safe": 0.008590061092234421,
+          "sd_veto": 0.00999881697665092,
+          "win_safe": 0.4897260273972603,
+          "win_veto": 0.575,
+          "welch_t": -0.8498547571133146,
+          "low_power": false,
+          "n_non_safe": 59,
+          "n_non_veto": 4,
+          "mean_non_safe": 0.002433338036600101,
+          "mean_non_veto": -0.002830611342374917,
+          "diff_non": 0.0052639493789750184,
+          "welch_t_non": 1.6151018738051903,
+          "low_power_non": true
+        },
+        "r_10d": {
+          "flag": "SAFE",
+          "ret": "r_10d",
+          "n_safe": 577,
+          "n_veto": 37,
+          "mean_safe": 0.0024865079708406594,
+          "mean_veto": 0.0009015395099198939,
+          "diff": 0.0015849684609207655,
+          "sd_safe": 0.0407256237778647,
+          "sd_veto": 0.026989839574907262,
+          "win_safe": 0.464471403812825,
+          "win_veto": 0.4864864864864865,
+          "welch_t": 0.3296710873807847,
+          "low_power": false,
+          "n_non_safe": 58,
+          "n_non_veto": 4,
+          "mean_non_safe": 0.004080745961721802,
+          "mean_non_veto": 0.010632607901565144,
+          "diff_non": -0.006551861939843342,
+          "welch_t_non": -0.45420411275124806,
+          "low_power_non": true,
+          "hac_b": 0.0015849684609207104,
+          "hac_t": 0.29528434624658073,
+          "hac_n": 614
+        }
+      },
+      "paths": [
+        {
+          "rest": {
+            "n_periods": 624,
+            "n_traded": 584,
+            "always_cum": 0.09330388927502709,
+            "always_maxdd": -0.10848230242059387,
+            "gated_cum": 0.032342746324914406,
+            "gated_maxdd": -0.10177109600403078,
+            "cost": 0.0,
+            "ret": "r_rest",
+            "flag": "SAFE"
+          },
+          "d10": {
+            "n_periods": 62,
+            "n_traded": 58,
+            "always_cum": 0.2612359936483384,
+            "always_maxdd": -0.1716220834504223,
+            "gated_cum": 0.21026338772140973,
+            "gated_maxdd": -0.19661897980904375,
+            "cost": 0.0,
+            "ret": "r_10d",
+            "flag": "SAFE"
+          },
+          "cost": 0.0
+        }
+      ]
+    },
+    "000300_incremental": {
+      "I1": {
+        "r_rest": {
+          "flag": "SAFE_US",
+          "ret": "r_rest",
+          "n_safe": 548,
+          "n_veto": 76,
+          "mean_safe": 0.00011612818963658746,
+          "mean_veto": 0.0006459847752471691,
+          "diff": -0.0005298565856105817,
+          "sd_safe": 0.008546537832493466,
+          "sd_veto": 0.009677823289201599,
+          "win_safe": 0.4908759124087591,
+          "win_veto": 0.5263157894736842,
+          "welch_t": -0.4506622999699002,
+          "low_power": false,
+          "n_non_safe": 57,
+          "n_non_veto": 6,
+          "mean_non_safe": 0.0030097244086076304,
+          "mean_non_veto": -0.0065516320834547725,
+          "diff_non": 0.009561356492062403,
+          "welch_t_non": 2.4772892524765093,
+          "low_power_non": true
+        },
+        "r_10d": {
+          "flag": "SAFE_US",
+          "ret": "r_10d",
+          "n_safe": 541,
+          "n_veto": 73,
+          "mean_safe": 0.0032416640059922132,
+          "mean_veto": -0.0039132625506807005,
+          "diff": 0.007154926556672913,
+          "sd_safe": 0.04139500036483513,
+          "sd_veto": 0.027126658976072228,
+          "win_safe": 0.47504621072088726,
+          "win_veto": 0.3972602739726027,
+          "welch_t": 1.9550548311675615,
+          "low_power": false,
+          "n_non_safe": 56,
+          "n_non_veto": 6,
+          "mean_non_safe": 0.004709903003380313,
+          "mean_non_veto": 0.002576521532804595,
+          "diff_non": 0.002133381470575718,
+          "welch_t_non": 0.18029211415935684,
+          "low_power_non": true,
+          "hac_b": 0.007154926556672901,
+          "hac_t": 1.387749051058382,
+          "hac_n": 614
+        }
+      },
+      "I2": {
+        "r_rest": {
+          "flag": "SAFE_LEG2",
+          "ret": "r_rest",
+          "n_safe": 36,
+          "n_veto": 40,
+          "mean_safe": -0.0002864683590389124,
+          "mean_veto": 0.0014851925961046424,
+          "diff": -0.0017716609551435547,
+          "sd_safe": 0.009219024304260878,
+          "sd_veto": 0.00999881697665092,
+          "win_safe": 0.4722222222222222,
+          "win_veto": 0.575,
+          "welch_t": -0.7929618910686981,
+          "low_power": false,
+          "n_non_safe": 5,
+          "n_non_veto": 3,
+          "mean_non_safe": 0.0025711622907484966,
+          "mean_non_veto": 0.0015768554617417625,
+          "diff_non": 0.000994306829006734,
+          "welch_t_non": 0.18762627050593722,
+          "low_power_non": true
+        },
+        "r_10d": {
+          "flag": "SAFE_LEG2",
+          "ret": "r_10d",
+          "n_safe": 36,
+          "n_veto": 37,
+          "mean_safe": -0.008861809112964645,
+          "mean_veto": 0.0009015395099198939,
+          "diff": -0.009763348622884539,
+          "sd_safe": 0.02636571828575659,
+          "sd_veto": 0.026989839574907262,
+          "win_safe": 0.3055555555555556,
+          "win_veto": 0.4864864864864865,
+          "welch_t": -1.5418675513054487,
+          "low_power": false,
+          "n_non_safe": 5,
+          "n_non_veto": 3,
+          "mean_non_safe": -0.003671091500899437,
+          "mean_non_veto": 0.01344382493862654,
+          "diff_non": -0.017114916439525975,
+          "welch_t_non": -1.0873890333461167,
+          "low_power_non": true,
+          "hac_b": -0.009763348622884537,
+          "hac_t": -1.8565709072680667,
+          "hac_n": 73
+        }
+      }
+    },
+    "SAFE_close": {
+      "n": 624,
+      "n_veto": 50,
+      "tests": {
+        "r_rest": {
+          "flag": "SAFE_close",
+          "ret": "r_rest",
+          "n_safe": 574,
+          "n_veto": 50,
+          "mean_safe": 7.844625902444351e-05,
+          "mean_veto": 0.0013540987631920842,
+          "diff": -0.0012756525041676407,
+          "sd_safe": 0.00859671487773038,
+          "sd_veto": 0.009663533243322383,
+          "win_safe": 0.4895470383275261,
+          "win_veto": 0.56,
+          "welch_t": -0.894282521893259,
+          "low_power": false,
+          "n_non_safe": 58,
+          "n_non_veto": 5,
+          "mean_non_safe": 0.0025768360862522296,
+          "mean_non_veto": -0.003442398842544603,
+          "diff_non": 0.006019234928796833,
+          "welch_t_non": 2.2218257525914535,
+          "low_power_non": true
+        },
+        "r_10d": {
+          "flag": "SAFE_close",
+          "ret": "r_10d",
+          "n_safe": 567,
+          "n_veto": 47,
+          "mean_safe": 0.002507388934841018,
+          "mean_veto": 0.000986862446537002,
+          "diff": 0.001520526488304016,
+          "sd_safe": 0.04090689449985014,
+          "sd_veto": 0.02734151157664426,
+          "win_safe": 0.4638447971781305,
+          "win_veto": 0.48936170212765956,
+          "welch_t": 0.3469410246661094,
+          "low_power": false,
+          "n_non_safe": 57,
+          "n_non_veto": 5,
+          "mean_non_safe": 0.00461789417557568,
+          "mean_non_veto": 0.0031987458756622678,
+          "diff_non": 0.001419148299913412,
+          "welch_t_non": 0.10223951919092478,
+          "low_power_non": true,
+          "hac_b": 0.0015205264883039887,
+          "hac_t": 0.29422518751765486,
+          "hac_n": 614
+        }
+      },
+      "paths": [
+        {
+          "rest": {
+            "n_periods": 624,
+            "n_traded": 574,
+            "always_cum": 0.09330388927502709,
+            "always_maxdd": -0.10848230242059387,
+            "gated_cum": 0.024157071481823555,
+            "gated_maxdd": -0.11511522326637513,
+            "cost": 0.0,
+            "ret": "r_rest",
+            "flag": "SAFE_close"
+          },
+          "d10": {
+            "n_periods": 62,
+            "n_traded": 57,
+            "always_cum": 0.2612359936483384,
+            "always_maxdd": -0.1716220834504223,
+            "gated_cum": 0.2432552829586072,
+            "gated_maxdd": -0.1747187366697428,
+            "cost": 0.0,
+            "ret": "r_10d",
+            "flag": "SAFE_close"
+          },
+          "cost": 0.0
+        }
+      ]
+    },
+    "SAFE_sox": {
+      "n": 624,
+      "n_veto": 40,
+      "tests": {
+        "r_rest": {
+          "flag": "SAFE_sox",
+          "ret": "r_rest",
+          "n_safe": 584,
+          "n_veto": 40,
+          "mean_safe": 9.131059417028953e-05,
+          "mean_veto": 0.0014851925961046424,
+          "diff": -0.0013938820019343528,
+          "sd_safe": 0.008590061092234421,
+          "sd_veto": 0.00999881697665092,
+          "win_safe": 0.4897260273972603,
+          "win_veto": 0.575,
+          "welch_t": -0.8498547571133146,
+          "low_power": false,
+          "n_non_safe": 59,
+          "n_non_veto": 4,
+          "mean_non_safe": 0.002433338036600101,
+          "mean_non_veto": -0.002830611342374917,
+          "diff_non": 0.0052639493789750184,
+          "welch_t_non": 1.6151018738051903,
+          "low_power_non": true
+        },
+        "r_10d": {
+          "flag": "SAFE_sox",
+          "ret": "r_10d",
+          "n_safe": 577,
+          "n_veto": 37,
+          "mean_safe": 0.0024865079708406594,
+          "mean_veto": 0.0009015395099198939,
+          "diff": 0.0015849684609207655,
+          "sd_safe": 0.0407256237778647,
+          "sd_veto": 0.026989839574907262,
+          "win_safe": 0.464471403812825,
+          "win_veto": 0.4864864864864865,
+          "welch_t": 0.3296710873807847,
+          "low_power": false,
+          "n_non_safe": 58,
+          "n_non_veto": 4,
+          "mean_non_safe": 0.004080745961721802,
+          "mean_non_veto": 0.010632607901565144,
+          "diff_non": -0.006551861939843342,
+          "welch_t_non": -0.45420411275124806,
+          "low_power_non": true,
+          "hac_b": 0.0015849684609207104,
+          "hac_t": 0.29528434624658073,
+          "hac_n": 614
+        }
+      },
+      "paths": [
+        {
+          "rest": {
+            "n_periods": 624,
+            "n_traded": 584,
+            "always_cum": 0.09330388927502709,
+            "always_maxdd": -0.10848230242059387,
+            "gated_cum": 0.032342746324914406,
+            "gated_maxdd": -0.10177109600403078,
+            "cost": 0.0,
+            "ret": "r_rest",
+            "flag": "SAFE_sox"
+          },
+          "d10": {
+            "n_periods": 62,
+            "n_traded": 58,
+            "always_cum": 0.2612359936483384,
+            "always_maxdd": -0.1716220834504223,
+            "gated_cum": 0.21026338772140973,
+            "gated_maxdd": -0.19661897980904375,
+            "cost": 0.0,
+            "ret": "r_10d",
+            "flag": "SAFE_sox"
+          },
+          "cost": 0.0
+        }
+      ]
+    },
+    "SAFE_ixic": {
+      "n": 624,
+      "n_veto": 11,
+      "tests": {
+        "r_rest": {
+          "flag": "SAFE_ixic",
+          "ret": "r_rest",
+          "n_safe": 613,
+          "n_veto": 11,
+          "mean_safe": 0.00016531848908914632,
+          "mean_veto": 0.0010357142752716445,
+          "diff": -0.0008703957861824982,
+          "sd_safe": 0.008703583292847521,
+          "sd_veto": 0.00809189769737548,
+          "win_safe": 0.49429037520391517,
+          "win_veto": 0.5454545454545454,
+          "welch_t": -0.33697668441321116,
+          "low_power": true,
+          "n_non_safe": 61,
+          "n_non_veto": 2,
+          "mean_non_safe": 0.0023839161545543223,
+          "mean_non_veto": -0.006587193318953688,
+          "diff_non": 0.00897110947350801,
+          "welch_t_non": null,
+          "low_power_non": true
+        },
+        "r_10d": {
+          "flag": "SAFE_ixic",
+          "ret": "r_10d",
+          "n_safe": 604,
+          "n_veto": 10,
+          "mean_safe": 0.002365978872344906,
+          "mean_veto": 0.003902082214577307,
+          "diff": -0.0015361033422324013,
+          "sd_safe": 0.040216226273202774,
+          "sd_veto": 0.02671918308434548,
+          "win_safe": 0.46357615894039733,
+          "win_veto": 0.6,
+          "welch_t": -0.1696280052023975,
+          "low_power": true,
+          "n_non_safe": 60,
+          "n_non_veto": 2,
+          "mean_non_safe": 0.0044285338484525505,
+          "mean_non_veto": 0.006750833239486054,
+          "diff_non": -0.002322299391033503,
+          "welch_t_non": null,
+          "low_power_non": true,
+          "hac_b": -0.0015361033422322812,
+          "hac_t": -0.15908814669813676,
+          "hac_n": 614
+        }
+      },
+      "paths": [
+        {
+          "rest": {
+            "n_periods": 624,
+            "n_traded": 613,
+            "always_cum": 0.09330388927502709,
+            "always_maxdd": -0.10848230242059387,
+            "gated_cum": 0.08131476000509386,
+            "gated_maxdd": -0.09921502252329262,
+            "cost": 0.0,
+            "ret": "r_rest",
+            "flag": "SAFE_ixic"
+          },
+          "d10": {
+            "n_periods": 62,
+            "n_traded": 60,
+            "always_cum": 0.2612359936483384,
+            "always_maxdd": -0.1716220834504223,
+            "gated_cum": 0.2452190061166153,
+            "gated_maxdd": -0.1966189798090432,
+            "cost": 0.0,
+            "ret": "r_10d",
+            "flag": "SAFE_ixic"
+          },
+          "cost": 0.0
+        }
+      ]
+    },
+    "SAFE5pct": {
+      "n": 624,
+      "n_veto": 15,
+      "tests": {
+        "r_rest": {
+          "flag": "SAFE5pct",
+          "ret": "r_rest",
+          "n_safe": 609,
+          "n_veto": 15,
+          "mean_safe": 0.00016101466179842914,
+          "mean_veto": 0.0009783441202927622,
+          "diff": -0.0008173294584943331,
+          "sd_safe": 0.008609841337927143,
+          "sd_veto": 0.01157608709936469,
+          "win_safe": 0.4975369458128079,
+          "win_veto": 0.4,
+          "welch_t": -0.262513048032142,
+          "low_power": true,
+          "n_non_safe": 61,
+          "n_non_veto": 2,
+          "mean_non_safe": 0.0023839161545543223,
+          "mean_non_veto": -0.006587193318953688,
+          "diff_non": 0.00897110947350801,
+          "welch_t_non": null,
+          "low_power_non": true
+        },
+        "r_10d": {
+          "flag": "SAFE5pct",
+          "ret": "r_10d",
+          "n_safe": 601,
+          "n_veto": 13,
+          "mean_safe": 0.0023824151190137027,
+          "mean_veto": 0.0027877365011431676,
+          "diff": -0.00040532138212946494,
+          "sd_safe": 0.04029549429513203,
+          "sd_veto": 0.025079440631697925,
+          "win_safe": 0.46422628951747086,
+          "win_veto": 0.5384615384615384,
+          "welch_t": -0.05459346785564848,
+          "low_power": true,
+          "n_non_safe": 60,
+          "n_non_veto": 2,
+          "mean_non_safe": 0.0044285338484525505,
+          "mean_non_veto": 0.006750833239486054,
+          "diff_non": -0.002322299391033503,
+          "welch_t_non": null,
+          "low_power_non": true,
+          "hac_b": -0.00040532138212943936,
+          "hac_t": -0.048190445087288786,
+          "hac_n": 614
+        }
+      },
+      "paths": [
+        {
+          "rest": {
+            "n_periods": 624,
+            "n_traded": 609,
+            "always_cum": 0.09330388927502709,
+            "always_maxdd": -0.10848230242059387,
+            "gated_cum": 0.07845754648456227,
+            "gated_maxdd": -0.09843599947843829,
+            "cost": 0.0,
+            "ret": "r_rest",
+            "flag": "SAFE5pct"
+          },
+          "d10": {
+            "n_periods": 62,
+            "n_traded": 60,
+            "always_cum": 0.2612359936483384,
+            "always_maxdd": -0.1716220834504223,
+            "gated_cum": 0.2452190061166153,
+            "gated_maxdd": -0.1966189798090432,
+            "cost": 0.0,
+            "ret": "r_10d",
+            "flag": "SAFE5pct"
+          },
+          "cost": 0.0
+        }
+      ]
+    },
+    "000905_COMBO": {
+      "n": 624,
+      "n_veto": 32,
+      "tests": {
+        "r_rest": {
+          "flag": "SAFE",
+          "ret": "r_rest",
+          "n_safe": 592,
+          "n_veto": 32,
+          "mean_safe": 0.00016089428701446625,
+          "mean_veto": -0.0017192159905542737,
+          "diff": 0.0018801102775687399,
+          "sd_safe": 0.011399575768820775,
+          "sd_veto": 0.017578348136091142,
+          "win_safe": 0.5050675675675675,
+          "win_veto": 0.40625,
+          "welch_t": 0.589044386374934,
+          "low_power": false,
+          "n_non_safe": 60,
+          "n_non_veto": 3,
+          "mean_non_safe": 0.003998394102568251,
+          "mean_non_veto": -0.013110140295249484,
+          "diff_non": 0.017108534397817735,
+          "welch_t_non": 1.5695047662525137,
+          "low_power_non": true
+        },
+        "r_10d": {
+          "flag": "SAFE",
+          "ret": "r_10d",
+          "n_safe": 583,
+          "n_veto": 31,
+          "mean_safe": 0.004829931005151063,
+          "mean_veto": -0.01280545970161361,
+          "diff": 0.017635390706764672,
+          "sd_safe": 0.05606932174750134,
+          "sd_veto": 0.04712818394599351,
+          "win_safe": 0.5180102915951973,
+          "win_veto": 0.41935483870967744,
+          "welch_t": 1.9786690135443867,
+          "low_power": false,
+          "n_non_safe": 59,
+          "n_non_veto": 3,
+          "mean_non_safe": 0.006819442653965135,
+          "mean_non_veto": 0.015289442620402069,
+          "diff_non": -0.008469999966436933,
+          "welch_t_non": -0.26126333204374486,
+          "low_power_non": true,
+          "hac_b": 0.017635390706764578,
+          "hac_t": 2.0315761710587186,
+          "hac_n": 614
+        }
+      },
+      "paths": [
+        {
+          "rest": {
+            "n_periods": 624,
+            "n_traded": 592,
+            "always_cum": -0.0031146693092709565,
+            "always_maxdd": -0.1694216958011323,
+            "gated_cum": 0.058534105551696136,
+            "gated_maxdd": -0.18164323329203036,
+            "cost": 0.0,
+            "ret": "r_rest",
+            "flag": "SAFE"
+          },
+          "d10": {
+            "n_periods": 62,
+            "n_traded": 59,
+            "always_cum": 0.4175150024096199,
+            "always_maxdd": -0.2301967860712788,
+            "gated_cum": 0.3583617958787999,
+            "gated_maxdd": -0.28049124483113375,
+            "cost": 0.0,
+            "ret": "r_10d",
+            "flag": "SAFE"
+          },
+          "cost": 0.0
+        }
+      ]
+    },
+    "510300_COMBO": {
+      "n": 624,
+      "n_veto": 37,
+      "tests": {
+        "r_rest": {
+          "flag": "SAFE",
+          "ret": "r_rest",
+          "n_safe": 587,
+          "n_veto": 37,
+          "mean_safe": 0.0004162754411929253,
+          "mean_veto": 0.0012174328424820334,
+          "diff": -0.0008011574012891081,
+          "sd_safe": 0.009042172098948595,
+          "sd_veto": 0.009746362329246246,
+          "win_safe": 0.48722316865417375,
+          "win_veto": 0.5675675675675675,
+          "welch_t": -0.4806597597315999,
+          "low_power": false,
+          "n_non_safe": 60,
+          "n_non_veto": 3,
+          "mean_non_safe": 0.0024715353845941998,
+          "mean_non_veto": -0.005234661226737621,
+          "diff_non": 0.0077061966113318205,
+          "welch_t_non": 3.3598597634330636,
+          "low_power_non": true
+        },
+        "r_10d": {
+          "flag": "SAFE",
+          "ret": "r_10d",
+          "n_safe": 580,
+          "n_veto": 34,
+          "mean_safe": 0.003148178764703112,
+          "mean_veto": 0.0016005048608787108,
+          "diff": 0.0015476739038244014,
+          "sd_safe": 0.04183664846879499,
+          "sd_veto": 0.027981280283313523,
+          "win_safe": 0.47413793103448276,
+          "win_veto": 0.5,
+          "welch_t": 0.2992452841955512,
+          "low_power": false,
+          "n_non_safe": 59,
+          "n_non_veto": 3,
+          "mean_non_safe": 0.004289749181059169,
+          "mean_non_veto": 0.015883334265944977,
+          "diff_non": -0.011593585084885807,
+          "welch_t_non": -0.6454425915318621,
+          "low_power_non": true,
+          "hac_b": 0.0015476739038243897,
+          "hac_t": 0.26666312767230893,
+          "hac_n": 614
+        }
+      },
+      "paths": [
+        {
+          "rest": {
+            "n_periods": 624,
+            "n_traded": 587,
+            "always_cum": 0.30183453284755535,
+            "always_maxdd": -0.11165958196085912,
+            "gated_cum": 0.24670772545458464,
+            "gated_maxdd": -0.11165958196085912,
+            "cost": 0.0,
+            "ret": "r_rest",
+            "flag": "SAFE"
+          },
+          "d10": {
+            "n_periods": 62,
+            "n_traded": 59,
+            "always_cum": 0.28995513761827185,
+            "always_maxdd": -0.16291907598676292,
+            "gated_cum": 0.23145787002280094,
+            "gated_maxdd": -0.185756360682919,
+            "cost": 0.0,
+            "ret": "r_10d",
+            "flag": "SAFE"
+          },
+          "cost": 0.0
+        },
+        {
+          "rest": {
+            "n_periods": 624,
+            "n_traded": 587,
+            "always_cum": -0.3025323882727251,
+            "always_maxdd": -0.3433357367254427,
+            "gated_cum": -0.30690653539302626,
+            "gated_maxdd": -0.3331691422689619,
+            "cost": 0.001,
+            "ret": "r_rest",
+            "flag": "SAFE"
+          },
+          "d10": {
+            "n_periods": 62,
+            "n_traded": 59,
+            "always_cum": 0.21262563398205958,
+            "always_maxdd": -0.17140347559626523,
+            "gated_cum": 0.16106247177004263,
+            "gated_maxdd": -0.19483788499158083,
+            "cost": 0.001,
+            "ret": "r_10d",
+            "flag": "SAFE"
+          },
+          "cost": 0.001
+        },
+        {
+          "rest": {
+            "n_periods": 624,
+            "n_traded": 587,
+            "always_cum": -0.8538643043979024,
+            "always_maxdd": -0.8573173226698437,
+            "gated_cum": -0.8406905016720667,
+            "gated_maxdd": -0.8434371190633112,
+            "cost": 0.0035,
+            "ret": "r_rest",
+            "flag": "SAFE"
+          },
+          "d10": {
+            "n_periods": 62,
+            "n_traded": 59,
+            "always_cum": 0.03869868930676734,
+            "always_maxdd": -0.19489159978734738,
+            "gated_cum": 0.0019215187054386629,
+            "gated_maxdd": -0.23247041364681265,
+            "cost": 0.0035,
+            "ret": "r_10d",
+            "flag": "SAFE"
+          },
+          "cost": 0.0035
+        }
+      ]
+    }
+  },
+  "daily": {
+    "PROXY": {
+      "n": 5314,
+      "n_veto": 281,
+      "tests": {
+        "r_rest": {
+          "flag": "SAFE_PROXY",
+          "ret": "r_rest",
+          "n_safe": 5033,
+          "n_veto": 281,
+          "mean_safe": 0.0008932035808438021,
+          "mean_veto": 0.003343110919758675,
+          "diff": -0.002449907338914873,
+          "sd_safe": 0.014141964700735551,
+          "sd_veto": 0.016761625217210065,
+          "win_safe": 0.5281144446652096,
+          "win_veto": 0.597864768683274,
+          "welch_t": -2.398707693920352,
+          "low_power": false,
+          "n_non_safe": 503,
+          "n_non_veto": 29,
+          "mean_non_safe": 0.001471981125760433,
+          "mean_non_veto": 0.008607911391791788,
+          "diff_non": -0.0071359302660313545,
+          "welch_t_non": -2.3529197706719214,
+          "low_power_non": false
+        },
+        "r_10d": {
+          "flag": "SAFE_PROXY",
+          "ret": "r_10d",
+          "n_safe": 5026,
+          "n_veto": 278,
+          "mean_safe": 0.005202935745338395,
+          "mean_veto": 0.0016584228576971018,
+          "diff": 0.003544512887641293,
+          "sd_safe": 0.053981492112380125,
+          "sd_veto": 0.05320741283990803,
+          "win_safe": 0.5411858336649423,
+          "win_veto": 0.5,
+          "welch_t": 1.0785498741383523,
+          "low_power": false,
+          "n_non_safe": 502,
+          "n_non_veto": 29,
+          "mean_non_safe": 0.005846023395625659,
+          "mean_non_veto": 0.0046475397047907345,
+          "diff_non": 0.0011984836908349242,
+          "welch_t_non": 0.11297839437180461,
+          "low_power_non": false,
+          "hac_b": 0.003544512887641224,
+          "hac_t": 0.8810885898675931,
+          "hac_n": 5304
+        }
+      },
+      "paths": [
+        {
+          "rest": {
+            "n_periods": 5314,
+            "n_traded": 5033,
+            "always_cum": 131.74789083007755,
+            "always_maxdd": -0.5074365554194578,
+            "gated_cum": 53.04352477600714,
+            "gated_maxdd": -0.4960321431791217,
+            "cost": 0.0,
+            "ret": "r_rest",
+            "flag": "SAFE_PROXY"
+          },
+          "d10": {
+            "n_periods": 531,
+            "n_traded": 502,
+            "always_cum": 9.2586700313299,
+            "always_maxdd": -0.6912858174976908,
+            "gated_cum": 8.346906079403924,
+            "gated_maxdd": -0.6930249810099127,
+            "cost": 0.0,
+            "ret": "r_10d",
+            "flag": "SAFE_PROXY"
+          },
+          "cost": 0.0
+        }
+      ]
+    },
+    "US_ONLY": {
+      "n": 5314,
+      "n_veto": 314,
+      "tests": {
+        "r_rest": {
+          "flag": "SAFE_US",
+          "ret": "r_rest",
+          "n_safe": 5000,
+          "n_veto": 314,
+          "mean_safe": 0.0008841463546715435,
+          "mean_veto": 0.003229859928284475,
+          "diff": -0.0023457135736129316,
+          "sd_safe": 0.014135730219059948,
+          "sd_veto": 0.016587981527316525,
+          "win_safe": 0.5284,
+          "win_veto": 0.5859872611464968,
+          "welch_t": -2.4467980796907103,
+          "low_power": false,
+          "n_non_safe": 500,
+          "n_non_veto": 32,
+          "mean_non_safe": 0.001469165478038415,
+          "mean_non_veto": 0.007982912425007878,
+          "diff_non": -0.006513746946969463,
+          "welch_t_non": -2.2420307746724792,
+          "low_power_non": false
+        },
+        "r_10d": {
+          "flag": "SAFE_US",
+          "ret": "r_10d",
+          "n_safe": 4993,
+          "n_veto": 311,
+          "mean_safe": 0.005275524040922059,
+          "mean_veto": 0.000869148148510378,
+          "diff": 0.004406375892411682,
+          "sd_safe": 0.05402814415238292,
+          "sd_veto": 0.052452833634833634,
+          "win_safe": 0.542359303024234,
+          "win_veto": 0.4855305466237942,
+          "welch_t": 1.4326436333665076,
+          "low_power": false,
+          "n_non_safe": 499,
+          "n_non_veto": 32,
+          "mean_non_safe": 0.005962654390186912,
+          "mean_non_veto": 0.002941182979366956,
+          "diff_non": 0.0030214714108199557,
+          "welch_t_non": 0.2912872681686787,
+          "low_power_non": false,
+          "hac_b": 0.004406375892411718,
+          "hac_t": 1.1343269296891305,
+          "hac_n": 5304
+        }
+      },
+      "paths": [
+        {
+          "rest": {
+            "n_periods": 5314,
+            "n_traded": 5000,
+            "always_cum": 131.74789083007755,
+            "always_maxdd": -0.5074365554194578,
+            "gated_cum": 49.339292231216035,
+            "gated_maxdd": -0.48908801662236256,
+            "cost": 0.0,
+            "ret": "r_rest",
+            "flag": "SAFE_US"
+          },
+          "d10": {
+            "n_periods": 531,
+            "n_traded": 499,
+            "always_cum": 9.2586700313299,
+            "always_maxdd": -0.6912858174976908,
+            "gated_cum": 8.803140813435471,
+            "gated_maxdd": -0.6703143880356985,
+            "cost": 0.0,
+            "ret": "r_10d",
+            "flag": "SAFE_US"
+          },
+          "cost": 0.0
+        }
+      ]
+    }
+  },
+  "quality": {
+    "yahoo_1120": {
+      "sox": 8408.58984375,
+      "ixic": 22617.73046875,
+      "sox_ret": -0.10734182249194024,
+      "ixic_ret": -0.05282709601959734
+    },
+    "missing_us": {
+      "000300": 0,
+      "000905": 0,
+      "510300": 0
+    },
+    "m30_vs_daily_close_bad": 0,
+    "daily_splice": {
+      "steps": [
+        {
+          "label": "sina_new vs L008_sina",
+          "overlap_n": 4998,
+          "overlap_from": "2006-04-26",
+          "overlap_to": "2026-11-19",
+          "max_rel_err": 0.0,
+          "n_bad_gt_5bp": 0,
+          "bad_head": []
+        },
+        {
+          "label": "merged vs L004",
+          "overlap_n": 4996,
+          "overlap_from": "2006-04-24",
+          "overlap_to": "2026-11-13",
+          "max_rel_err": 0.00038754662040815227,
+          "n_bad_gt_5bp": 0,
+          "bad_head": []
+        }
+      ],
+      "l008_prefix_added": 2,
+      "l004_prefix_added": 313,
+      "first": "2005-01-04",
+      "last": "2026-11-23",
+      "n_total": 5315
+    }
+  }
+}

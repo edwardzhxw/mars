@@ -1,0 +1,54 @@
+# L007 检验结果（2026-11-18 18:29 之后运行；登记见 PREREG.md）
+
+## 沪深300 sh000300（主检验）
+样本 2024-04-23 至 2026-11-18，可用日 624（已去掉无昨收的首日）。HOLD 312 日（50.0%），HOLD_STRICT 137，GAP_UP 272，CONT_UP 359。
+【主定义】HOLD M1 r_rest（10:00→收盘）: n_HOLD=312 mean=0.044% sd=0.887% win=51.0% | n_OFF=312 mean=-0.015% sd=0.845% win=47.8% | HOLD−OFF=0.059% Welch t=0.85
+    M2 r_10d 重叠: : n_HOLD=307 mean=0.505% sd=4.409% win=49.2% | n_OFF=307 mean=0.043% sd=3.549% win=45.0% | HOLD−OFF=0.462% Welch t=1.43 | HAC b=0.462% t=1.37 (n=614, lags=10)
+    M2 r_10d 不重叠每10日: : n_HOLD=28 mean=0.974% sd=5.238% win=42.9% | n_OFF=34 mean=-0.837% sd=3.193% win=35.3% | HOLD−OFF=1.811% Welch t=1.57
+【次级分解】HOLD_STRICT M1 r_rest（10:00→收盘）: n_HOLD=137 mean=0.087% sd=0.921% win=54.7% | n_OFF=487 mean=-0.006% sd=0.850% win=47.8% | HOLD−OFF=0.093% Welch t=1.06
+    M2 重叠 HOLD−OFF=0.410% Welch t=1.05 | HAC t=1.36 b=0.410% | 不重叠 t=-1.06 diff=-0.960%
+【次级分解】GAP_UP M1 r_rest（10:00→收盘）: n_HOLD=272 mean=0.066% sd=0.848% win=51.1% | n_OFF=352 mean=-0.025% sd=0.879% win=48.0% | HOLD−OFF=0.091% Welch t=1.31
+    M2 重叠 HOLD−OFF=0.639% Welch t=1.92 | HAC t=2.31 b=0.639% | 不重叠 t=-0.99 diff=-0.894%
+【次级分解】CONT_UP M1 r_rest（10:00→收盘）: n_HOLD=359 mean=0.018% sd=0.835% win=49.9% | n_OFF=265 mean=0.009% sd=0.908% win=48.7% | HOLD−OFF=0.009% Welch t=0.12
+    M2 重叠 HOLD−OFF=0.084% Welch t=0.26 | HAC t=0.36 b=0.084% | 不重叠 t=0.88 diff=0.937%
+描述（不改规则）r_last ~ r_first: n=624 斜率=0.055 t=3.55 R²=1.98%
+经济意义（不含费）同日剩余: 每天买 累计=6.98% MDD=-10.85%；仅HOLD买 累计=13.33% MDD=-13.79% 入场日=312/624
+经济意义（不含费）10日不重叠: 每期都买 累计=-6.41% MDD=-22.44% 期=62；仅HOLD买 累计=26.81% MDD=-9.99% 入场期=28
+探索 DOWN(收盘<MA60) n=271 | M1 : n_HOLD=114 mean=-0.173% sd=0.753% win=40.4% | n_OFF=157 mean=-0.005% sd=0.816% win=47.1% | HOLD−OFF=-0.168% Welch t=-1.74 | M2 HAC t=1.07 b=0.619% Welch t=0.93
+探索 UP(收盘>=MA60) n=353 | M1 : n_HOLD=198 mean=0.169% sd=0.933% win=57.1% | n_OFF=155 mean=-0.025% sd=0.874% win=48.4% | HOLD−OFF=0.194% Welch t=2.00 | M2 HAC t=0.95 b=0.376% Welch t=1.16
+核对 2026-11-18: 昨收=3976.463 开=3991.164 10:00=3971.098 低30=3964.861 收=3983.767 HOLD=False STRICT=False GAP_UP=True CONT_UP=False r_rest=0.319%
+
+## 中证500 sh000905（稳健性）
+样本 2024-04-23 至 2026-11-18，可用日 624（已去掉无昨收的首日）。HOLD 337 日（54.0%），HOLD_STRICT 139，GAP_UP 281，CONT_UP 351。
+【主定义】HOLD M1 r_rest（10:00→收盘）: n_HOLD=337 mean=0.116% sd=1.114% win=55.5% | n_OFF=287 mean=-0.125% sd=1.232% win=43.6% | HOLD−OFF=0.241% Welch t=2.54
+    M2 r_10d 重叠: : n_HOLD=331 mean=0.949% sd=5.841% win=56.8% | n_OFF=283 mean=-0.110% sd=5.146% win=45.9% | HOLD−OFF=1.059% Welch t=2.39 | HAC b=1.059% t=2.54 (n=614, lags=10)
+    M2 r_10d 不重叠每10日: : n_HOLD=27 mean=0.346% sd=3.947% win=55.6% | n_OFF=35 mean=-0.108% sd=7.237% win=40.0% | HOLD−OFF=0.455% Welch t=0.31
+【次级分解】HOLD_STRICT M1 r_rest（10:00→收盘）: n_HOLD=139 mean=0.128% sd=1.209% win=61.9% | n_OFF=485 mean=-0.030% sd=1.164% win=46.6% | HOLD−OFF=0.158% Welch t=1.37
+    M2 重叠 HOLD−OFF=0.542% Welch t=0.97 | HAC t=1.18 b=0.542% | 不重叠 t=-0.81 diff=-1.298%
+【次级分解】GAP_UP M1 r_rest（10:00→收盘）: n_HOLD=281 mean=0.100% sd=1.193% win=56.9% | n_OFF=343 mean=-0.073% sd=1.156% win=44.3% | HOLD−OFF=0.174% Welch t=1.83
+    M2 重叠 HOLD−OFF=0.447% Welch t=0.97 | HAC t=1.10 b=0.447% | 不重叠 t=-0.50 diff=-0.721%
+【次级分解】CONT_UP M1 r_rest（10:00→收盘）: n_HOLD=351 mean=0.100% sd=1.094% win=54.4% | n_OFF=273 mean=-0.117% sd=1.263% win=44.3% | HOLD−OFF=0.217% Welch t=2.25
+    M2 重叠 HOLD−OFF=0.723% Welch t=1.60 | HAC t=1.98 b=0.723% | 不重叠 t=-0.32 diff=-0.500%
+描述（不改规则）r_last ~ r_first: n=624 斜率=0.059 t=4.16 R²=2.71%
+经济意义（不含费）同日剩余: 每天买 累计=-1.19% MDD=-16.94%；仅HOLD买 累计=44.59% MDD=-10.26% 入场日=337/624
+经济意义（不含费）10日不重叠: 每期都买 累计=-5.08% MDD=-33.57% 期=62；仅HOLD买 累计=7.50% MDD=-15.73% 入场期=27
+核对 2026-11-18: 昨收=6283.011 开=6301.353 10:00=6270.632 低30=6242.062 收=6282.216 HOLD=False STRICT=False GAP_UP=True CONT_UP=False r_rest=0.185%
+
+## 沪深300ETF 510300（稳健性，含费）
+样本 2024-04-23 至 2026-11-18，可用日 624（已去掉无昨收的首日）。HOLD 322 日（51.6%），HOLD_STRICT 121，GAP_UP 267，CONT_UP 353。
+【主定义】HOLD M1 r_rest（10:00→收盘）: n_HOLD=322 mean=0.097% sd=0.990% win=49.7% | n_OFF=302 mean=-0.012% sd=0.807% win=48.3% | HOLD−OFF=0.108% Welch t=1.50
+    M2 r_10d 重叠: : n_HOLD=316 mean=0.570% sd=4.529% win=51.6% | n_OFF=298 mean=0.101% sd=3.628% win=44.3% | HOLD−OFF=0.470% Welch t=1.42 | HAC b=0.470% t=1.49 (n=614, lags=10)
+    M2 r_10d 不重叠每10日: : n_HOLD=29 mean=1.049% sd=5.139% win=55.2% | n_OFF=33 mean=-0.848% sd=3.160% win=30.3% | HOLD−OFF=1.896% Welch t=1.69
+【次级分解】HOLD_STRICT M1 r_rest（10:00→收盘）: n_HOLD=121 mean=0.109% sd=1.163% win=53.7% | n_OFF=503 mean=0.029% sd=0.834% win=47.9% | HOLD−OFF=0.080% Welch t=0.71
+    M2 重叠 HOLD−OFF=0.172% Welch t=0.39 | HAC t=0.51 b=0.172% | 不重叠 t=-1.24 diff=-1.170%
+【次级分解】GAP_UP M1 r_rest（10:00→收盘）: n_HOLD=267 mean=0.086% sd=0.941% win=50.6% | n_OFF=357 mean=0.013% sd=0.880% win=47.9% | HOLD−OFF=0.072% Welch t=0.98
+    M2 重叠 HOLD−OFF=0.504% Welch t=1.43 | HAC t=1.21 b=0.504% | 不重叠 t=0.41 diff=0.554%
+【次级分解】CONT_UP M1 r_rest（10:00→收盘）: n_HOLD=353 mean=0.043% sd=0.834% win=47.9% | n_OFF=271 mean=0.046% sd=0.995% win=50.6% | HOLD−OFF=-0.003% Welch t=-0.03
+    M2 重叠 HOLD−OFF=0.117% Welch t=0.35 | HAC t=0.45 b=0.117% | 不重叠 t=0.67 diff=0.706%
+描述（不改规则）r_last ~ r_first: n=624 斜率=0.069 t=4.16 R²=2.71%
+经济意义（往返成本 0.10%）同日剩余: 每天买 累计=-31.22% MDD=-34.33%；仅HOLD买 累计=-2.63% MDD=-15.81% 入场日=322/624
+经济意义（往返成本 0.10%）10日不重叠: 每期都买 累计=-8.74% MDD=-22.97% 期=62；仅HOLD买 累计=27.09% MDD=-12.65% 入场期=29
+经济意义（往返成本 0.35%）同日剩余: 每天买 累计=-85.59% MDD=-85.73%；仅HOLD买 累计=-56.52% MDD=-56.89% 入场日=322/624
+经济意义（往返成本 0.35%）10日不重叠: 每期都买 累计=-21.88% MDD=-26.78% 期=62；仅HOLD买 累计=18.26% MDD=-14.84% 入场期=29
+核对 2026-11-18: 昨收=4.042 开=4.059 10:00=4.048 低30=4.040 收=4.058 HOLD=True STRICT=False GAP_UP=True CONT_UP=False r_rest=0.247%
+
