@@ -1,0 +1,17 @@
+{
+  "python": "3.13.5",
+  "numpy": "2.5.5",
+  "pandas": "3.0.6",
+  "script_sha256": "d3bba9e057038c3e5148d7eb44c7a0d17894cdb0884ad6c4d6e2570cfa84d32b",
+  "protocol_sha256": "0a79271efa84770a83b63692ef4fcf6337faa02ca534d85546b0b91d1813dc88",
+  "source_predictions": "/workspace/ashare-forecast/research-progress/2026-11-24-interval-round1/results/oos_predictions.csv.gz",
+  "source_predictions_sha256": "5b8de1862df24d4400ad58aec6e49b9a09d50b928272be38f5b0183f0b2ed6eb",
+  "cutoff": "2026-11-09",
+  "n_rows": 15737,
+  "first_oos": "2013-01-07",
+  "last_origin": "2026-11-02",
+  "last_resolve": "2026-11-09",
+  "verify_coverage_checks": 16,
+  "verify_period_checks": 12,
+  "n_only_mix_lower_index_rows": 101
+}

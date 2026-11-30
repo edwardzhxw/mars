@@ -1,0 +1,34 @@
+{
+  "candidate": "C-2026-11-14-a",
+  "round": "lower-tail and early-path diagnostic on frozen first-round OOS (not a new candidate, not formal adoption)",
+  "created_at_shanghai": "2026-11-30T14:30:00+08:00",
+  "status": "frozen before execution; uses only 2026-11-24 first-round frozen predictions; retrospective pseudo out-of-sample",
+  "cutoff": "2026-11-09",
+  "source_predictions": "research-progress/2026-11-24-interval-round1/results/oos_predictions.csv.gz",
+  "do_not_modify": "research-progress/2026-11-24-interval-round1/**",
+  "no_new_market_data": true,
+  "no_new_interval_method": "Do not introduce HAR/ACI/asymmetric scales or retune quantiles in this round. Diagnosis only.",
+  "primary_asset": "sh_index_daily_em",
+  "robustness_assets": ["hs300_daily_em", "csi500", "cyb"],
+  "industry_summaries": "descriptive medians only; 16 industries remain incomplete vs Shanghai calendar; no interpolation",
+  "horizons_and_types": ["end80 h=5", "end80 h=20", "path90 h=5", "path90 h=20"],
+  "subperiods": ["2013-2019", "2020-2026"],
+  "vol_bins": "as stored in frozen predictions (sigma20 terciles of the 520 calibration origins)",
+  "pre_registered_questions": [
+    "Q1 Transition counts: for lower and upper misses separately, count origins that miss under both methods, only sigma20, only sigma_mix, or neither. Net mix lower-miss change must equal only-mix minus only-base.",
+    "Q2 Among only-mix lower misses: is mix half-width strictly smaller than base? How far was the outcome past the mix bound, and would it have been covered by the base bound?",
+    "Q3 Miss rates and coverage by vol-bin x period for both methods, primary asset first, then robustness indices.",
+    "Q4 Score decomposition: mean[2*(w_mix-w_base)] vs mean[(2/alpha)*(penalty_mix-penalty_base)], alpha=0.2 for end and 0.1 for path. For 2013-2019 path score deterioration, split the penalty change into (a) new misses created by narrowing, (b) old misses whose shortfall grew because width shrank, (c) fixed misses, (d) still covered.",
+    "Q5 For end intervals, report lower-shortfall and upper-shortfall distributions on miss days; check whether mix transfers misses from the upper side to the lower side rather than reducing left-tail risk.",
+    "Q6 Width ratio w_mix/w_base by vol bin: is narrowing concentrated in the low-vol bin, where first-round coverage was previously too low under sigma20?"
+  ],
+  "pass_or_fail_scope": "This round does not re-open the first-round provisional screen and cannot pass the candidate. It only explains why the lower tail and early path score failed the comprehensive-pass standard.",
+  "forbidden": [
+    "methodology changes",
+    "predictions changes",
+    "trades",
+    "third-round completed claim",
+    "filling missing Shenwan sessions by interpolation",
+    "using data after 2026-11-09"
+  ]
+}

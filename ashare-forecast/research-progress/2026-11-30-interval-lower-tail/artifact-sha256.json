@@ -1,0 +1,92 @@
+[
+  {
+    "path": "ashare-forecast/research-progress/README.md",
+    "bytes": 2464,
+    "sha256": "7e9382ad55144d668dfe268bee8eba3fa505c58054c3586acd180a3ae076d056"
+  },
+  {
+    "path": "ashare-forecast/research-progress/2026-11-30-interval-lower-tail/README.md",
+    "bytes": 10506,
+    "sha256": "bd99c17fc70e503eef274ba95d7b6cf582aca71180014af4c68bc30f81505409"
+  },
+  {
+    "path": "ashare-forecast/research-progress/2026-11-30-interval-lower-tail/edward-summary.md",
+    "bytes": 1502,
+    "sha256": "2c1682e494d84fac105ab891baaf68fc7395c487b49b140c531dccd27f5e51b4"
+  },
+  {
+    "path": "ashare-forecast/research-progress/2026-11-30-interval-lower-tail/protocol.json",
+    "bytes": 2832,
+    "sha256": "0a79271efa84770a83b63692ef4fcf6337faa02ca534d85546b0b91d1813dc88"
+  },
+  {
+    "path": "ashare-forecast/research-progress/2026-11-30-interval-lower-tail/requirements.txt",
+    "bytes": 13,
+    "sha256": "7c3194b101c68d4c524948fd09ec3dff5e7ecf54f11e8ccc23440ff932a604e7"
+  },
+  {
+    "path": "ashare-forecast/research-progress/2026-11-30-interval-lower-tail/run_experiment.py",
+    "bytes": 23688,
+    "sha256": "d3bba9e057038c3e5148d7eb44c7a0d17894cdb0884ad6c4d6e2570cfa84d32b"
+  },
+  {
+    "path": "ashare-forecast/research-progress/2026-11-30-interval-lower-tail/results/run-metadata.json",
+    "bytes": 708,
+    "sha256": "3797bba7e94513d178fea82bd26ec8ef395ae78d51daccf63a290d18b07f3956"
+  },
+  {
+    "path": "ashare-forecast/research-progress/2026-11-30-interval-lower-tail/results/highlights.json",
+    "bytes": 9360,
+    "sha256": "891493feef1c252b4ca84ce80c1b14a3c35cb44522c531529e4ff370e2b0f18b"
+  },
+  {
+    "path": "ashare-forecast/research-progress/2026-11-30-interval-lower-tail/results/transitions.csv",
+    "bytes": 91200,
+    "sha256": "ad05d2ed98991296d7f1da085cce79220643f47bcb094c0109222c390f021c58"
+  },
+  {
+    "path": "ashare-forecast/research-progress/2026-11-30-interval-lower-tail/results/bin_period_rates.csv",
+    "bytes": 216492,
+    "sha256": "bb1c54fcffc8f3c1b62b06a067c8957181f34fb9896b4214917952f2806d701c"
+  },
+  {
+    "path": "ashare-forecast/research-progress/2026-11-30-interval-lower-tail/results/score_decomposition.csv",
+    "bytes": 150429,
+    "sha256": "7d10b30bbc1acadf685c20390bb6c08872d11bfadf8a0f0f76ef7de28597996b"
+  },
+  {
+    "path": "ashare-forecast/research-progress/2026-11-30-interval-lower-tail/results/shortfall_summary.csv",
+    "bytes": 65496,
+    "sha256": "5c79b0c0b0d7547f36457bcdcc5fac9b0860c594b3eaf1539646b8e40c5b768f"
+  },
+  {
+    "path": "ashare-forecast/research-progress/2026-11-30-interval-lower-tail/results/industry_median_lower.csv",
+    "bytes": 747,
+    "sha256": "4df9acbb73362fd17d0359bb0dab8e122de4268733665991b63b94f30b036527"
+  },
+  {
+    "path": "ashare-forecast/research-progress/2026-11-30-interval-lower-tail/results/only_mix_lower_misses_indices.csv",
+    "bytes": 18221,
+    "sha256": "d395a676aae79197572976778af899810574e6b5f9ce3619b2e6810c85a126c4"
+  },
+  {
+    "path": "ashare-forecast/research-progress/2026-11-30-interval-lower-tail/scratch/papers/2507.05470.pdf",
+    "bytes": 3962995,
+    "sha256": "97ab6b98af69f648e86a603bcb559b4a751a194d8a18887be108d8de8d2df5b6"
+  },
+  {
+    "path": "ashare-forecast/research-progress/2026-11-30-interval-lower-tail/scratch/papers/2507.05470.txt",
+    "bytes": 100666,
+    "sha256": "bd486d2767bfa800c79c73a24c97a2a066dfd5b9933a2b9cec7279d21844b97b"
+  },
+  {
+    "path": "ashare-forecast/study-notes/README.md",
+    "bytes": 8093,
+    "sha256": "e5dde098f62d59215351197164fedd3f468b7475809001949500c9d82be5873b"
+  },
+  {
+    "path": "ashare-forecast/study-notes/2026-11-30-weekday-interval-lower-tail.md",
+    "bytes": 9987,
+    "sha256": "be47d5af2427f6d1ebc1c9174708a8e788e4ada4476aca4c8fbbe72680bc81c9"
+  }
+]
