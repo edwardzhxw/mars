@@ -1,0 +1,978 @@
+                                                Assessing the conditional calibration of interval forecasts using
+                                                             decompositions of the interval score
+                                                                     Sam Allen∗              Julia Burnello†               Johanna Ziegel‡
+arXiv:2508.18034v1 [stat.ME] 25 Aug 2025
+
+
+
+
+                                                                                                     Abstract
+                                                      Forecasts for uncertain future events should be probabilistic. Probabilistic forecasts are commonly
+                                                  issued as prediction intervals, which provide a measure of uncertainty in the unknown outcome whilst
+                                                  being easier to understand and communicate than full predictive distributions. The calibration of a
+                                                  (1 − α)-level prediction interval can be assessed by checking whether the probability that the outcome
+                                                  falls within the interval is equal to 1 − α. However, such coverage checks are typically unconditional
+                                                  and therefore relatively weak. Although this is well known, there is a lack of methods to assess the
+                                                  conditional calibration of interval forecasts. In this work, we demonstrate how this can be achieved
+                                                  via decompositions of the well-known interval (or Winkler) score. We study notions of calibration for
+                                                  interval forecasts and then introduce a decomposition of the interval score based on isotonic distributional
+                                                  regression. This decomposition exhibits many desirable properties, both in theory and in practice, which
+                                                  allows users to accurately assess the conditional calibration of interval forecasts. This is illustrated on
+                                                  simulated data and in three applications to benchmark regression datasets.
+
+
+                                           1      Introduction
+                                           Reliable forecasts are essential for effective decision making in the face of uncertainty. Forecasts are commonly
+                                           issued as prediction intervals, which specify a range within which the outcome is expected to lie with a
+                                           certain probability. Prediction intervals account for the uncertainty in the unknown outcome, in contrast to
+                                           traditional point forecasts, and additionally serve as a convenient means to communicate the output from
+                                           full predictive distributions to forecast users. They are therefore widely reported in a variety of application
+                                           domains: national weather centres commonly issue interval forecasts for variables such as temperature and
+                                           precipitation; epidemiological forecasts often take the form of a collection of prediction intervals at several
+                                           probability levels, such as those available in the COVID-19 Forecast Hub (2020); while prediction intervals
+                                           have also been requested in popular forecasting competitions (Makridakis et al., 2020, 2022). In the following,
+                                           the terms interval forecast and prediction interval are used interchangeably.
+                                                Interval forecasts have gained considerable attention recently due to the development of conformal pre-
+                                           diction algorithms that can generate prediction intervals that are calibrated (or valid) by construction (Vovk
+                                           et al., 2022, Section 2). Generally, a (1 − α)-level prediction interval, for α ∈ (0, 1), is said to be calibrated
+                                           if it contains the outcome with probability 1 − α. This can be assessed in practice by checking that the
+                                           empirical coverage of the prediction intervals is close to 1 − α. It has repeatedly been acknowledged that
+                                           such unconditional checks for calibration are insufficient, since biases can cancel out in such a way that the
+                                           forecasts have the correct marginal coverage despite being clearly miscalibrated in particular circumstances
+                                           (Christoffersen, 1998). For example, many conformal predictive algorithms achieve unconditional calibration
+                                           despite issuing prediction intervals of a fixed length, which do not adapt to covariates or the complexity of
+                                           the forecasting task (see e.g. the discussion in Romano et al., 2019).
+                                                It is therefore desirable to additionally assess the conditional calibration of interval forecasts. In practice,
+                                           conditional calibration is typically evaluated by grouping together forecasts according to some additional
+                                           information, and then assessing calibration separately for the forecasts in each of these groups. For example,
+                                               ∗ Institute of Statistics, Karlsruhe Institute of Technology, Karlsruhe, Germany. sam.allen@kit.edu
+                                               † Independent researcher, julia.burnello@gmail.com
+                                               ‡ Seminar for Statistics, ETH Zurich, Zurich, Switzerland. ziegel@stat.math.ethz.ch
+
+
+
+
+                                                                                                          1
+interval forecasts could be assessed separately in different periods of time, or regions of space, or conditionally
+on aspects of the interval itself; Feldman et al. (2021) and Sebastián et al. (2024), for example, propose
+conditioning on the length of the prediction interval.
+    The conditional calibration of point forecasts and predictive distributions can be assessed using decom-
+positions of scoring functions (Gneiting, 2011) and scoring rules (Gneiting and Raftery, 2007) respectively.
+While scoring functions and scoring rules summarise forecast accuracy in a single number, thus allowing
+competing forecasters to be ranked and compared, they can be decomposed into terms that measure differ-
+ent aspects of forecast performance, including forecast miscalibration. Sanders (1963) and Murphy (1973)
+first proposed decompositions of the squared error, which DeGroot and Fienberg (1982) and Bröcker (2009)
+generalised to any scoring rule. Bentzien and Friederichs (2014) applied the decomposition to the quantile
+score (or pinball loss), and Gneiting and Resin (2023) introduced a general framework for decomposing scor-
+ing functions for specific functionals of a predictive distribution. A detailed history of score decompositions
+is provided by Mitchell (2020).
+    Several recent studies have proposed estimating score decomposition terms using isotonic regression:
+Dimitriadis et al. (2021) originally proposed this when evaluating probability forecasts for binary outcomes;
+Gneiting and Resin (2023) extend this further to forecasts for particular functionals, which is applied to
+quantile forecasts by Gneiting et al. (2023); while Arnold et al. (2024) employ isotonic distributional regres-
+sion (IDR; Henzi et al., 2021) to estimate the decomposition terms for the continuous ranked probability
+score (CRPS; Matheson and Winkler, 1976) when evaluating the conditional calibration of full predictive
+distributions.
+    However, despite the importance of prediction intervals in many application domains, no score decom-
+positions have been proposed to assess the conditional calibration of interval forecasts. In this work, we list
+several notions of interval forecast calibration, and then demonstrate how a strong notion of interval forecast
+calibration can be assessed via decompositions of the interval score (also referred to as the Winkler score),
+which is the canonical scoring function with which to assess interval forecasts (Winkler, 1972; Gneiting and
+Raftery, 2007). Following the work described above, by estimating the decomposition terms using isotonic
+distributional regression, we obtain a convenient framework with which to assess a strong conditional notion
+of the calibration of prediction intervals. We show that the resulting decomposition terms provide informa-
+tion that is not available from simply comparing the average length of unconditionally calibrated prediction
+intervals, which is commonly performed in practice (Shafer and Vovk, 2008; Fontana et al., 2023).
+    Notions of coverage and calibration of interval forecasts are introduced and compared in the following
+section, before Section 3 demonstrates how these can be assessed using decompositions of the interval score.
+These decompositions are applied to simulated data in Section 4, and baseline regression datasets in Section
+5. All proofs are deferred to Appendix A.1, while R code to reproduce the results herein is available at
+https://github.com/sallen12/CondIntCal_rep.
+
+
+2    Calibration of interval forecasts
+Suppose that we wish to forecast a real-valued outcome variable Y ∈ R, and our forecast takes the form of
+a central 1 − α prediction interval for some arbitrary fixed α ∈ (0, 1). We treat the interval forecast here as
+a random interval, with lower and upper bounds denoted by L ∈ R and U ∈ R, respectively, with L < U
+almost surely. In practice, forecast evaluation is performed over a set of many forecasts and observations,
+which correspond to realisations of [L, U ] and Y . We denote by P the joint distribution of L, U and Y , and,
+where relevant, assume that equalities involving these random variables hold almost surely.
+   The prediction interval [L, U ] may arise from the quantiles of a (random) predictive distribution F .
+We denote by Qα (F ) the set of α-quantiles of F , and by qα (F ) an arbitrary element of this set. The set
+of quantiles Qα (F ) is either a singleton, making qα (F ) the unique α-quantile of F , or a closed interval
+between the lower and upper α-quantiles of F . We simplify the notation to Qα (Y ) and qα (Y ) to denote
+the α-quantiles of the marginal distribution of Y , and Qα (Y | X) and qα (Y | X) for the α-quantiles of the
+conditional distribution of Y given a random variable X.
+   The calibration of an interval forecast is typically assessed by checking whether the outcome falls within
+the interval with the desired coverage level,
+
+                                             P(Y ∈ [L, U ]) = 1 − α.                                           (1)
+
+
+                                                        2
+However, (1) ignores that [L, U ] is a central prediction interval, in that it neglects the probabilities with which
+the outcome falls above and below the interval; we additionally want that P(Y < L) = P(Y > U ) = α/2.
+We generalise this slightly by defining an interval forecast as (unconditionally) calibrated if it satisfies the
+following requirement.
+Definition 1. An interval forecast [L, U ] is unconditionally calibrated if
+                                    α                                         α
+                      P(Y < L) ≤      ≤ P(Y ≤ L),        and    P(Y > U ) ≤     ≤ P(Y ≥ U ).                     (2)
+                                    2                                         2
+   If a forecast is unconditionally calibrated according to (2), then
+
+                                    P(Y ∈ (L, U )) ≤ 1 − α ≤ P(Y ∈ [L, U ]),                                     (3)
+
+which simplifies to (1) when P(Y ∈ {L, U }) = 0. This generalised notion of unconditional calibration
+accounts for discontinuities in the joint distribution of (L, U, Y ). In the literature, accommodating discon-
+tinuities in the joint distribution is often achieved by weakening (1) to P(Y ∈ [L, U ]) ≥ 1 − α, allowing
+conservative prediction intervals to be calibrated. The additional lower bound in (3) strengthens the require-
+ment for calibration by limiting how conservative a calibrated prediction interval can be.
+    The definition of unconditional interval calibration at (2) is still fairly weak, since it averages across all
+possible forecasts and observations, neglecting possible conditional biases. One could argue that it therefore
+provides a minimum requirement for forecasts to be considered reliable, justifying checks for unconditional
+calibration in practice. However, it has repeatedly been remarked that forecasts should be conditionally
+calibrated, since this ensures that forecasts can be taken at face value in particular forecasting cases, not
+just on average (see e.g. Christoffersen, 1998; Shafer and Vovk, 2008; Fontana et al., 2023). We adopt the
+following definition of conditional interval calibration.
+Definition 2. An interval forecast [L, U ] is auto-calibrated if
+
+                                L ∈ Q α2 (Y | L, U ),    and U ∈ Q1− α2 (Y | L, U ).                             (4)
+
+   That is, L and U are conditional quantiles of Y given the interval forecast itself. This can equivalently
+be written as
+                              α                                                      α
+        P(Y < L | L, U ) ≤      ≤ P(Y ≤ L | L, U ),      and    P(Y > U | L, U ) ≤     ≤ P(Y ≥ U | L, U ),       (5)
+                              2                                                      2
+showing that it provides a conditional generalisation of (2). If the conditional quantiles are unique, an
+interval forecast is auto-calibrated if and only if
+                                                   α                                 α
+                             P(Y < L | L, U ) =      ,   and    P(Y > U | L, U ) =     .                         (6)
+                                                   2                                 2
+This in turn implies that the interval forecast has the correct conditional coverage, P(Y ∈ [L, U ] | L, U ) =
+1 − α, which further implies correct unconditional coverage at (1).
+    This definition of conditional calibration is conditional on the interval forecast itself. This is akin to
+notions of auto-calibration of predictive distributions that are familiar in the forecast evaluation literature
+(Tsyplakov, 2011; Gneiting and Ranjan, 2013). However, while desirable in theory, auto-calibration is gener-
+ally difficult to assess in practice, since it is generally not possible to calculate the conditional distribution of
+Y given the forecast (see e.g. Candille and Talagrand, 2005; Arnold et al., 2024). Similarly, auto-calibration
+of interval forecasts is difficult to assess in practice since it requires knowledge of the conditional quantiles
+Qα/2 (Y | L, U ) and Q1−α/2 (Y | L, U ).
+    Rather than assessing conditional calibration with respect to all of the information provided by [L, U ],
+Arnold et al. (2024) propose a notion of isotonic calibration that evaluates forecasts with respect to a relevant
+subset of the information provided by the prediction interval. This leads to a conditional notion of forecast
+calibration that is slightly weaker than auto-calibration, but which facilitates an empirical assessment in
+practice. We follow a similar approach here for the calibration of interval forecasts.
+
+
+
+                                                           3
+Definition 3. An interval forecast [L, U ] is isotonically calibrated if
+
+                             L ∈ Q α2 (Y | A(L, U ))   and U ∈ Q1− α2 (Y | A(L, U )),                         (7)
+
+where A(L, U ) denotes the σ-lattice generated by L and U .
+
+   That is, L and U are quantiles of the isotonic conditional law of Y given the interval forecast (Arnold
+and Ziegel, 2025). We refer readers to Arnold and Ziegel (2025) and references therein for further details
+on σ-lattices and isotonic conditional laws. While isotonic calibration does not correspond to a conditional
+coverage guarantee as at (6), under mild conditions, it implies that
+
+                                   L ∈ Q α2 (Y | L)    and U ∈ Q1− α2 (Y | U ),                               (8)
+
+see Arnold and Ziegel (2025, Lemma 6.8). That is, the bounds L and U are quantile calibrated predictions for
+the α/2 and 1 − α/2 quantiles of Y respectively, in the sense of Gneiting and Resin (2023). The requirement
+at (8) could itself be used to define a notion of quantile calibration of interval forecasts, though since this is
+strictly weaker than isotonic calibration, we do not consider it in the following. Isotonic interval calibration
+additionally implies unconditional interval calibration, but is implied by auto-calibration. The relationships
+between these different notions of interval calibration are summarised below. Note that any conditional
+quantile Z ∈ Qβ (Y | L, U ) for some β ∈ (0, 1) can be written as Z = g(L, U ) for some (measurable) function
+g of L and U .
+Proposition 4. The following relationships hold between the notions of interval calibration:
+    (i) Auto-calibration implies unconditional calibration, but the converse is not true.
+
+ (ii) Isotonic calibration implies unconditional calibration, but the converse is not true.
+(iii) Auto-calibration implies isotonic calibration.
+ (iv) Isotonic calibration implies auto-calibration if, for any g(L, U ) ∈ Qβ (Y | L, U ), β ∈ {α/2, 1 − α/2}, it
+      holds that g is componentwise increasing.
+
+    If Y is continuous and the interval forecast is constant, then auto-calibration, isotonic calibration, and
+unconditional calibration are equivalent, since the interval [L, U ] is deterministic. More generally, auto-
+calibration is a stronger requirement than isotonic calibration, and both are much stronger than unconditional
+calibration. Isotonic and auto-calibration are equivalent if the conditional upper and lower quantiles of Y
+are ordered (formalised in part (iv) above), which is a natural requirement for informative predictions, and
+should be satisfied at least approximately in many relevant forecasting situations.
+    Unconditional calibration is straightforward to assess in practice by calculating the proportion of ob-
+servations that fall within the forecast intervals, whereas it is generally not possible to empirically assess
+the auto-calibration of interval forecasts. We demonstrate in the subsequent section how decompositions of
+the interval score can be used to assess isotonic calibration, following arguments in Arnold et al. (2024) for
+predictive distributions.
+
+
+3      Interval score decompositions
+3.1      The interval score
+Calibration is a necessary requirement for interval forecasts to be considered trustworthy. However, checks
+for calibration do not directly provide a means to compare competing forecasts. Instead, interval forecasts are
+typically compared using consistent scoring functions (Gneiting, 2011). A consistent scoring function takes
+a forecast and an observation as inputs, and outputs a numerical value that quantifies the forecast accuracy;
+consistent scoring functions are closely related to proper scoring rules for full predictive distributions with a
+lower score being indicative of a more accurate forecast (Gneiting and Raftery, 2007; Waghmare and Ziegel,
+2025).
+
+
+
+                                                         4
+   A scoring function is consistent for a functional of a distribution if the scoring function is minimised in
+expectation when the functional of the true outcome distribution is issued as the forecast. For example, a
+scoring function S : R3 → [0, ∞) is consistent for the central 1 − α prediction interval if
+
+                                           E[S([ℓ∗ , u∗ ], Y )] ≤ E[S([ℓ, u], Y )]                                   (9)
+
+for all ℓ∗ ∈ Qα/2 (Y ), u∗ ∈ Q1−α/2 (Y ), and ℓ, u ∈ R with ℓ < u. That is, the expected score is minimised
+when the interval forecast is derived from the relevant quantiles of the outcome Y . The scoring function
+is strictly consistent if equality holds in (9) if and only if ℓ ∈ Qα/2 (Y ) and u ∈ Q1−α/2 (Y ). Note that the
+interval forecast [ℓ, u] in (9) is not random.
+    Interval forecasts are typically assessed using the interval score, or Winkler score (Winkler, 1972; Gneiting
+and Raftery, 2007),
+                                                     2                       2
+                        ISα ([ℓ, u], y) = |u − ℓ| + 1{y < ℓ}(ℓ − y) + 1{y > u}(y − u)
+                                                     α                       α
+                                           2h                              i
+                                        =     QS α2 (ℓ, y) + QS1− α2 (u, y) ,
+                                          α
+where
+                                         QSα (x, y) = (1{y ≤ x} − α)(x − y)                                         (10)
+is the quantile score or pinball loss. The quantile score at level α is consistent for the α-quantile, and, as a
+sum of quantile scores, the interval score is therefore consistent for the central 1 − α prediction interval.
+    The interval score is equal to the length of the interval forecast plus a penalty if the outcome falls outside
+the interval. The penalty increases as α decreases, recognising that the 1 − α prediction interval should
+contain the outcome more often when α is close to zero. The interval score therefore implicitly rewards
+interval forecasts that are as short as possible, subject to containing the outcome with the desired coverage
+probability. This is made more explicit in the following section using decompositions of the interval score.
+    The interval score can be extended by applying non-decreasing transformations of ℓ, u and y, thereby
+changing how outcomes outside of the interval are penalised (Gneiting, 2011), and can also be generalised
+to non-central prediction intervals. These two extensions are considered in Appendix A.2.
+
+3.2     Population level decomposition of the interval score
+While scoring functions condense forecast performance into a single numeric value, expected scores can
+be decomposed into terms quantifying different aspects of forecast performance (Murphy, 1973; Bröcker,
+2009). Most commonly, forecasts are decomposed into three terms, quantifying the inherent uncertainty
+in the forecast scenario, the discriminative ability of the forecast, and the forecast miscalibration. While
+Bentzien and Friederichs (2014) and Gneiting et al. (2023) both consider decompositions of quantile scores,
+decompositions of the interval score have not been studied.
+    For the interval score, we can write
+
+                                    E[ISα ([L, U ], Y )] = UNC − DSCA + MCBA ,                                      (11)
+
+where
+
+               UNC = E[ISα ([q α2 (Y ), q1− α2 (Y )], Y )],
+              DSCA = E[ISα ([q α2 (Y ), q1− α2 (Y )], Y )] − E[ISα ([q α2 (Y | L, U ), q1− α2 (Y | L, U )], Y )],
+             MCBA = E[ISα ([L, U ], Y )] − E[ISα ([q α2 (Y | L, U ), q1− α2 (Y | L, U )], Y )],
+
+and the expectation is taken over both the interval forecast [L, U ] and the outcome Y . These decomposition
+terms can be defined using arbitrary α/2 and 1 − α/2 quantiles of Y (i.e. any qα/2 ∈ Qα/2 and q1−α/2 ∈
+Q1−α/2 ), since all result in the same expected interval score.
+   The first term, UNC, is the expected interval score with the unconditional α/2 and 1 − α/2 quantiles of
+Y used to construct the prediction interval. This term is independent of the forecast and depends only on
+the outcome, providing a measure of uncertainty in the forecasting scenario. The second term, DSCA , is the
+
+
+                                                              5
+expected improvement in score obtained by using the conditional quantiles of Y given the prediction interval
+[L, U ] to define the interval forecast rather than the unconditional quantiles of Y , providing a measure of
+the discrimination ability inherent in the forecast [L, U ]. This term acts negatively on the score, so that
+more informative forecasts yield lower interval scores. The final term, MCBA , is the expected improvement
+in score obtained by using the conditional quantiles of Y given the prediction interval [L, U ] to define the
+interval forecast rather than [L, U ] itself, providing a measure of the miscalibration in the forecast [L, U ].
+This term acts positively on the score, penalising forecasts that are miscalibrated.
+    Since the interval score is non-negative and strictly consistent for the central prediction interval, the
+decomposition at (11) satisfies several desirable properties.
+Proposition 5. The decomposition of the expected interval score at (11) satisfies the following properties:
+
+  (i) DSCA ≥ 0 with equality if and only if qα/2 (Y | L, U ) ∈ Qα/2 (Y ) and q1−α/2 (Y | L, U ) ∈ Q1−α/2 (Y ).
+ (ii) MCBA ≥ 0 with equality if and only if the interval forecast [L, U ] is auto-calibrated.
+    Of particular interest here is the miscalibration term, MCBA . This term provides a measure of how far the
+interval score for [L, U ] differs from that of an auto-calibrated forecast interval using the same information,
+thereby quantifying the extent to which the forecast [L, U ] is not auto-calibrated.
+    A similar decomposition can be used to evaluate isotonic interval calibration,
+
+                                    E[ISα ([L, U ], Y )] = UNC − DSCI + MCBI ,                                        (12)
+
+where UNC is as defined above, and
+
+          DSCI = E[ISα ([q α2 (Y ), q1− α2 (Y )], Y )] − E[ISα ([q α2 (Y | A(L, U )), q1− α2 (Y | A(L, U ))], Y )],
+         MCBI = E[ISα ([L, U ], Y )] − E[ISα ([q α2 (Y | A(L, U )), q1− α2 (Y | A(L, U ))], Y )].
+
+    This decomposition is similar to before, but with quantiles of the conditional distribution of Y given
+[L, U ] replaced with quantiles of the isotonic conditional law of Y given [L, U ]. Using properties of the
+isotonic conditional law (see Arnold and Ziegel, 2025), we can deduce that this isotonic decomposition has
+analogous desirable properties as the decomposition at (11).
+Proposition 6. The decomposition of the expected interval score at (12) satisfies the following properties:
+  (i) DSCI ≥ 0 with equality if and only if qα/2 (Y | A(L, U )) ∈ Qα/2 (Y ) and q1−α/2 (Y | A(L, U )) ∈
+      Q1−α/2 (Y ).
+ (ii) MCBI ≥ 0 with equality if and only if the interval forecast [L, U ] is isotonically calibrated.
+    In this case, the miscalibration term MCBI measures the extent to which the interval forecast [L, U ]
+deviates from an isotonically calibrated forecast. Since auto-calibration implies isotonic calibration (Section
+2), it follows that MCBI is also equal to zero when the forecast is auto-calibrated. More generally, the
+deviation from auto-calibration is always at least as large as the deviation from isotonic calibration, but
+these terms will often be the same since these two definitions are equivalent in many relevant forecasting
+situations (see Proposition 4).
+Proposition 7. It holds that
+                                        E[ISα ([L, U ], Y )] ≥ MCBA ≥ MCBI .
+
+Remark 8. The expected interval score could also be decomposed to provide a measure of unconditional
+miscalibration, along the lines of Bashaykh (2022, Section 2.4). However, since unconditional interval cali-
+bration can easily be assessed without such decompositions, we omit such an analysis here.
+
+
+
+
+                                                             6
+3.3     Sample level decomposition of the interval score
+In practice, evaluation is performed over a set of n interval forecasts [ℓ1 , u1 ], . . . , [ℓn , un ] and corresponding
+outcomes y1 , . . . , yn , which can be interpreted as realisations of the random interval [L, U ] and the outcome
+variable Y . To estimate the terms of the auto-calibration decomposition at (11), we require estimates of
+the conditional quantiles of Y given [L, U ]. However, assuming the forecasts [ℓ1 , u1 ], . . . , [ℓn , un ] are pairwise
+distinct, we only have one realisation of Y given each observed interval forecast. Estimation of the conditional
+quantiles therefore requires making some assumptions about the relationship between Y and [L, U ], which
+should ideally be as weak as possible.
+    Arnold and Ziegel (2025) demonstrate that the isotonic conditional law is the population version of
+isotonic distributional regression (IDR), a flexible non-parametric distributional regression procedure that
+assumes an isotonic relationship between the covariates and the outcome variable (Henzi et al., 2021). IDR
+exhibits in-sample optimality properties with respect to a large class of proper scoring rules, including the
+continuous ranked probability score (CRPS). Arnold et al. (2024) demonstrate that it can therefore be used
+within decompositions of the CRPS to measure isotonic calibration of predictive distributions. Since IDR is
+also optimal with respect to the interval score, a similar framework can be applied to decompositions of the
+interval score, facilitating an assessment of the isotonic calibration of interval forecasts.
+    To estimate the isotonic decomposition terms at (12), we apply IDR to the observations y1 , . . . , yn using
+the interval forecasts [ℓ1 , u1 ], . . . , [ℓn , un ] as covariates. IDR requires a partial order on the space of covariates,
+and we say that [ℓi , ui ] ≤ [ℓj , uj ] if ℓi ≤ ℓj and ui ≤ uj . That is, an interval forecast is larger (smaller) than
+another if the bounds of the interval are larger (smaller) than those of the other forecast; in this case, we say
+that the two forecasts are comparable (if they are not comparable, the intervals are nested). This ordering
+is implied if the interval forecasts are derived from distributions that are stochastically ordered (Arnold
+et al., 2024), and is closely related to the requirement given in Proposition 4(iv) for isotonic calibration and
+auto-calibration to be equivalent. In theory, other orderings on the space of interval forecasts could also be
+considered, though not all orderings will result in meaningful decomposition terms; this is discussed further
+in Appendix A.3.
+    Applying IDR to the interval forecasts and observations yields discrete predictive distributions F̃1 , . . . , F̃n ,
+and we denote by Q̃α,i the set of α-quantiles of F̃i , with q̃α,i = min Q̃α,i being the lower quantile of F̃i , for
+i = 1, . . . , n. We similarly denote by Q̄α the set of α-quantiles of y1 , . . . , yn , and q̄α = min Q̄α . The general
+idea is that IDR provides a recalibrated interval forecast, and forecasts are then assessed relative to this
+recalibrated prediction. In particular, we approximate the terms of (12) using the sample decomposition
+                                         n
+                                  b = 1
+                                        X
+                                 IS                                 [ − DSC
+                                            ISα ([ℓi , ui ], yi ) = UNC [ I + MCB
+                                                                              \I ,                                      (13)
+                                      n i=1
+
+where
+                                 n
+                          [ = 1
+                                X
+                          UNC       ISα ([q̄ α2 , q̄1− α2 ], yi ),                                                      (14)
+                              n i=1
+                                    n                                   n
+                                 1X                                  1X
+                          DSCI =
+                          [            ISα ([q̄ 2 , q̄1− 2 ], yi ) −
+                                                α        α                 ISα ([q̃ α2 ,i , q̃1− α2 ,i ], yi ),         (15)
+                                 n i=1                               n i=1
+                                 n                             n
+                         \I = 1                             1X
+                                X
+                         MCB        ISα ([ℓi , ui ], yi ) −       ISα ([q̃ α2 ,i , q̃1− α2 ,i ], yi ).                  (16)
+                              n i=1                         n i=1
+
+    Each of these terms corresponds to a sample estimate of the respective terms in (12). This decomposition
+is exact, in that the terms of the decomposition cancel out to recover the average interval score of the
+                                                                                                    [ ≥ 0 and this
+forecasts [ℓ1 , u1 ], . . . , [ℓn , un ]. Since the interval score is non-negative, it follows that UNC
+term is independent of the forecasts as in the population decomposition. Moreover, due to the in-sample
+optimality of IDR with respect to the interval score, this sample decomposition also exhibits the following
+desirable properties.
+Proposition 9. The sample decomposition of the interval score at (13) has the following properties:
+
+
+                                                                   7
+        d I ≥ 0 with equality if and only if q̄α/2 = q̃α/2,i and q̄α/2 = q̃1−α/2,i for all i = 1, . . . , n.
+    (i) DSC
+
+      \I ≥ 0 with equality if and only if ℓi ∈ Q̃α/2,i and ui ∈ Q̃1−α/2,i for all i = 1, . . . , n and (ℓ1 , . . . , ℓn ),
+ (ii) MCB
+      (u1 , . . . , un ) are valid solutions to the respective isotonic quantile regression problems.
+Remark 10. The last condition that (ℓ1 , . . . , ℓn ), (u1 , . . . , un ) are valid solutions to the respective isotonic
+quantile regression problems means that (ℓ1 , . . . , ℓn ) needs to be a minimiser of the criterion
+                                                          n
+                                                          X
+                                                                QSα/2 (xi , yi )                                               (17)
+                                                          i=1
+
+over all sequences (x1 , . . . , xn ) such that xi ≤ xj if [li , ui ] ≤ [lj , uj ], where the quantile score is defined
+at (10), and analogously for (u1 , . . . , un ). Any such solution will satisfy ℓi ∈ Q̃α/2,i for all i = 1, . . . , n.
+Conversely, while it is tempting to think that all sequences that satisfy ℓi ∈ Q̃α/2,i , i = 1, . . . , n and the
+ordering constraints, are valid solutions, this is unfortunately not true, see Jordan et al. (2022, Section 4.1).
+However, the sequence of lower quantiles, upper quantiles or any convex combination thereof is always a
+valid solution.
+Remark 11. The properties listed in Proposition 9 hold without any requirements on the data. However,
+for the terms of the sample decomposition to be practically meaningful, three things are required:
+     • Sufficient data is available: IDR typically requires an (effective) sample of size of at least n = 500 to
+       provide reasonable estimates of the decomposition terms.
+     • There is an (approximately) isotonic relationship between the interval forecasts [ℓ1 , u1 ], . . . , [ℓn , un ] and
+       the observations y1 , . . . , yn . This assumes that the original interval forecasts are already reasonably
+       good. This is not necessary for the theoretical properties of the decomposition terms derived in this
+       section to hold, but the notion of isotonic calibration is more informative when there is a stronger
+       isotonic relationship; essentially the conditioning is then based on more information, as highlighted by
+       Proposition 4(iv).
+     • The interval forecasts [ℓ1 , u1 ], . . . , [ℓn , un ] are (mostly) comparable, in that [ℓi , ui ] ≤ [ℓj , uj ] or [ℓi , ui ] ≥
+       [ℓj , uj ] holds for a large proportion of the data. Incomparable pairs of forecasts reduce the effective
+       sample size used to train IDR, which can violate the first requirement above.
+    We argue that these three properties are satisfied in many practical applications. If the forecasts are
+not comparable, or if a larger interval forecast does not imply a larger observation, then an assessment of
+conditional calibration is somewhat unnecessary, since the interval forecasts are clearly not informative. In
+some applications, the required sample size to fit IDR will be prohibitive, though we demonstrate in the
+following sections the practical utility of the isotonic decomposition of the interval score when sufficient data
+is available. IDR can also be computationally expensive if it is fit to large datasets, in which case it may be
+useful to combine IDR with subsample aggregation (subbagging) strategies designed to reduce computational
+cost (Henzi et al., 2021, Section 2.3).
+
+
+4         Simulation examples
+Following, Gneiting et al. (2007), suppose Y | µ ∼ N (µ, 1), where µ ∼ N (0, 1), and let τ be equal to 1 and
+−1 each with probability 1/2, independently of (µ, Y ). Consider the following forecast distributions:
+
+      •    The unconditional forecast: N (0, 2)
+      •    The ideal forecast:                 N (µ, 1)
+      •    The unfocused forecast:             (1/2)N (µ, 1) + (1/2)N (µ + τ, 1)
+      •    The mean-biased forecast:           N (µ + τ, 1)
+      •    The sign-biased forecast:           N (−µ, 1)
+      •    The mixed forecast:                 1{τ = 1}N (0, 2) + 1{τ = −1}N (−µ, 1)
+
+                                                                     8
+Figure 1: Miscalibration-discrimination plot for the ideal, the unconditional, the unfocused, the mean-biased
+(MB), the sign-based (SB) and the mixed forecaster with α = 0.1 and n = 1000. The miscalibration and
+discrimination terms of the isotonic interval score decomposition at (12) are shown on the x- and y-axis,
+respectively. The diagonal grey lines are isolines at different values of the interval score, with the green line
+indicating the uncertainty term of the decomposition, when MCB = DSC = 0.
+
+
+    We generated central 0.9-level prediction intervals from these six forecasts, and evaluated their calibration
+using the decomposition of the interval score proposed in the previous section. The unconditional and
+ideal prediction intervals are auto-calibrated, and therefore also isotonically and unconditionally calibrated.
+However, while the unconditional forecast contains no more information than the marginal distribution of
+the response Y , the ideal forecast has knowledge of µ, and should therefore be more discriminative. The
+unfocused prediction intervals are unconditionally calibrated, but neither isotonic nor auto-calibrated. The
+mean-biased, sign-biased, and mixed forecasts satisfy no notion of calibration considered here, but each
+contain different amounts of information.
+    We simulated n = 1000 realisations of µ, τ, and Y , and evaluated the calibration of the corresponding pre-
+diction intervals. For each method, IDR was applied to the 1000 prediction intervals using the isodistrreg
+package in R (Henzi, 2021), from which the (lower) α/2 and 1 − α/2 quantiles were obtained in order to
+calculate the interval score decomposition terms; while we chose q̃α/2,i and q̃1−α/2,i to be the lower α/2
+and 1 − α/2 quantiles of the corresponding IDR predictive distribution respectively, this choice is somewhat
+arbitrary and should not significantly affect the resulting decomposition terms, especially when n is large.
+The decomposition terms for the six forecasts are displayed in Figure 1. Miscalibration-discrimination plots
+display the discrimination term of the interval score decomposition against the miscalibration term, with
+parallel grey isolines corresponding to different mean interval scores (Dimitriadis et al., 2024), and the un-
+certainty term of the decomposition shown in green. Methods that issue more accurate forecasts, as assessed
+using the interval score, will be closer to the top left corner of the plot.
+    As expected, the climatological forecast is perfectly calibrated yet completely uninformative with MCBI =
+DSCI = 0. In this case, the forecast is constant, yielding constant IDR distributions F̃1 = · · · = F̃n with
+quantiles that correspond to the empirical quantiles of the realised observations. The ideal forecast is
+also calibrated, but considerably more discriminative, resulting in a lower average interval score. The fact
+that MCBI is not exactly zero for the ideal forecast is due to the finite sample size used to calculate the
+decomposition terms; the miscalibration term tends towards zero as the sample size increases. The mean-
+biased forecast receives a higher average score since it performs worse than the ideal forecast with respect to
+both miscalibration and discrimination. As a mixture between the ideal and the mean-biased forecasts, the
+unfocused forecast produces miscalibration and discrimination terms between those of its two component
+forecasts.
+    Although the sign-biased forecast contains the information provided by µ, it receives a discrimination
+
+
+                                                       9
+                                                        Original              Recalibrated
+                                  Interval score   Coverage Length         Coverage Length
+                Ideal                  4.23          0.88       3.29      0.87 - 0.92    3.29
+                Climatological         5.92          0.91       4.65      0.90 - 0.90    4.56
+                Unfocused              4.56          0.89       3.68      0.87 - 0.92    3.57
+                Mean-biased            6.55          0.73       3.29      0.87 - 0.92    3.86
+                Sign-biased           14.55          0.56       3.29      0.90 - 0.90    4.56
+                Mixed                 10.46          0.73       3.95      0.90 - 0.90    4.56
+
+Table 1: Coverage and length of the 0.9-level prediction intervals from the six forecasts in the simulation
+study, before and after recalibration using IDR. Average interval scores of the original forecasts are also
+shown. For the IDR-recalibrated intervals, the coverage is shown for both the open (L, U ) and closed [L, U ]
+intervals; the unconditional calibration of IDR ensures that 0.9 lies between these two coverages (see (3)).
+
+
+term of zero. The reason for this is that there is an antitonic relationship between the prediction intervals
+and the outcome, meaning the forecast contains no isotonic information, which is what is measured by
+the isotonic discrimination term. One could argue that this is a negative aspect of the decomposition
+proposed herein (and of score decompositions based on isotonic regression more generally). However, an
+antitonic relationship between the forecasts and outcomes is unlikely to manifest in practical applications,
+and one could argue that the conditional calibration of such forecasts is anyway irrelevant. Since the IDR
+recalibrated prediction intervals follow the same ordering as the original interval forecasts by design, the
+sign-biased interval forecasts are additionally strongly miscalibrated, resulting in the worst average interval
+score. The mixed forecast is equal to the climatological and sign-biased forecasts with equal probability, and
+therefore also has zero discrimination ability, as well as a miscalibration term halfway between those of the
+two forecasts.
+    Table 1 displays the average interval score for the six forecasts, as well as the unconditional coverage and
+average length of the prediction intervals before and after being recalibrated using IDR. For the recalibrated
+prediction intervals, we show the coverage of the open and closed interval forecasts, i.e. P(Y ∈ (L, U ))
+and P(Y ∈ [L, U ]). Since IDR yields prediction intervals that are unconditionally calibrated, the nominal
+coverage level 1 − α is situated between these two coverages (see (3)). The open and closed coverages are
+the same for the prediction intervals before recalibration, since P(Y ∈ {L, U }) = 0 for the original interval
+forecasts.
+    The average length of the interval forecasts can either increase or decrease after the recalibration pro-
+cedure, as only the order of the intervals is relevant and used to fit IDR. Hence, to determine whether the
+isotonic decomposition could reasonably be applied to a collection of interval forecasts in practice, one could
+count how many pairs of prediction intervals are ordered. If only a small number of prediction intervals
+are ordered, then the resulting IDR distributions will be coarse step functions, with sets of quantiles that
+correspond to relatively large intervals. In this case, the difference between P(Y ∈ (L, U )) and P(Y ∈ [L, U ])
+can be large, making the notion of calibration at (3) somewhat weaker.
+
+
+5     Applications
+5.1    Data
+In this section, we apply the interval score decomposition to prediction intervals obtained from several
+prediction algorithms applied to three baseline regression datasets. The data and methods are a subset of
+those considered by Romano et al. (2019). While Romano et al. (2019) study the average length and coverage
+of prediction intervals across 11 benchmark datasets, we present results separately for three of these datasets
+of different sizes, allowing us to analyse how the amount of data affects the interval score decomposition
+terms. We consider predictions for the Student-Teacher Achievement Ratio (STAR) in Tennessee (Mosteller,
+1995), for which n = 433 test data points are available; the usage of a bike sharing system in Washington
+D.C. (Fanaee-T and Gama, 2014) with n = 2178 test data points; and the number of comments that a
+Facebook post will receive (Singh, 2016) for which n = 8190.
+
+
+                                                      10
+    For each of the three datasets, prediction intervals were obtained from eight different methods. These
+methods include three versions of the original split conformal prediction algorithm (Vovk et al., 2018) using
+random forests (RF), ridge regression (Ridge), and neural networks (Net), as well as locally adaptive variants
+of each. The local variants apply the conformal prediction algorithms to normalised residuals, allowing the
+methods to adapt to heteroskedasticity (Papadopoulos et al., 2008; Lei et al., 2018). We additionally consider
+the conformalised quantile regression approach of Romano et al. (2019) in combination with a neural network
+(CQR Net), as well as a non-conformal quantile regression method combined with a neural network (Q Net).
+Additional details regarding the methods can be found in the supplementary material of Romano et al. (2019),
+while implementation of the methods was performed using code from https://github.com/yromano/cqr.
+Two additional methods based on quantile random forests were also considered in Romano et al. (2019),
+though these are omitted from the analysis here since no working code is available to reproduce them.
+Implementation of IDR was performed using the isodistrreg package in R and all prediction intervals are
+generated at level α = 0.1.
+
+5.2    Results
+Table 2 presents the average interval score, unconditional coverage, and average length of the prediction
+intervals obtained from the eight methods for each of the three datasets. Every method has approximately
+the correct unconditional coverage in all datasets. The different methods yield intervals of very similar
+lengths for the STAR dataset, resulting in similar interval scores, whereas the lengths and scores vary more
+between the methods in the other two datasets. The CQR and quantile neural networks always yield the
+smallest intervals and lowest interval scores.
+     The length and unconditional coverage of the IDR recalibrated prediction intervals are also shown in
+Table 2. Due to in-sample calibration guarantees of IDR, the coverage inequality at (3) is satisfied by
+construction. To illustrate this, the coverages of the open and closed prediction intervals are shown, which
+always contain 1 − α. A small difference between these open and closed coverages suggests a smoother IDR
+fit, resulting in smaller sets of quantiles and more reliable estimates of the interval score decomposition
+terms. The Local Ridge approach tends to have a larger difference between these coverages since it often
+produces nested interval forecasts, reducing the effective sample size to fit IDR (see Remark 11).
+     There is an even larger difference between these coverages for the Facebook dataset. This is because
+the variable of interest is censored below at zero, resulting in a high probability that Y = L when the
+lower bound L = 0, in which case Y ∈     / (L, U ) but Y ∈ [L, U ]. This is generally not an issue in practice
+since central predictions are of less interest when considering bounded or censored variables as a one-sided
+prediction intervals are generally preferred here. Nonetheless, we consider a central prediction interval to
+retain a comparison with the results of Romano et al. (2019).
+     Figure 2 presents miscalibration-discrimination plots obtained from the isotonic decomposition of the
+interval score. In the STAR dataset, the miscalibration term of most methods is larger than the discrimination
+term, meaning they perform worse than a hypothetical unconditional forecast, whose score is equal to the
+uncertainty term of the decomposition. The reason for this is likely due to the smaller amount of data
+used to train the models, meaning the simpler ridge regression models outperform the more complex neural
+network-based methods. The high discrimination and miscalibration of the Local Ridge method is likely due
+to the comparatively low percentage of comparable interval forecasts (see Table 2).
+     The forecasting methods are more useful when applied to the Bike and Facebook datasets, where they
+are ranked similarly: the best methods overall are the quantile and CQR neural networks, followed in general
+by the localised and then non-localised versions of the random forest and neural network methods, with the
+ridge regression forecasts performing worse. The ridge-based methods are less informative than the other
+methods, resulting in a lower discrimination term of the decomposition. The other methods all attain a
+similar discrimination term, but the flexibility of the quantile and CQR neural networks generally allows
+them to produce better calibrated forecasts, particularly when the sample size n is large. However, the
+miscalibration term is non-zero for all methods, suggesting none of the generated forecasts are isotonically
+calibrated (and therefore also not auto-calibrated).
+     The decomposition terms in the miscalibration-decomposition plots provide information that is not avail-
+able by simply comparing the average lengths of unconditionally calibrated prediction intervals, which is a
+commonly used method for comparing competing interval forecasts. For example, in the Facebook dataset,
+
+
+                                                     11
+the local random forests generate relatively short prediction intervals while achieving a perfect unconditional
+coverage of 0.9. However, Figure 2 and Table 2 demonstrate that the shorter intervals are indicative of more
+informative forecasts (seen by a large discrimination term), but not of better conditional calibration (seen
+by a large miscalibration term). The local random forests achieve a worse overall interval score than other
+methods, despite their shorter intervals and perfect unconditional coverage.
+
+
+6    Conclusion
+This paper provides a general framework with which to assess the conditional calibration of interval forecasts.
+The framework leverages a decomposition of the interval score into terms quantifying the discrimination
+ability and miscalibration of the forecast as well as the inherent uncertainty of the forecasting problem.
+By estimating the decomposition terms using isotonic distributional regression, we obtain a meaningful
+and interpretable decomposition that assesses a strong notion of forecast calibration while being easy to
+implement in practice. Following Dimitriadis et al. (2024), the decomposition terms can additionally be
+
+
+                                                                   Original             Recalibrated
+    STAR                      Comp. (%)      Interval score   Coverage Length        Coverage Length
+    Ridge                       100.0             0.22          0.87       0.17     0.87 - 0.91    0.17
+    Local Ridge                 51.0              0.23          0.89       0.19     0.75 - 0.94    0.15
+    Random Forests              100.0             0.22          0.89       0.18     0.88 - 0.92    0.17
+    Local Random Forests        99.1              0.22          0.89       0.18     0.88 - 0.92    0.17
+    Neural Net                  100.0             0.25          0.91       0.20     0.88 - 0.91    0.19
+    Local Neural Net            97.6              0.28          0.89       0.22     0.86 - 0.92    0.18
+    CQR Neural Net              91.0              0.26          0.88       0.19     0.87 - 0.92    0.18
+    Quantile Neural Net         88.7              0.23          0.91       0.20     0.84 - 0.93    0.17
+
+                                                                   Original             Recalibrated
+    Bike                      Comp. (%)      Interval score   Coverage Length        Coverage Length
+    Ridge                       100.0             3.30          0.89       2.21     0.88 - 0.92    2.11
+    Local Ridge                 60.7              2.99          0.89       2.18     0.81 - 0.93    1.87
+    Random Forests              100.0             1.19          0.89       0.71     0.85 - 0.93    0.60
+    Local Random Forests        99.3              1.16          0.88       0.68     0.84 - 0.93    0.59
+    Neural Net                  100.0             1.30          0.89       0.73     0.86 - 0.93    0.67
+    Local Neural Net            99.1              1.15          0.88       0.65     0.85 - 0.93    0.60
+    CQR Neural Net              96.1              0.93          0.90       0.59     0.82 - 0.93    0.58
+    Quantile Neural Net         94.5              0.79          0.90       0.59     0.80 - 0.94    0.49
+
+                                                                   Original             Recalibrated
+     Facebook                  Comp. (%)     Interval score   Coverage Length        Coverage Length
+     Ridge                       100.0           12.59          0.90       3.72     0.37 - 0.95    3.05
+     Local Ridge                  59.5            8.41          0.90       3.46     0.35 - 0.96    2.86
+     Random Forests              100.0            9.26          0.91       1.87     0.36 - 0.96    2.09
+     Local Random Forests         96.9            7.56          0.90       1.62     0.36 - 0.96    2.01
+     Neural Net                  100.0           11.52          0.90       2.34     0.36 - 0.96    2.72
+     Local Neural Net             85.3            8.39          0.90       1.78     0.35 - 0.96    2.58
+     CQR Neural Net               59.9            6.17          0.90       1.11     0.35 - 0.96    2.12
+     Quantile Neural Net          58.5            4.34          0.89       1.57     0.35 - 0.97    1.94
+
+Table 2: Coverage and length of the 0.9-level prediction intervals from the eight prediction methods applied
+to the STAR (top), Bike (middle), and Facebook (bottom) datasets. The proportion of comparable interval
+forecasts for each prediction method in each dataset are also shown (Comp (%)), as well as the average
+interval scores of the original forecasts.
+
+
+
+                                                      12
+Figure 2: Isotonic miscalibration-discrimination plots for the eight prediction methods and three datasets.
+See Figure 1 for details. For the STAR dataset, the decomposition terms of RF and RF (L) are equivalent.
+For the Bike dataset, the RF, Net, RF (L), and Net (L) are clustered together. Some of these labels have
+therefore been omitted for ease of presentation.
+
+
+used to generate informative miscalibration-discrimination diagnostic plots that simultaneously display the
+discrimination ability and the (conditional) miscalibration of interval forecasts.
+    The framework is more theoretically appealing than simply comparing the average length of prediction
+intervals that are unconditionally calibrated, which is the common procedure in conformal prediction, for
+example. If interval forecasts are auto-calibrated, then a shorter interval corresponds to a more informative
+prediction that will receive a better score when assessed using consistent scoring functions. However, the same
+is not true when the forecasts are only unconditionally calibrated, in which case no direct connection between
+the length of the prediction interval and conditional calibration or forecast accuracy can be established.
+    For reliable empirical results, the interval score decomposition assumes that the forecasts to be assessed
+are (roughly) isotonic, in that a higher interval generally corresponds to a higher outcome. The requirement
+that interval forecasts are ordered is easier to satisfy than requiring that entire forecast distributions are
+stochastically ordered (the former is necessary for the latter), making the decomposition of the interval score
+easier to implement in practice than the more general decomposition of the CRPS proposed by Arnold et al.
+(2024) for full predictive distributions. The approach additionally requires a moderately large amount of
+forecasts and observations in the evaluation data on which to fit the isotonic regression models. While this
+may limit the applicability of the approach in some applications, we demonstrate in Section 5 how it can be
+successfully applied when sufficient data is available.
+    While we focus here on central prediction intervals, the methods can readily be extended to generalised
+interval scores, and to non-central prediction intervals; these extensions are detailed in Appendix A.2. More-
+over, the approach could also be used to evaluate the miscalibration of interval forecasts at several coverage
+levels simultaneously. For example, epidemiological forecasts typically take the form of collections of many
+prediction intervals, and Bracher et al. (2021) suggest to evaluate these forecasts via a weighted interval
+score that corresponds to a weighted sum of the standard interval score at different coverage levels. This
+weighted interval score could similarly be decomposed using the methods proposed herein, allowing for an
+assessment of the conditional calibration of these collections of prediction intervals. As the number of predic-
+tion intervals increases, the decomposition terms tend towards those for the CRPS decomposition proposed
+by Arnold et al. (2024).
+    More generally, the desirable theoretical properties of the decomposition are a result of the universality of
+isotonic distributional regression, which means that IDR is optimal (in-sample) with respect to a large class of
+scoring rules (Henzi et al., 2021, Theorem 2). The quantile score, interval score, weighted interval score, and
+CRPS are all examples of scoring rules within this class. This class additionally contains weighted versions
+of the CRPS (Gneiting and Ranjan, 2011). By applying an analogous decomposition to the threshold-
+weighted CRPS, we would obtain a framework with which to assess conditional notions of tail calibration of
+probabilistic forecasts (Allen et al., 2025).
+    Finally, while score decompositions assess auto-calibration and isotonic calibration, which are generally
+
+
+                                                       13
+strong notions of forecast calibration, the decompositions can be made stronger by conditioning on larger
+information sets (Ehm and Ovcharov, 2017; Allen et al., 2023). This allows for an assessment of additional
+variables that may induce conditional forecast biases. Future work could apply these decompositions to the
+interval score, and study to what extent isotonic (distributional) regression can be used to obtain meaningful
+estimates of these decomposition terms in practice.
+
+
+References
+Allen, S., Ferro, C. A. T., and Kwasniok, F. (2023). A conditional decomposition of proper scores: Quan-
+  tifying the sources of information in a forecast. Quarterly Journal of the Royal Meteorological Society,
+  149:1704–1725.
+Allen, S., Koh, J., Segers, J., and Ziegel, J. (2025). Tail calibration of probabilistic forecasts. Journal of the
+  American Statistical Society (Theory & Methods). To appear.
+Arnold, S., Walz, E.-M., Ziegel, J., and Gneiting, T. (2024). Decompositions of the mean continuous ranked
+  probability score. Electronic Journal of Statistics, 18:4992–5044.
+Arnold, S. and Ziegel, J. (2025). Isotonic conditional laws. Bernoulli, 31:1140–1159.
+Bashaykh, H. (2022). Statistical Assessment of Forecast Calibration. PhD thesis, University of Exeter.
+Bentzien, S. and Friederichs, P. (2014). Decomposition and graphical portrayal of the quantile score. Quar-
+  terly Journal of the Royal Meteorological Society, 140:1924–1934.
+Bracher, J., Ray, E. L., Gneiting, T., and Reich, N. G. (2021). Evaluating epidemic forecasts in an interval
+  format. PLoS Computational Biology, 17:e1008618.
+Bröcker, J. (2009). Reliability, sufficiency, and the decomposition of proper scores. Quarterly Journal of the
+  Royal Meteorological Society, 135:1512–1519.
+Candille, G. and Talagrand, O. (2005). Evaluation of probabilistic prediction systems for a scalar variable.
+  Quarterly Journal of the Royal Meteorological Society, 131:2131–2150.
+Christoffersen, P. F. (1998). Evaluating interval forecasts. International Economic Review, pages 841–862.
+COVID-19 Forecast Hub (2020). COVID-19 Forecast Hub. UMass-Amherst Influenza Forecasting Center of
+ Excellence. Accessible online at https://github.com/reichlab/covid19-forecast-hub. Last accessed
+ 22 June 2025.
+DeGroot, M. and Fienberg, S. (1982). Assessing probability assessors: Calibration and refinement. Statistical
+  Decision Theory and Related Topics III, pages 291–314.
+Dimitriadis, T., Gneiting, T., and Jordan, A. I. (2021). Stable reliability diagrams for probabilistic classifiers.
+  Proceedings of the National Academy of Sciences, 118:e2016191118.
+Dimitriadis, T., Gneiting, T., Jordan, A. I., and Vogel, P. (2024). Evaluating probabilistic classifiers: The
+  triptych. International Journal of Forecasting, 40:1101–1122.
+Ehm, W. and Ovcharov, E. (2017). Bias-corrected score decomposition for generalized quantiles. Biometrika,
+  104:473–480.
+Fanaee-T, H. and Gama, J. (2014). Event labeling combining ensemble detectors and background knowledge.
+  Progress in Artificial Intelligence, 2:113–127.
+Feldman, S., Bates, S., and Romano, Y. (2021). Improving conditional coverage via orthogonal quantile
+  regression. Advances in neural information processing systems, 34:2060–2071.
+Fontana, M., Zeni, G., and Vantini, S. (2023). Conformal prediction: a unified review of theory and new
+  challenges. Bernoulli, 29:1–23.
+
+
+                                                        14
+Gneiting, T. (2011). Making and evaluating point forecasts. Journal of the American Statistical Association,
+ 106:746–762.
+Gneiting, T., Balabdaoui, F., and Raftery, A. E. (2007). Probabilistic forecasts, calibration and sharpness.
+ Journal of the Royal Statistical Society Series B: Statistical Methodology, 69:243–268.
+
+Gneiting, T. and Raftery, A. E. (2007). Strictly proper scoring rules, prediction, and estimation. Journal of
+ the American Statistical Association, 102:359–378.
+Gneiting, T. and Ranjan, R. (2011). Comparing density forecasts using threshold-and quantile-weighted
+ scoring rules. Journal of Business & Economic Statistics, 29:411–422.
+Gneiting, T. and Ranjan, R. (2013). Combining predictive distributions. Electronic Journal of Statistics,
+ 7:1747–1782.
+Gneiting, T. and Resin, J. (2023). Regression diagnostics meets forecast evaluation: Conditional calibration,
+ reliability diagrams, and coefficient of determination. Electronic Journal of Statistics, 17:3226–3286.
+Gneiting, T., Wolffram, D., Resin, J., Kraus, K., Bracher, J., Dimitriadis, T., Hagenmeyer, V., Jordan, A. I.,
+ Lerch, S., Phipps, K., and Schienle, M. (2023). Model diagnostics and forecast evaluation for quantiles.
+ Annual Review of Statistics and Its Application, 10:597–621.
+Henzi, A. (2021). isodistreg: Isotonic distributional regression (IDR): Distributional regression under stochas-
+  tic order restrictions for numeric and binary response variables and partially ordered covariates. The
+  Comprehensive R Archive Network.
+
+Henzi, A., Ziegel, J. F., and Gneiting, T. (2021). Isotonic distributional regression. Journal of the Royal
+  Statistical Society Series B: Statistical Methodology, 83:963–993.
+Jordan, A. I., Mühlemann, A., and Ziegel, J. F. (2022). Characterizing the optimal solutions to the isotonic
+  regression problem for identifiable functionals. Annals of the Institute of Statistical Mathematics, 74:489–
+  514.
+
+Lei, J., G’Sell, M., Rinaldo, A., Tibshirani, R. J., and Wasserman, L. (2018). Distribution-free predictive
+  inference for regression. Journal of the American Statistical Association, 113:1094–1111.
+Makridakis, S., Spiliotis, E., and Assimakopoulos, V. (2020). The M4 competition: 100,000 time series and
+ 61 forecasting methods. International Journal of Forecasting, 36:54–74.
+
+Makridakis, S., Spiliotis, E., Assimakopoulos, V., Chen, Z., Gaba, A., Tsetlin, I., and Winkler, R. L. (2022).
+ The M5 uncertainty competition: Results, findings and conclusions. International Journal of Forecasting,
+ 38:1365–1385.
+Matheson, J. E. and Winkler, R. L. (1976). Scoring rules for continuous probability distributions. Manage-
+ ment Science, 22:1087–1096.
+
+Mitchell, K. (2020). Score Decompositions in Forecast Verification. PhD thesis, University of Exeter.
+Mosteller, F. (1995). The Tennessee study of class size in the early school grades. The Future of Children,
+ 5:113–127.
+Murphy, A. H. (1973). A new vector partition of the probability score. Journal of Applied Meteorology and
+ Climatology, 12:595–600.
+Papadopoulos, H., Gammerman, A., and Vovk, V. (2008). Normalized nonconformity measures for regression
+  conformal prediction. In Proceedings of the IASTED International Conference on Artificial Intelligence
+  and Applications (AIA 2008), pages 64–69.
+
+Romano, Y., Patterson, E., and Candès, E. J. (2019). Conformalized quantile regression. Advances in neural
+  information processing systems, 32:3543–3553.
+
+
+                                                      15
+Saerens, M. (2000). Building cost functions minimizing to some summary statistics. IEEE Transactions on
+  Neural Networks, 11:1263–1271.
+Sanders, F. (1963). On subjective probability forecasting. Journal of Applied Meteorology and Climatology,
+  2:191–201.
+Sebastián, C., González-Guillén, C. E., and Juan, J. (2024). Enhancing reliability in prediction intervals
+  using point forecasters: Heteroscedastic quantile regression and width-adaptive conformal inference. arXiv
+  preprint arXiv:2406.14904.
+Shafer, G. and Vovk, V. (2008). A tutorial on conformal prediction. Journal of Machine Learning Research,
+  9:371–421.
+Singh (2016).  Facebook comment volume dataset.                  https://archive.ics.uci.edu/dataset/363/
+  facebook+comment+volume+dataset.
+Thomson, W. (1979). Eliciting production possibilities from a well-informed manager. Journal of Economic
+  Theory, 20:360–380.
+Tsyplakov, A. (2011). Evaluating density forecasts: A comment. Available at SSRN 1907799.
+Vovk, V., Gammerman, A., and Shafer, G. (2022). Algorithmic Learning in a Random World. Springer, 2nd
+  edition.
+Vovk, V., Nouretdinov, I., Manokhin, V., and Gammerman, A. (2018). Cross-conformal predictive distribu-
+  tions. In Conformal and Probabilistic Prediction and Applications, pages 37–51. Proceedings of Machine
+  Learning Research.
+Waghmare, K. and Ziegel, J. (2025). Proper scoring rules for estimation and forecast evaluation. Annual
+ Review of Statistics and Its Application.
+Winkler, R. L. (1972). A decision-theoretic approach to interval estimation. Journal of the American
+ Statistical Association, 67:187–191.
+
+
+
+A     Appendices
+A.1     Proofs
+Proof of Proposition 4. For part (i), it suffices to take expectations in (5). Part (ii) follows from part (i)
+and (iii). Part (iii) follows from Arnold and Ziegel (2025, Proposition 6.3) and the fact that L and U are
+A(L, U )-measurable. For the reverse directions, see Arnold and Ziegel (2025, Examples 5.1 and 5.2). The
+condition in part (iv) implies that Qβ (Y | L, U ) = Qβ (Y | A(L, U )); see the last paragraph of Section 6.1 in
+Arnold and Ziegel (2025). In this case, the definitions of auto-calibration and isotonic calibration at (4) and
+(7) are equivalent.
+Proof of Proposition 5 and 6. We only prove the properties of the decomposition assessing isotonic interval
+calibration (Proposition 6) as the statements for the decomposition evaluating auto-calibration follow, since
+σ(L, U ) is also a σ-lattice and all A(L, U )-measurable random variables are also σ(L, U )-measurable.
+    We recall Proposition 6.3 in Arnold et al. (2024) on the characterisation of conditional quantiles given
+a general σ-lattice. It states that for all α ∈ (0, 1), a random variable belongs to the conditional quantile
+Qα (Y | A) given some σ-lattice A if and only if it minimises the expected quantile score E[QSα (X, Y )] over
+all A-measurable random variables X.
+    Since ISα ([L, U ], Y ) = α2 [QSα/2 (L, Y ) + QS1−α/2 (U, Y )], the discrimination term can be written as
+                          2h                                                              i
+                  DSCI =     E[QS α2 (q α2 (Y ), Y )] − E[QS α2 (q α2 (Y | A(L, U )), Y )]                 (18)
+                          α
+                          2h                                                                      i
+                        +    E[QS1− α2 (q1− α2 (Y ), Y )] − E[QS1− α2 (q1− α2 (Y | A(L, U )), Y )] .
+                          α
+
+
+                                                         16
+It satisfies DSCI ≥ 0 because q α2 (Y ) and q1− α2 (Y ) are both A(L, U )-measurable, since they are constant.
+Moreover, both terms in the large square brackets are non-negative. Therefore, DSCI = 0 if and only if
+q α2 (Y | A(L, U )) ∈ Q α2 (Y ) and q1− α2 (Y | A(L, U )) ∈ Q1− α2 (Y ) almost surely.
+      The miscalibration term can be rewritten in a similar way and since L and U are both A(L, U )-
+measurable by definition, it follows that MCBI ≥ 0 with equality if and only if L ∈ Q α2 (Y | A(L, U ))
+and U ∈ Q1− α2 (Y | A(L, U )) almost surely.
+
+
+
+Proof of Proposition 7. Since A(L, U ) ⊆ σ(L, U ), a conditional quantile given A(L, U ) is σ(L, U )-measurable.
+Therefore,
+                            E[QS α2 (q α2 (Y | L, U ), Y )] ≤ E[QS α2 (q α2 (Y | A(L, U )), Y )]                (19)
+                       E[QS1− α2 (q1− α2 (Y | L, U ), Y )] ≤ E[QS1− α2 (q1− α2 (Y | A(L, U )), Y )]
+and therefore MCBA ≥ MCBI .
+
+  Since the interval score is non-negative by definition, we therefore have E[ISα (L, U, Y )] ≥ MCBA ≥
+MCBI .
+Proof of Proposition 9. For the proof of part (i), suppose that DCB         [ I = 0. This implies that q̄α/2 is a
+minimiser of the expression at (17), hence q̄α/2 ≥ q̃α/2,i for all i = 1, . . . , n. The lower isotonic quantiles
+q̃α/2,i induce a partition of {1, . . . , n} such that q̃α/2,i is the lower quantile of the empirical distribution of
+yj for j ∈ B, where B ⊂ {1, . . . , n} is the partition element that contains i (Henzi et al., 2021, proof of
+Theorem 2.2). The partitions do not need to be unique. The stochastic order of the empirical distributions
+implies that q̄α/2 ≤ q̃α/2,i for all i = 1, . . . , n. This implies that q̄α/2 = q̃α/2,i for all i = 1, . . . , n.
+    Part (ii) is immediate.
+
+
+A.2     Generalisations
+A.2.1    Extension to non-central prediction intervals
+The interval score is constructed to evaluate central prediction intervals. However, it can readily be extended
+to evaluate non-central prediction intervals by combining the quantile score at different quantile levels. More
+generally, a non-central interval score at levels α1 , α2 ∈ (0, 1), with α1 < α2 , could be defined as
+                                        1                  1
+                  ISα1 ,α2 ([ℓ, u], y) =  QSα1 (ℓ, y) +        QSα2 (u, y)
+                                       α1               1 − α2
+                                                 1                        1
+                                     = |u − ℓ| +    1{y < ℓ}(ℓ − y) +         1{y > u}(y − u).
+                                                 α1                    1 − α2
+The standard interval score is a particular example of this when α1 = α/2 and α2 = 1 − α/2. The notions
+of interval forecast calibration in Section 2 can similarly be generalised to the non-central case.
+Definition 12. A non-central interval forecast [L, U ] at levels α1 , α2 is unconditionally calibrated if
+                      P(Y < L) ≤ α1 ≤ P(Y ≤ L)            and     P(Y < U ) ≤ α2 ≤ P(Y ≤ U ).
+   This simplifies to P(Y ≤ L) = α1 and P(Y ≤ U ) = α2 when P(Y ∈ {L, U }) = 0.
+Definition 13. A non-central interval forecast [L, U ] at levels α1 , α2 is auto-calibrated if
+                                  L ∈ Qα1 (Y | L, U )      and U ∈ Qα2 (Y | L, U ).
+Definition 14. A non-central interval forecast [L, U ] at levels α1 , α2 is isotonically calibrated if
+                              L ∈ Qα1 (Y | A(L, U ))       and U ∈ Qα2 (Y | A(L, U )),
+where A(L, U ) denotes the σ-lattice generated by L and U .
+
+
+                                                            17
+    The relationships between the different notions of calibration listed in Proposition 4 extend readily to
+these more general definitions of calibration for non-central prediction intervals. The auto- and isotonic
+calibration of the non-central interval forecasts can then be assessed analogously to as in Section 3, by
+decomposing the non-central interval score by comparing the expected score to the expected score of the
+non-central intervals obtained from the unconditional and conditional distributions of Y at the relevant
+levels. All of the desirable properties of the decomposition terms extend naturally to the non-central case.
+
+A.2.2     Extension to generalised interval scores
+As mentioned in Section 3, the interval score is strictly consistent for central prediction intervals, which
+follows from the representation of the interval score as a weighted sum of two quantile scores. However,
+the quantile score is not the only scoring function that is strictly consistent for quantiles. In particular, the
+quantile score at (10) can be extended to the generalised quantile score (or generalised piecewise linear loss),
+which takes the form
+                                GQSα,g (x, y) = (1{y ≤ x} − α)(g(x) − g(y)),
+for some non-decreasing increasing function g : R → R (Thomson, 1979; Saerens, 2000).
+    A generalised interval score can therefore also be defined as
+                                    2h                                      i
+              GISα,g ([ℓ, u], y) =     GQS α2 ,g (ℓ, y) + GQS1− α2 ,g (u, y)
+                                   α
+                                                      2                       2
+                                 = |g(u) − g(ℓ)| + 1{y > u}(g(y) − g(u)) + 1{y < ℓ}(g(ℓ) − g(y)),
+                                                      α                       α
+which is also consistent for the central (1 − α)-prediction level. The standard quantile score and interval
+score are recovered when g is the identity function. The generalised interval score essentially transforms the
+observation and the prediction interval before calculating the standard interval score, with the transformation
+allowing the events {y > u} and {y < ℓ} to be penalised differently.
+    The generalised interval score can be decomposed analogously to the standard interval score. In particular,
+we can replace the interval score in the decomposition terms with the generalised interval score, and apply
+this to the quantiles obtained from isotonic distributional regression. If the function g is strictly increasing,
+then the generalised quantile score is strictly consistent for quantiles, and we recover exactly the same
+theoretical properties as outlined in Section 3.
+
+A.3      Orderings
+To calculate the sample level decomposition of the interval score in Section 3.3, we define a partial order
+on the space of interval forecasts. This is necessary for the implementation of IDR. We choose an ordering
+that defines an interval forecast as larger than another if both the lower and upper bounds are no smaller
+than those of the other forecast, with at least one bound being strictly larger. This is similar in essence to
+stochastic ordering of predictive distributions. While other partial orders could also be employed, not all
+orderings will yield interval score decomposition terms with the desirable properties listed in Section 3.3.
+     IDR is designed so that a larger covariate value, according to the chosen partial order, results in a larger
+predictive distribution, according to the stochastic order on distributions (denoted ≤st in the following).
+In our context, the IDR predictive distributions uniquely minimise the average interval score over all n-
+tuples (F1 , . . . , Fn ) of distribution functions that satisfy Fi ≤st Fj if [ℓi , ui ] ≤ [ℓj , uj ] for i, j ∈ {1, . . . , n},
+where [ℓ1 , u1 ], . . . , [ℓn , un ] represent the original interval forecasts on which IDR is applied. We addi-
+tionally have that the IDR prediction intervals uniquely minimise the average interval score over all n-
+tuples ([ℓ∗1 , u∗1 ], . . . , [ℓ∗n , u∗n ]) of interval forecasts that satisfy ℓ∗i ≤ ℓ∗j and u∗i ≤ u∗j if [ℓi , ui ] ≤ [ℓj , uj ] for
+i, j ∈ {1, . . . , n}. These statements hold regardless of the ordering chosen on the space of interval forecasts.
+     The theoretical guarantees in Proposition 9 rely on the fact that original interval forecasts satisfy the
+same order relations as the prediction intervals obtained from the IDR recalibrated predictive distributions.
+That is, for the partial order employed in Section 3.3, the n-tuple of original forecasts ([ℓ1 , u1 ], . . . , [ℓn , un ])
+satisfies ℓi ≤ ℓj and ui ≤ uj if [ℓi , ui ] ≤ [ℓj , uj ], since this is simply the definition of the partial order. They
+therefore belong to the class of n-tuples over which IDR is the optimal solution. The average interval score of
+
+
+
+                                                                 18
+the IDR recalibrated prediction intervals is thus no worse than that of the original forecasts, which ensures
+that the miscalibration term of the isotonic decomposition is non-negative.
+    As an example of where this does not hold, consider the order on the space of interval forecasts defined
+by [ℓi , ui ] ≤ [ℓj , uj ] if (ℓi + ui )/2 ≤ (ℓj + uj )/2. That is, one interval forecast is larger than another if its
+midpoint is larger. This corresponds to a total order rather than a partial order, which could circumvent
+the practical issues related to non-comparable prediction intervals discussed in Remark 11. However, with
+this ordering, [ℓi , ui ] ≤ [ℓj , uj ] does not necessarily imply that ℓi ≤ ℓj and ui ≤ uj . Hence, while the IDR
+predictive intervals are still optimal with respect to the average interval score over all intervals that satisfy
+ℓ∗i ≤ ℓ∗j and u∗i ≤ u∗j if [ℓi , ui ] ≤ [ℓj , uj ] for i, j ∈ {1, . . . , n}, this criterion is not satisfied by the original
+forecasts. There is therefore no guarantee that the average interval score of the recalibrated prediction
+intervals is lower than the average interval score of the original interval forecasts, meaning the miscalibration
+term of the decomposition could be negative. It is therefore necessary to choose an order that aligns with
+the stochastic order of predictive distributions that is used in IDR.
+
+
+
+
+                                                             19
+

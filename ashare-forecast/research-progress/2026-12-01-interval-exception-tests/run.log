@@ -1,0 +1,89 @@
+{
+  "python": "3.13.5",
+  "numpy": "2.5.5",
+  "pandas": "3.0.6",
+  "script_sha256": "8625d4e3d3d7cbf8724a4ad031d72b67df44a4861102e959441923eda9b24b41",
+  "protocol_sha256": "d00a0dc102872d3761f791e5794e3818be57abb9b72eb0f846806f79c2c707b2",
+  "source_predictions": "/workspace/ashare-forecast/research-progress/2026-11-24-interval-round1/results/oos_predictions.csv.gz",
+  "source_predictions_sha256": "5b8de1862df24d4400ad58aec6e49b9a09d50b928272be38f5b0183f0b2ed6eb",
+  "cutoff": "2026-11-09",
+  "n_rows": 15737,
+  "first_oos": "2013-01-07",
+  "last_origin": "2026-11-02",
+  "last_resolve": "2026-11-09",
+  "verify_sh5_lower_ok": true,
+  "n_binary_rows": 200,
+  "n_three_state_rows": 100,
+  "primary_identity_ok": true
+}
+
+=== PRIMARY family (SH h=5 lower binary, full) ===
+scale test        p     q_bh  reject_raw_5pct  reject_bh_q10
+ base   uc 0.687905 0.907982            False          False
+ base  ind 0.697107 0.907982            False          False
+ base   cc 0.859513 0.907982            False          False
+  mix   uc 0.907982 0.907982            False          False
+  mix  ind 0.103419 0.620514            False          False
+  mix   cc 0.263353 0.790058            False          False
+
+=== PRIMARY rows ===
+scale  uc_n  uc_n_exc  uc_rate  uc_lr_uc  uc_p_uc  ind_n00  ind_n01  ind_n10  ind_n11  ind_pi01  ind_pi11  ind_lr_ind  ind_p_ind  ind_lr_cc  ind_p_cc  ind_identity_ok
+ base   671        64 0.095380  0.161363 0.687905      549       57       57        7  0.094059  0.109375    0.151499   0.697107   0.302779  0.859513             True
+  mix   671        68 0.101341  0.013360 0.907982      545       57       57       11  0.094684  0.161765    2.652012   0.103419   2.668523  0.263353             True
+
+=== SH h=5 two-sided and three-state ===
+scale  uc_n  uc_n_exc  uc_rate  uc_p_uc  ind_p_ind  ind_p_cc
+ base   671       123 0.183308 0.274536   0.384849  0.385171
+  mix   671       130 0.193741 0.684039   0.061182  0.160780
+scale   n  n_L  n_I  n_U   rate_L   rate_U     p_uc    p_ind     p_cc  identity_ok
+ base 671   64  548   59 0.095380 0.087928 0.507559 0.845535 0.839678         True
+  mix 671   68  541   62 0.101341 0.092399 0.807588 0.314805 0.522272         True
+
+=== Robust h=5 lower all ===
+            asset scale  uc_n  uc_n_exc  uc_rate  uc_p_uc  ind_p_ind  ind_p_cc  ind_unidentified
+sh_index_daily_em  base   671        64 0.095380 0.687905   0.697107  0.859513             False
+sh_index_daily_em   mix   671        68 0.101341 0.907982   0.103419  0.263353             False
+   hs300_daily_em  base   490        42 0.085714 0.281078   0.719933  0.532826             False
+   hs300_daily_em   mix   490        48 0.097959 0.879941   0.883815  0.980266             False
+           csi500  base   490        52 0.106122 0.654325   0.497685  0.713818             False
+           csi500   mix   490        52 0.106122 0.654325   0.497685  0.713818             False
+              cyb  base   228        26 0.114035 0.488587   0.988510  0.774202             False
+              cyb   mix   228        26 0.114035 0.488587   0.988510  0.774202             False
+
+=== SH h=5 subperiod/bin lower ===
+    group scale  uc_n  uc_n_exc  uc_rate  uc_p_uc  ind_p_ind  ind_p_cc
+      all  base   671        64 0.095380 0.687905   0.697107  0.859513
+      all   mix   671        68 0.101341 0.907982   0.103419  0.263353
+2013-2019  base   341        31 0.090909 0.570422   0.464465  0.657940
+2013-2019   mix   341        32 0.093842 0.701998   0.085104  0.212492
+2020-2026  base   330        33 0.100000 1.000000   0.847865  0.981601
+2020-2026   mix   330        36 0.109091 0.586892   0.560819  0.721016
+  bin_low  base   332        41 0.123494 0.167049   0.601415  0.410322
+  bin_low   mix   332        35 0.105422 0.743889   0.186817  0.412814
+  bin_mid  base   209        15 0.071770 0.153999   0.931762  0.371926
+  bin_mid   mix   209        22 0.105263 0.801277   0.806977  0.934568
+ bin_high  base   130         8 0.061538 0.118083   0.495029  0.243539
+ bin_high   mix   130        11 0.084615 0.549171   0.284057  0.478739
+
+=== SH h=20 thinned lower ===
+ phase scale  uc_n  uc_n_exc  uc_rate  uc_p_uc  ind_p_ind  ind_p_cc
+phase0  base   167        14 0.083832 0.474976        NaN       NaN
+phase0   mix   167        15 0.089820 0.656015   0.726987  0.861399
+phase1  base   167        19 0.113772 0.560681   0.325532  0.512546
+phase1   mix   167        17 0.101796 0.938482   0.503293  0.795082
+phase2  base   167        11 0.065868 0.119170        NaN       NaN
+phase2   mix   167        13 0.077844 0.322593        NaN       NaN
+phase3  base   167        13 0.077844 0.322593        NaN       NaN
+phase3   mix   167        17 0.101796 0.938482        NaN       NaN
+
+=== POWER ===
+  n  p0  p_alt  kind  n_draw  reject_rate     seed
+671 0.1   0.10  size   10000       0.0517 20261201
+671 0.1   0.07 power   10000       0.7961 20261201
+671 0.1   0.13 power   10000       0.6925 20261201
+671 0.1   0.15 power   10000       0.9781 20261201
+228 0.1   0.10  size   10000       0.0461 20261201
+228 0.1   0.07 power   10000       0.3607 20261201
+228 0.1   0.13 power   10000       0.2854 20261201
+228 0.1   0.15 power   10000       0.6218 20261201
+EXIT:0

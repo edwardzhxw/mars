@@ -1,0 +1,105 @@
+{
+  "algorithm": "SHA256",
+  "files": [
+    {
+      "file": "FILE-LIST.md",
+      "sha256": "c22ab16f5a569541b015700466165c964bf60b087efeb896806dbbbe07bc6a1c",
+      "bytes": 1479
+    },
+    {
+      "file": "README.md",
+      "sha256": "d7af7e452842bbe15162103426fbe74b388bcf299db61acfea0f7ad9626873de",
+      "bytes": 8589
+    },
+    {
+      "file": "edward-summary.md",
+      "sha256": "dae7f14ff08cc87cc08f3b7933f157e930e9319a9447ba1d8a695cb71cb31b1e",
+      "bytes": 1535
+    },
+    {
+      "file": "protocol.json",
+      "sha256": "d00a0dc102872d3761f791e5794e3818be57abb9b72eb0f846806f79c2c707b2",
+      "bytes": 4750
+    },
+    {
+      "file": "requirements.txt",
+      "sha256": "7c3194b101c68d4c524948fd09ec3dff5e7ecf54f11e8ccc23440ff932a604e7",
+      "bytes": 13
+    },
+    {
+      "file": "results/binary_lr_tests.csv",
+      "sha256": "9775c13a346cf3b31c4b5d4a61076412c4ae5e5901a56ca39612110154b55570",
+      "bytes": 67328
+    },
+    {
+      "file": "results/highlights.json",
+      "sha256": "cc54b2deacf6c521a355d9fe8de6424e40eac6660dcc9becea29f337aad2ce1c",
+      "bytes": 38848
+    },
+    {
+      "file": "results/path_descriptive_rates.csv",
+      "sha256": "90fe86c52dcf7fac70eec69fbb89daaae3738003c5e9eecf92c30663a73f1454",
+      "bytes": 1221
+    },
+    {
+      "file": "results/primary_family_bh.csv",
+      "sha256": "d473d21ff9fab592200478e7ea15d5e54131f5147895f5dcfa290c099dd34989",
+      "bytes": 396
+    },
+    {
+      "file": "results/run-metadata.json",
+      "sha256": "a6251449505428fe9b5c22cb83f30749856995b1f222168384daa6d25b839106",
+      "bytes": 723
+    },
+    {
+      "file": "results/three_state_lr_tests.csv",
+      "sha256": "f421900463b220faa25d6befb6e57800b46730fa8adcfa84ceeec367315d8f08",
+      "bytes": 31124
+    },
+    {
+      "file": "results/uc_power_iid_bernoulli.csv",
+      "sha256": "aa45d9a9a79062151eeb9149e9686e32dbdf67c3e0c3a71177155652f9dccb35",
+      "bytes": 364
+    },
+    {
+      "file": "run.log",
+      "sha256": "49d0d743ae272577d11258e7a91b12b14a58ff21fff49c3bb4f8887a0b3f4dee",
+      "bytes": 5185
+    },
+    {
+      "file": "run_experiment.py",
+      "sha256": "8625d4e3d3d7cbf8724a4ad031d72b67df44a4861102e959441923eda9b24b41",
+      "bytes": 21953
+    },
+    {
+      "file": "scratch/papers/allen_burnello_ziegel_2508.18034v1.pdf",
+      "sha256": "5cce76bad69cf8a7c7e743a9f02c52b9cd01b67de212d72ad79f3fb7bc193a9e",
+      "bytes": 809037
+    },
+    {
+      "file": "scratch/papers/allen_burnello_ziegel_2508.18034v1.txt",
+      "sha256": "a30adecfdf0554770741e0660a8570f73eeb4f7ca66022b16d7bb03eb3170ab9",
+      "bytes": 81717
+    },
+    {
+      "file": "scratch/papers/campbell_2005_feds.pdf",
+      "sha256": "b425cf0dca9402bd6ff459deab38c2a2258da9415ad29f101198ba415811c198",
+      "bytes": 174451
+    },
+    {
+      "file": "scratch/papers/campbell_2005_feds.txt",
+      "sha256": "0f6f41d5bd609495b544fce7b9c887a5ddc7f4013065516a39eb67f1d7e5446d",
+      "bytes": 67869
+    },
+    {
+      "file": "scratch/papers/christoffersen_1998.ocr.txt",
+      "sha256": "fe1717e0395bd8dddd7adb35f4bfbf3c6e06ecbbbd60ca9cf9f46f7c15324b39",
+      "bytes": 47602
+    },
+    {
+      "file": "scratch/papers/christoffersen_1998.pdf",
+      "sha256": "7621605a5070fb408c62b7ef59b776c6edbac96ea5121bb544b201df93672233",
+      "bytes": 1731488
+    }
+  ]
+}

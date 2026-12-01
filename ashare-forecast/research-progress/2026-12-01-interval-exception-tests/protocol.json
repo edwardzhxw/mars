@@ -1,0 +1,63 @@
+{
+  "candidate": "C-2026-11-17-a",
+  "created_at_shanghai": "2026-12-01T14:22:31+08:00",
+  "status": "frozen before first execution; evaluation-layer tests only, not a forecast-rule change",
+  "cutoff": "2026-11-09",
+  "source_predictions": "research-progress/2026-11-24-interval-round1/results/oos_predictions.csv.gz",
+  "source_predictions_sha256": "5b8de1862df24d4400ad58aec6e49b9a09d50b928272be38f5b0183f0b2ed6eb",
+  "no_new_market_data": true,
+  "do_not_retune_sigma_mix": true,
+  "primary_asset": "sh_index_daily_em",
+  "robustness_assets": [
+    "hs300_daily_em",
+    "csi500",
+    "cyb"
+  ],
+  "primary_horizon": 5,
+  "primary_reason_h5": "origin_step=5 so h=5 end-of-period returns are non-overlapping; Christoffersen LR independence/CC chi-square approximation is only pre-registered as valid on this grid",
+  "primary_type": "end80_lower_binary",
+  "primary_exception_prob": 0.1,
+  "primary_scales": [
+    "base",
+    "mix"
+  ],
+  "primary_sample": "full OOS",
+  "primary_tests": [
+    "LR_uc",
+    "LR_ind",
+    "LR_cc"
+  ],
+  "primary_family": "Shanghai Composite, h=5, full sample, end-80% lower binary exceptions, p*=0.10, both scales, three LR tests (6 tests). Decision uses unadjusted 5% on UC and CC; BH q=0.10 within the 6 is a sensitivity only. p>0.05 does not prove correct specification.",
+  "exception_definitions": {
+    "end80_lower_binary": "I_exc=1 if ret < -w_end; null exception probability 0.10. Equivalent Christoffersen inside-indicator is 1-I_exc with coverage 0.90. This tests the lower endpoint as a one-sided 10% interval, not two-sided 80% coverage.",
+    "end80_twosided_binary": "secondary: I_exc=1 if |ret| > w_end; p*=0.20 (coverage 0.80).",
+    "end80_three_state": "secondary, Christoffersen 1998 section 4.2: S=L if ret < -w_end, S=U if ret > w_end, else S=I; alpha_L=alpha_U=0.10."
+  },
+  "path90": "descriptive lower/upper miss rates only; no formal Kupiec/Christoffersen test, because official 90% is a joint path envelope, not a 5% one-sided quantile",
+  "lr_implementation": {
+    "source": "Christoffersen 1998 IER section 3 (journal scan OCR) for LR_uc / LR_ind / LR_cc and the first-observation convention; Campbell 2005 FEDS 2005-21 section 3.1 for the Kupiec POF algebra and the undefined-at-zero-exceptions remark. Kupiec 1995 Journal of Derivatives / FEDS 95-24 original PDF was not obtained this round.",
+    "condition_on_first": "Independence and CC likelihoods condition on the first observation. UC is reported both on all n and on the t=2..T subsample; the numerical identity LR_cc = LR_uc + LR_ind uses the subsample UC.",
+    "zero_cells": "If n_exc=0, evaluate UC with 0**0=1 so L(pi=0)=1 and LR_uc=-2*n*log(1-p). If a Markov row has zero total count, that row's ML is unidentified: LR_ind and LR_cc are NA.",
+    "pvalues": "chi-square survival: df=1 erfc, df=2 exp(-x/2), even df Poisson-gamma closed form. No scipy."
+  },
+  "h20_overlap": "h=20 origins are still 5 sessions apart, so four-fifths of each window overlaps the next. Standard LR_ind/CC are not pre-registered as valid on the overlapping series. Report UC on the overlapping series as descriptive only, and report UC/ind/CC on four thinned non-overlapping phases (every 4th origin). Phase 0 starts at the first origin of that series; phases 0-3 are all reported so a phase is not cherry-picked.",
+  "subperiods": [
+    "2013-2019",
+    "2020-2026"
+  ],
+  "vol_bins": "low/mid/high of the frozen bin column; descriptive because cells are small and tests have low power",
+  "industries": "not in the pre-registered family; calendar gaps remain from round 1",
+  "multiplicity": "Primary family as above. Robustness assets, subperiods, bins, h=20 thinned phases, two-sided and three-state tests are descriptive/secondary and cannot by themselves declare the candidate passed or reopen C-2026-11-14-a adoption.",
+  "power": "Pre-registered numerical power of binary UC under iid Bernoulli, n=671 (SH h=5) and n=228 (ChiNext h=5), p0=0.10, alternatives 0.07/0.13/0.15, 10000 draws, seed 20261201, 5% test. This is not a GARCH or overlapping-return power study.",
+  "allen_decomposition": "Allen, Burnello, Ziegel arXiv:2508.18034v1 IDR interval-score decomposition is read this round but not implemented: it needs isotonic distributional regression and a partial order on intervals. Deferred, not silently skipped as if completed.",
+  "no_macro_round2": "No vintage/release calendar; no macro-stage tests.",
+  "live_official_intervals": "Settled official 1-week intervals have n too small for LR tests; not tested this round.",
+  "forbidden": [
+    "methodology changes",
+    "predictions changes",
+    "trades",
+    "retuning sigma-mix weights",
+    "third-round completed claim",
+    "declaring C-2026-11-14-a passed"
+  ]
+}
