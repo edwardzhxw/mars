@@ -13,3 +13,5 @@
 - 2026-12-01（Asia/Shanghai）：月度检视检索。建议新候选 [C-2026-12-01-b Golden Criterion](../monitoring/2026-12-01-monthly-review.md)、C-2026-12-01-c Rare replay；C-2026-12-01-a 已由 12-01 YouTube 学习登记为长期盈利增长预期。下一步仍先做已有 C-2026-11-17-a。正式 methodology 与 11-10 的 v12_current.json 不改。新起点预测在 `../backtest/results/v12_current_2026-11-30.json`。
 
 - 2026-12-01 下午（Asia/Shanghai）：[C-2026-11-17-a 区间下沿例外的 Kupiec / Christoffersen 检验](./2026-12-01-interval-exception-tests/README.md)。只使用 11-24 冻结预测，无新行情、无重调 σmix。上证 5 日不重叠窗口下沿例外 σ20 为 9.54%、σmix 为 10.13%，无条件覆盖、独立性与条件覆盖在 5% 水平均不拒绝；这不能证明下沿已校准，也不能把 C-2026-11-14-a 改判为通过。20 日重叠序列的独立性拒绝是机械重叠，抽稀后不再拒绝。没有宏观第二轮，没有第三轮。正式 methodology 与 predictions 不改。
+
+- 2026-12-02 下午（Asia/Shanghai）：[Allen–Burnello–Ziegel 区间评分的 IDR 分解](./2026-12-02-interval-score-idr/README.md)。只使用 11-24 冻结预测，无新行情、无重调 σmix。原文乘积偏序对现行对称区间不可用（上证 5 日可比较对 0/224785）。尺度适配分解上，σmix 全样本平均 Winkler 评分更好、校准偏差更小，但分辨力略差；改善主要来自高波档收窄 σ20 的偏宽，低波档和中波档平均评分没有变好。不能把 C-2026-11-14-a 改判为通过。没有宏观第二轮，没有第三轮。正式 methodology 与 predictions 不改。

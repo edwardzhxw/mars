@@ -1,0 +1,6 @@
+SELF-CHECKS PASSED
+product-order SH h=5 base: n=671 unique_w=671 comparable=0/224785 rate=0 degenerate=True
+scale-IDR SH h=5 sigma20: n=671 IS=0.0973055 UNC=0.0982281 DSC=0.00723905 MCB=0.00631647 QS_MCB=0.000631647 spearman=0.2548 cov=0.8167 symgap=-0.000948043
+scale-IDR SH h=5 sigmamix: n=671 IS=0.0956111 UNC=0.0982281 DSC=0.00616987 MCB=0.00355293 QS_MCB=0.000355293 spearman=0.2397 cov=0.8063 symgap=-0.000948043
+
+Note: the first execution aborted in pre-registered self-checks (QS MCB was negative). The cause was that IDR CDFs were pooled with increasing PAVA; a stochastically larger outcome requires F(y|x) to be decreasing in x. The script was corrected and then run once successfully. protocol.json was not changed.

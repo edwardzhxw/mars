@@ -1,0 +1,17 @@
+{
+  "created_at_shanghai": "2026-12-02T14:18:22+08:00",
+  "cutoff": "2026-11-09",
+  "n_prediction_rows": 15737,
+  "source_predictions": "/workspace/ashare-forecast/research-progress/2026-11-24-interval-round1/results/oos_predictions.csv.gz",
+  "source_predictions_sha256": "5b8de1862df24d4400ad58aec6e49b9a09d50b928272be38f5b0183f0b2ed6eb",
+  "protocol_sha256": "5e019da7bcc31648052d7de6deb5a973f62bc1d52273701e44beab6611adb40d",
+  "self_checks": "passed",
+  "python": "3",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.0.6"
+  },
+  "n_scale_rows": 92,
+  "n_product_rows": 92,
+  "n_location_rows": 44
+}

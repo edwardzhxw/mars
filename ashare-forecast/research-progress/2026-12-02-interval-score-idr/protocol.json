@@ -1,0 +1,66 @@
+{
+  "candidate": "C-2026-11-14-a (evaluation layer; follow-on to C-2026-11-17-a)",
+  "experiment": "Allen-Burnello-Ziegel IDR interval-score decomposition on frozen 2026-11-24 OOS predictions",
+  "created_at_shanghai": "2026-12-02T14:18:22+08:00",
+  "status": "frozen before first execution; evaluation-layer decomposition only, not a forecast-rule change",
+  "cutoff": "2026-11-09",
+  "source_predictions": "research-progress/2026-11-24-interval-round1/results/oos_predictions.csv.gz",
+  "source_predictions_sha256": "5b8de1862df24d4400ad58aec6e49b9a09d50b928272be38f5b0183f0b2ed6eb",
+  "no_new_market_data": true,
+  "do_not_retune_sigma_mix": true,
+  "paper": {
+    "citation": "Allen, S., Burnello, J., and Ziegel, J. (2025). Assessing the conditional calibration of interval forecasts using decompositions of the interval score. arXiv:2508.18034v1.",
+    "local_copy": "research-progress/2026-12-01-interval-exception-tests/scratch/papers/allen_burnello_ziegel_2508.18034v1.pdf",
+    "reading_scope_this_round": "Sample-level decomposition (Section 3.3), Proposition 9, Remark 11 (comparability / effective sample size), and Appendix A.3 (orderings and why MCBI can be negative under a midpoint order). Sections 4-5 simulations/applications are not used as numerical benchmarks. Not a video."
+  },
+  "interval_score": {
+    "end80_alpha": 0.2,
+    "formula": "IS = 2*w + (2/alpha)*max(|ret|-w, 0), equivalent to Winkler score on the symmetric interval [-w, w]",
+    "matches_prior_rounds": true
+  },
+  "primary_asset": "sh_index_daily_em",
+  "robustness_assets": ["hs300_daily_em", "csi500", "cyb"],
+  "primary_horizon": 5,
+  "primary_reason_h5": "origin_step=5 so h=5 end-of-period returns are non-overlapping; this is the same primary grid as 2026-12-01. h=20 remains secondary because origins are still 5 sessions apart.",
+  "primary_type": "end80_symmetric_interval",
+  "primary_scales": ["base", "mix"],
+  "primary_sample": "full OOS",
+  "paper_faithful_product_order": {
+    "definition": "As in Allen et al. Section 3.3 and Appendix A.3: [L_i,U_i] ⪯ [L_j,U_j] iff L_i<=L_j and U_i<=U_j. Official intervals are L=-w, U=+w.",
+    "first_report": "comparable_pair_rate = number of unordered distinct pairs that are comparable, divided by C(n,2); also n_unique_widths.",
+    "degeneracy_rule": "If official intervals are symmetric about 0, two distinct widths are nested and therefore incomparable under the product order (the paper itself equates incomparability with nesting). If almost no distinct pairs are comparable, the product-order IDR is not an informative assessment of sigma-mix vs sigma20. Report the rate and stop short of interpreting MCBI/DSCI under this order as support or rejection. This is an applicability result, not a pass/fail of C-2026-11-14-a.",
+    "do_not_run_poset_idr_if_degenerate": "If unique widths equal n (or comparable rate is ~0 aside from ties), do not fit a point-mass poset IDR; Remark 11 already says coarse/degenerate IDR is not meaningful."
+  },
+  "scale_adaptation": {
+    "status": "pre-registered diagnostic; not the paper's main partial order; cannot by itself pass or fail official adoption",
+    "rationale": "These forecasts are a one-parameter scale family. The informative question is whether a larger half-width corresponds to a stochastically larger |ret|, and whether w matches the 80% quantile of that conditional law.",
+    "method": "Univariate IDR of |ret| on half-width w (usual total order), implemented with weighted PAVA on empirical CDFs at observed |ret| thresholds, following Henzi, Ziegel, Gneiting (2021) JRSS-B. Recalibrated symmetric interval uses the lower 0.8-quantile of the IDR law. UNC uses the lower 0.8-quantile of the pooled |ret|. DSC = UNC - mean IS(recalibrated). MCB = mean IS(original) - mean IS(recalibrated). Identity mean IS = UNC - DSC + MCB must hold.",
+    "quantile_convention": "Lower quantile = min{y: F(y) >= q}, i.e. the ceil(n*q)-th order statistic of an equal-weight empirical law. Same convention for IDR discrete laws.",
+    "mcb_sign": "Non-negativity of MCB is guaranteed by IDR optimality for the interval score only under an order that the original intervals themselves obey in both endpoints (Appendix A.3). The width order does not do that for the lower endpoint (wider => smaller L). We still report MCB as a diagnostic, and also report mean pinball QS_0.8(w, |ret|), for which isotonic quantile optimality does apply. A negative IS-MCB would be flagged, not hidden.",
+    "symmetry_check": "Report unconditional lower 0.10 and 0.90 quantiles of signed ret, and the gap between -q0.10 and q0.90, so the reader can see how far symmetry-about-zero holds.",
+    "also_report": ["spearman(w, |ret|)", "mean width original and recalibrated", "closed and open coverage of original and recalibrated intervals", "effective n and paper n~500 guideline"]
+  },
+  "location_check": {
+    "status": "descriptive only",
+    "method": "Univariate IDR of signed ret on w under first-order stochastic dominance. Width is not a location forecast, so DSC is expected to be near 0 (IDR should collapse toward climatology). This is a sanity check, not a test of scale calibration."
+  },
+  "subperiods": ["2013-2019", "2020-2026"],
+  "vol_bins": "low/mid/high of the frozen bin column; descriptive because cells are small and often n<500",
+  "h20": "secondary. Origins are 5 sessions apart so windows overlap; report full-series decomposition as descriptive only. Do not treat it as an independent sample.",
+  "path90": "not in the primary family; official 90% is a path envelope, not a central 80% interval. Not decomposed this round.",
+  "industries": "not in the primary family; calendar gaps remain from round 1",
+  "in_sample_limitation": "As in the paper, IDR is fit on the same evaluation sample. This is an in-sample decomposition, not an out-of-sample recalibration, and must not be turned into a live interval rule without a fresh confirmation sample.",
+  "finite_sample": "Even an ideal forecast can have a small positive MCB in finite samples (Allen et al. Section 4). Do not treat a small MCB as rejection, and do not treat MCB=0 as proof of calibration.",
+  "multiplicity": "Primary report is Shanghai Composite, h=5, full sample, both scales, scale-adapted decomposition plus the product-order comparability diagnostic. Other assets, subperiods, bins, and h=20 are descriptive and cannot declare C-2026-11-14-a passed or reopen official probabilities.",
+  "decision_rule": "This round cannot change v1.2 or declare C-2026-11-14-a passed. It can (i) record that the paper-faithful product-order tool does or does not apply to this forecast family, and (ii) compare sigma20 vs sigma-mix on in-sample scale discrimination and miscalibration. A better DSC or lower MCB for mix is not an adoption ticket.",
+  "no_macro_round2": "No vintage/release calendar; no macro-stage tests. Remains a candidate next step after this interval-evaluation thread.",
+  "forbidden": [
+    "methodology changes",
+    "predictions changes",
+    "trades",
+    "retuning sigma-mix weights",
+    "third-round completed claim",
+    "declaring C-2026-11-14-a passed",
+    "using in-sample IDR recalibrated widths as a new official interval"
+  ]
+}
