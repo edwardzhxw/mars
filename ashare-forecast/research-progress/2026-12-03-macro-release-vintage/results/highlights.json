@@ -1,0 +1,187 @@
+{
+  "cutoff": "2026-11-10",
+  "timezone": "Asia/Shanghai",
+  "primary_start": "2013-01-04",
+  "nbs_calendar_rows": 792,
+  "pmi_years": [
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "ppi_years_present": [
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "ppi_calendar_gap_years": [
+    2010
+  ],
+  "pboc_mapped_months": 203,
+  "pboc_mapped_missing_months": [
+    "2025-01"
+  ],
+  "clock_primary": {
+    "sample": "primary_all_sessions",
+    "n": 3344,
+    "clock_lookahead_n": 924,
+    "clock_lookahead_rate": 0.27631578947368424,
+    "mixed_disagree_n": 198,
+    "mixed_disagree_rate": 0.05921052631578947,
+    "complete_disagree_n": 374,
+    "complete_disagree_rate": 0.1118421052631579,
+    "lookahead_mixed_disagree_n": 180,
+    "lookahead_mixed_disagree_rate": 0.19480519480519481,
+    "recession_shift1_n": 1075,
+    "recession_early_fire_n": 297,
+    "recession_early_fire_rate_among_recession": 0.2762790697674419
+  },
+  "clock_fridays": {
+    "sample": "primary_Fridays",
+    "n": 661,
+    "clock_lookahead_n": 169,
+    "clock_lookahead_rate": 0.2556732223903177,
+    "mixed_disagree_n": 38,
+    "mixed_disagree_rate": 0.057488653555219364,
+    "complete_disagree_n": 67,
+    "complete_disagree_rate": 0.10136157337367625,
+    "lookahead_mixed_disagree_n": 34,
+    "lookahead_mixed_disagree_rate": 0.20118343195266272,
+    "recession_shift1_n": 208,
+    "recession_early_fire_n": 49,
+    "recession_early_fire_rate_among_recession": 0.23557692307692307
+  },
+  "clock_early_month": {
+    "sample": "primary_day_1_to_10",
+    "n": 1017,
+    "clock_lookahead_n": 872,
+    "clock_lookahead_rate": 0.8574237954768928,
+    "mixed_disagree_n": 174,
+    "mixed_disagree_rate": 0.1710914454277286,
+    "complete_disagree_n": 348,
+    "complete_disagree_rate": 0.3421828908554572,
+    "lookahead_mixed_disagree_n": 174,
+    "lookahead_mixed_disagree_rate": 0.19954128440366972,
+    "recession_shift1_n": 325,
+    "recession_early_fire_n": 280,
+    "recession_early_fire_rate_among_recession": 0.8615384615384616
+  },
+  "clock_late_month": {
+    "sample": "primary_day_16_plus",
+    "n": 1759,
+    "clock_lookahead_n": 2,
+    "clock_lookahead_rate": 0.0011370096645821489,
+    "mixed_disagree_n": 18,
+    "mixed_disagree_rate": 0.01023308698123934,
+    "complete_disagree_n": 0,
+    "complete_disagree_rate": 0.0,
+    "lookahead_mixed_disagree_n": 0,
+    "lookahead_mixed_disagree_rate": 0.0,
+    "recession_shift1_n": 564,
+    "recession_early_fire_n": 0,
+    "recession_early_fire_rate_among_recession": 0.0
+  },
+  "mc_primary": {
+    "sample": "primary_all_sessions",
+    "n": 3344,
+    "mc_lookahead_n": 1324,
+    "mc_lookahead_rate": 0.39593301435406697,
+    "mixed_disagree_n": 269,
+    "mixed_disagree_rate": 0.08044258373205741
+  },
+  "mc_early_month": {
+    "sample": "primary_day_1_to_10",
+    "n": 1017,
+    "mc_lookahead_n": 1012,
+    "mc_lookahead_rate": 0.9950835791543756,
+    "mixed_disagree_n": 211,
+    "mixed_disagree_rate": 0.20747295968534907
+  },
+  "month_end_unlagged_pmi": {
+    "n_month_end_with_pmi_T_in_calendar": 166,
+    "pmi_T_ready_at_last_session_close": 73,
+    "pmi_T_not_ready": 93,
+    "not_ready_rate": 0.5602409638554217,
+    "note": "If official PMI is released on a weekend or after the last session close, monthly factor models that use unlagged month-T PMI at month-end close are looking ahead."
+  },
+  "lags": [
+    {
+      "series": "pmi",
+      "n": 168,
+      "lag_min": -4,
+      "lag_p25": 0.0,
+      "lag_median": 0.0,
+      "lag_p75": 1.0,
+      "lag_max": 4,
+      "release_dom_median": 30.0
+    },
+    {
+      "series": "ppi",
+      "n": 214,
+      "lag_min": 8,
+      "lag_p25": 9.0,
+      "lag_median": 10.0,
+      "lag_p75": 11.0,
+      "lag_max": 23,
+      "release_dom_median": 10.0
+    },
+    {
+      "series": "cpi",
+      "n": 214,
+      "lag_min": 8,
+      "lag_p25": 9.0,
+      "lag_median": 10.0,
+      "lag_p75": 11.0,
+      "lag_max": 23,
+      "release_dom_median": 10.0
+    },
+    {
+      "series": "ip",
+      "n": 196,
+      "lag_min": 9,
+      "lag_p25": 13.0,
+      "lag_median": 15.0,
+      "lag_p75": 17.0,
+      "lag_max": 24,
+      "release_dom_median": 15.0
+    },
+    {
+      "series": "loans_m2",
+      "n": 203,
+      "lag_min": 8,
+      "lag_p25": 11.0,
+      "lag_median": 12.0,
+      "lag_p75": 14.0,
+      "lag_max": 20,
+      "release_dom_median": 12.0
+    }
+  ],
+  "decision": "This round does not change v1.2 or official probabilities. It measures publication-lag look-ahead in shift(1), not value vintages."
+}

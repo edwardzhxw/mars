@@ -1,0 +1,9 @@
+{
+  "experiment": "Official NBS planned release calendar + PBOC list dates; compare shift(1) regimes with point-in-time labels",
+  "created_at_shanghai": "2026-12-03T14:31:34+08:00",
+  "status": "executed; research/infrastructure only; not a formal adoption",
+  "candidate_relation": "Infrastructure for deferred macro round-2. Does not by itself pass or fail C-2026-11-14-a or other candidates.",
+  "cutoff": "2026-11-10",
+  "timezone": "Asia/Shanghai",
+  "decision_rule": "This round cannot change v1.2. A high early-month look-ahead rate shows shift(1) is not publication-time truth for macro stage tests."
+}
