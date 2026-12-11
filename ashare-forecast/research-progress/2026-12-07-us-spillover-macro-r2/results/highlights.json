@@ -1,0 +1,814 @@
+{
+  "replication_checks": [
+    {
+      "check": "sh_spx_main_on_full_oos_linear_r2",
+      "expected": 0.250469,
+      "observed": 0.25046925499020045,
+      "n_expected": 5042,
+      "n_observed": 5042,
+      "ok": true
+    },
+    {
+      "check": "sh_17c_fwd5_incl_full_oos_or_skill_vs_volmix_negative",
+      "observed": -0.004377096666329683,
+      "ok": true
+    }
+  ],
+  "main_sample": {
+    "clock": "complete_clock",
+    "start": "2013-01-11",
+    "end": "2026-11-09"
+  },
+  "sh_spx_on_complete_clock": [
+    {
+      "slice": "complete_window",
+      "n": 3356,
+      "n_thresh": 103,
+      "linear_oos_r2": 0.20055560965082897,
+      "linear_cw_vs_mean_p": 0.0,
+      "thresh_only_oos_r2": 0.10851854870138422,
+      "alarm_n": 103,
+      "alarm_gap_down_share": 0.941747572815534,
+      "alarm_mean_simple": -0.012070380293765013,
+      "overnight_supported": "yes"
+    },
+    {
+      "slice": "衰退",
+      "n": 1078,
+      "n_thresh": 36,
+      "linear_oos_r2": 0.18717375773679634,
+      "linear_cw_vs_mean_p": 1.311395436687235e-12,
+      "thresh_only_oos_r2": 0.07870972597894854,
+      "alarm_n": 36,
+      "alarm_gap_down_share": 1.0,
+      "alarm_mean_simple": -0.010205139403028847,
+      "overnight_supported": "yes"
+    },
+    {
+      "slice": "滞胀",
+      "n": 668,
+      "n_thresh": 28,
+      "linear_oos_r2": 0.28865907794724344,
+      "linear_cw_vs_mean_p": 6.542990286706463e-05,
+      "thresh_only_oos_r2": 0.1696477265071673,
+      "alarm_n": 28,
+      "alarm_gap_down_share": 0.8928571428571429,
+      "alarm_mean_simple": -0.011597158247829266,
+      "overnight_supported": "yes"
+    },
+    {
+      "slice": "过热",
+      "n": 1026,
+      "n_thresh": 18,
+      "linear_oos_r2": 0.1445765696507023,
+      "linear_cw_vs_mean_p": 8.208800301723329e-07,
+      "thresh_only_oos_r2": 0.08126176288646147,
+      "alarm_n": 18,
+      "alarm_gap_down_share": 0.8888888888888888,
+      "alarm_mean_simple": -0.014121421026930255,
+      "overnight_supported": "yes"
+    },
+    {
+      "slice": "复苏",
+      "n": 584,
+      "n_thresh": 21,
+      "linear_oos_r2": 0.24868144979609097,
+      "linear_cw_vs_mean_p": 0.00027670584853156655,
+      "thresh_only_oos_r2": 0.16521625599020506,
+      "alarm_n": 21,
+      "alarm_gap_down_share": 0.9523809523809523,
+      "alarm_mean_simple": -0.014140863920228276,
+      "overnight_supported": "yes"
+    },
+    {
+      "slice": "衰退_binary",
+      "n": 1078,
+      "n_thresh": 36,
+      "linear_oos_r2": 0.18717375773679634,
+      "linear_cw_vs_mean_p": 1.311395436687235e-12,
+      "thresh_only_oos_r2": 0.07870972597894854,
+      "alarm_n": 36,
+      "alarm_gap_down_share": 1.0,
+      "alarm_mean_simple": -0.010205139403028847,
+      "overnight_supported": "yes"
+    },
+    {
+      "slice": "非衰退",
+      "n": 2278,
+      "n_thresh": 67,
+      "linear_oos_r2": 0.2083507361618555,
+      "linear_cw_vs_mean_p": 7.528555556746142e-11,
+      "thresh_only_oos_r2": 0.12588262848338239,
+      "alarm_n": 67,
+      "alarm_gap_down_share": 0.9104477611940298,
+      "alarm_mean_simple": -0.013072599279832205,
+      "overnight_supported": "yes"
+    },
+    {
+      "slice": "2013-01-11_to_2019-12-31",
+      "n": 1697,
+      "n_thresh": 38,
+      "linear_oos_r2": 0.2098621527590817,
+      "linear_cw_vs_mean_p": 1.0504352943030426e-10,
+      "thresh_only_oos_r2": 0.09994667368069765,
+      "alarm_n": 38,
+      "alarm_gap_down_share": 0.9473684210526315,
+      "alarm_mean_simple": -0.01468107939824944,
+      "overnight_supported": "yes"
+    },
+    {
+      "slice": "2020-01-01_to_2026-11-09",
+      "n": 1659,
+      "n_thresh": 65,
+      "linear_oos_r2": 0.1888524239659285,
+      "linear_cw_vs_mean_p": 1.0837315489453658e-09,
+      "thresh_only_oos_r2": 0.11929787286804427,
+      "alarm_n": 65,
+      "alarm_gap_down_share": 0.9384615384615385,
+      "alarm_mean_simple": -0.01054412543268181,
+      "overnight_supported": "yes"
+    }
+  ],
+  "sh_spx_fwd5_incl_complete_clock": [
+    {
+      "slice": "complete_window",
+      "n": 3352,
+      "linear_oos_r2": 0.011796402181201149,
+      "linear_brier_skill_vs_hist": 0.001661305966139559,
+      "linear_brier_dm_vs_hist_p": 0.31557436691874907,
+      "vol_brier_skill_vs_hist": 0.057420108287907334,
+      "linear_brier_skill_vs_volmix": -0.0591555186059487,
+      "linear_brier_dm_vs_volmix_p": 1.2380778021037997e-06,
+      "week_translation_supported": "no"
+    },
+    {
+      "slice": "衰退",
+      "n": 1078,
+      "linear_oos_r2": 0.013406193038723258,
+      "linear_brier_skill_vs_hist": 0.0048769661224488114,
+      "linear_brier_dm_vs_hist_p": 0.059333588541440684,
+      "vol_brier_skill_vs_hist": 0.01993141188427139,
+      "linear_brier_skill_vs_volmix": -0.015360604292773195,
+      "linear_brier_dm_vs_volmix_p": 0.45244355413685655,
+      "week_translation_supported": "no"
+    },
+    {
+      "slice": "滞胀",
+      "n": 664,
+      "linear_oos_r2": 0.006794325749932328,
+      "linear_brier_skill_vs_hist": -0.003697432614603091,
+      "linear_brier_dm_vs_hist_p": 0.5118819069055098,
+      "vol_brier_skill_vs_hist": 0.0897688705759383,
+      "linear_brier_skill_vs_volmix": -0.10268414270744741,
+      "linear_brier_dm_vs_volmix_p": 2.1018864119896898e-05,
+      "week_translation_supported": "no"
+    },
+    {
+      "slice": "过热",
+      "n": 1026,
+      "linear_oos_r2": 0.010526639058376253,
+      "linear_brier_skill_vs_hist": 0.0015949980468040748,
+      "linear_brier_dm_vs_hist_p": 0.4702241132672569,
+      "vol_brier_skill_vs_hist": 0.08278241483271243,
+      "linear_brier_skill_vs_volmix": -0.08851489341114305,
+      "linear_brier_dm_vs_volmix_p": 0.00024202063985013364,
+      "week_translation_supported": "no"
+    },
+    {
+      "slice": "复苏",
+      "n": 584,
+      "linear_oos_r2": 0.013658345547338246,
+      "linear_brier_skill_vs_hist": 0.001720977209326624,
+      "linear_brier_dm_vs_hist_p": 0.5873667505605092,
+      "vol_brier_skill_vs_hist": 0.04637801495048233,
+      "linear_brier_skill_vs_volmix": -0.046828867665877905,
+      "linear_brier_dm_vs_volmix_p": 0.05427092978297265,
+      "week_translation_supported": "no"
+    },
+    {
+      "slice": "衰退_binary",
+      "n": 1078,
+      "linear_oos_r2": 0.013406193038723258,
+      "linear_brier_skill_vs_hist": 0.0048769661224488114,
+      "linear_brier_dm_vs_hist_p": 0.059333588541440684,
+      "vol_brier_skill_vs_hist": 0.01993141188427139,
+      "linear_brier_skill_vs_volmix": -0.015360604292773195,
+      "linear_brier_dm_vs_volmix_p": 0.45244355413685655,
+      "week_translation_supported": "no"
+    },
+    {
+      "slice": "非衰退",
+      "n": 2274,
+      "linear_oos_r2": 0.010844913255426025,
+      "linear_brier_skill_vs_hist": 0.000114451230762036,
+      "linear_brier_dm_vs_hist_p": 0.9554654016256523,
+      "vol_brier_skill_vs_hist": 0.07545359588805345,
+      "linear_brier_skill_vs_volmix": -0.08148768338962586,
+      "linear_brier_dm_vs_volmix_p": 3.37418740486347e-08,
+      "week_translation_supported": "no"
+    },
+    {
+      "slice": "2013-01-11_to_2019-12-31",
+      "n": 1697,
+      "linear_oos_r2": 0.01379228914774333,
+      "linear_brier_skill_vs_hist": 0.0027619944805777896,
+      "linear_brier_dm_vs_hist_p": 0.08722519583079945,
+      "vol_brier_skill_vs_hist": 0.060594848465983286,
+      "linear_brier_skill_vs_volmix": -0.0615632710667664,
+      "linear_brier_dm_vs_volmix_p": 0.0015354403615988825,
+      "week_translation_supported": "no"
+    },
+    {
+      "slice": "2020-01-01_to_2026-11-09",
+      "n": 1655,
+      "linear_oos_r2": 0.007804753012189636,
+      "linear_brier_skill_vs_hist": 0.00046044057991168064,
+      "linear_brier_dm_vs_hist_p": 0.8770222941595205,
+      "vol_brier_skill_vs_hist": 0.05395642574728954,
+      "linear_brier_skill_vs_volmix": -0.05654706254903208,
+      "linear_brier_dm_vs_volmix_p": 7.418721110441871e-05,
+      "week_translation_supported": "no"
+    }
+  ],
+  "sh_spx_fwd5_excl_complete_clock": [
+    {
+      "slice": "complete_window",
+      "n": 3351,
+      "linear_oos_r2": 0.0003725356361259369,
+      "linear_cw_vs_mean_p": 0.09061715617732147,
+      "placebo_linear_cw": "no"
+    },
+    {
+      "slice": "衰退",
+      "n": 1078,
+      "linear_oos_r2": 0.0037854293337149514,
+      "linear_cw_vs_mean_p": 0.003411264488429655,
+      "placebo_linear_cw": "yes"
+    },
+    {
+      "slice": "滞胀",
+      "n": 663,
+      "linear_oos_r2": -0.003140552396285079,
+      "linear_cw_vs_mean_p": 0.4696121396793359,
+      "placebo_linear_cw": "no"
+    },
+    {
+      "slice": "过热",
+      "n": 1026,
+      "linear_oos_r2": -0.0010976818518011466,
+      "linear_cw_vs_mean_p": 0.5151538975630849,
+      "placebo_linear_cw": "no"
+    },
+    {
+      "slice": "复苏",
+      "n": 584,
+      "linear_oos_r2": -0.0012636882876690958,
+      "linear_cw_vs_mean_p": 0.5761722133793259,
+      "placebo_linear_cw": "no"
+    },
+    {
+      "slice": "衰退_binary",
+      "n": 1078,
+      "linear_oos_r2": 0.0037854293337149514,
+      "linear_cw_vs_mean_p": 0.003411264488429655,
+      "placebo_linear_cw": "yes"
+    },
+    {
+      "slice": "非衰退",
+      "n": 2273,
+      "linear_oos_r2": -0.001648449727161161,
+      "linear_cw_vs_mean_p": 0.5120664839833131,
+      "placebo_linear_cw": "no"
+    },
+    {
+      "slice": "2013-01-11_to_2019-12-31",
+      "n": 1697,
+      "linear_oos_r2": 0.0015339103780394048,
+      "linear_cw_vs_mean_p": 0.05188291452741378,
+      "placebo_linear_cw": "no"
+    },
+    {
+      "slice": "2020-01-01_to_2026-11-09",
+      "n": 1654,
+      "linear_oos_r2": -0.0019502410072835819,
+      "linear_cw_vs_mean_p": 0.3691991539025723,
+      "placebo_linear_cw": "no"
+    }
+  ],
+  "sh_ndx_on_complete_clock": [
+    {
+      "slice": "complete_window",
+      "n": 2589,
+      "n_thresh": 162,
+      "linear_oos_r2": 0.22762827407704445,
+      "linear_cw_vs_mean_p": 0.0,
+      "thresh_only_oos_r2": 0.11722425211829413,
+      "alarm_n": 162,
+      "alarm_gap_down_share": 0.9444444444444444,
+      "alarm_mean_simple": -0.008107763784879613,
+      "overnight_supported": "yes"
+    },
+    {
+      "slice": "衰退",
+      "n": 776,
+      "n_thresh": 62,
+      "linear_oos_r2": 0.20898259378199602,
+      "linear_cw_vs_mean_p": 1.1007861289158427e-12,
+      "thresh_only_oos_r2": 0.08459916229851072,
+      "alarm_n": 62,
+      "alarm_gap_down_share": 0.9838709677419355,
+      "alarm_mean_simple": -0.007541271258949324,
+      "overnight_supported": "yes"
+    },
+    {
+      "slice": "滞胀",
+      "n": 527,
+      "n_thresh": 35,
+      "linear_oos_r2": 0.32881823236124674,
+      "linear_cw_vs_mean_p": 0.00016227085499020966,
+      "thresh_only_oos_r2": 0.23227631657205372,
+      "alarm_n": 35,
+      "alarm_gap_down_share": 0.9428571428571428,
+      "alarm_mean_simple": -0.010102754379628964,
+      "overnight_supported": "yes"
+    },
+    {
+      "slice": "过热",
+      "n": 824,
+      "n_thresh": 39,
+      "linear_oos_r2": 0.19204066583173296,
+      "linear_cw_vs_mean_p": 9.484957208538702e-08,
+      "thresh_only_oos_r2": 0.12211207019112502,
+      "alarm_n": 39,
+      "alarm_gap_down_share": 0.9230769230769231,
+      "alarm_mean_simple": -0.008661887969699055,
+      "overnight_supported": "yes"
+    },
+    {
+      "slice": "复苏",
+      "n": 462,
+      "n_thresh": 26,
+      "linear_oos_r2": 0.22951795540390674,
+      "linear_cw_vs_mean_p": 8.777829589856623e-07,
+      "thresh_only_oos_r2": 0.03194235429964731,
+      "alarm_n": 26,
+      "alarm_gap_down_share": 0.8846153846153846,
+      "alarm_mean_simple": -0.005941880038090855,
+      "overnight_supported": "yes"
+    },
+    {
+      "slice": "衰退_binary",
+      "n": 776,
+      "n_thresh": 62,
+      "linear_oos_r2": 0.20898259378199602,
+      "linear_cw_vs_mean_p": 1.1007861289158427e-12,
+      "thresh_only_oos_r2": 0.08459916229851072,
+      "alarm_n": 62,
+      "alarm_gap_down_share": 0.9838709677419355,
+      "alarm_mean_simple": -0.007541271258949324,
+      "overnight_supported": "yes"
+    },
+    {
+      "slice": "非衰退",
+      "n": 1813,
+      "n_thresh": 100,
+      "linear_oos_r2": 0.24268465114795879,
+      "linear_cw_vs_mean_p": 5.1501691800126537e-11,
+      "thresh_only_oos_r2": 0.14356899505746956,
+      "alarm_n": 100,
+      "alarm_gap_down_share": 0.92,
+      "alarm_mean_simple": -0.008458989150956393,
+      "overnight_supported": "yes"
+    },
+    {
+      "slice": "2013-01-11_to_2019-12-31",
+      "n": 930,
+      "n_thresh": 39,
+      "linear_oos_r2": 0.36627190926066955,
+      "linear_cw_vs_mean_p": 1.3379075625152836e-11,
+      "thresh_only_oos_r2": 0.1880223830720208,
+      "alarm_n": 39,
+      "alarm_gap_down_share": 1.0,
+      "alarm_mean_simple": -0.010421521120479746,
+      "overnight_supported": "yes"
+    },
+    {
+      "slice": "2020-01-01_to_2026-11-09",
+      "n": 1659,
+      "n_thresh": 123,
+      "linear_oos_r2": 0.1806258484459181,
+      "linear_cw_vs_mean_p": 1.6997403484708684e-11,
+      "thresh_only_oos_r2": 0.0932225452922435,
+      "alarm_n": 123,
+      "alarm_gap_down_share": 0.926829268292683,
+      "alarm_mean_simple": -0.007374133410177133,
+      "overnight_supported": "yes"
+    }
+  ],
+  "hs300_spx_on_complete_clock": [
+    {
+      "slice": "complete_window",
+      "n": 3356,
+      "n_thresh": 103,
+      "linear_oos_r2": 0.21390461039063247,
+      "linear_cw_vs_mean_p": 0.0,
+      "thresh_only_oos_r2": 0.10496721740455206,
+      "alarm_n": 103,
+      "alarm_gap_down_share": 0.9320388349514563,
+      "alarm_mean_simple": -0.01270866150113337,
+      "overnight_supported": "yes"
+    },
+    {
+      "slice": "衰退",
+      "n": 1078,
+      "n_thresh": 36,
+      "linear_oos_r2": 0.20189331432064972,
+      "linear_cw_vs_mean_p": 3.433919815165609e-13,
+      "thresh_only_oos_r2": 0.08051106035074651,
+      "alarm_n": 36,
+      "alarm_gap_down_share": 1.0,
+      "alarm_mean_simple": -0.01097674240595776,
+      "overnight_supported": "yes"
+    },
+    {
+      "slice": "滞胀",
+      "n": 668,
+      "n_thresh": 28,
+      "linear_oos_r2": 0.2842554191862211,
+      "linear_cw_vs_mean_p": 5.560465911158552e-05,
+      "thresh_only_oos_r2": 0.16261463754615046,
+      "alarm_n": 28,
+      "alarm_gap_down_share": 0.8928571428571429,
+      "alarm_mean_simple": -0.012248185024185695,
+      "overnight_supported": "yes"
+    },
+    {
+      "slice": "过热",
+      "n": 1026,
+      "n_thresh": 18,
+      "linear_oos_r2": 0.16270396410701382,
+      "linear_cw_vs_mean_p": 1.0091990687577379e-07,
+      "thresh_only_oos_r2": 0.07694566238230127,
+      "alarm_n": 18,
+      "alarm_gap_down_share": 0.8888888888888888,
+      "alarm_mean_simple": -0.014722952050384153,
+      "overnight_supported": "yes"
+    },
+    {
+      "slice": "复苏",
+      "n": 584,
+      "n_thresh": 21,
+      "linear_oos_r2": 0.27358582343655047,
+      "linear_cw_vs_mean_p": 9.353909929221693e-05,
+      "thresh_only_oos_r2": 0.16156504990040343,
+      "alarm_n": 21,
+      "alarm_gap_down_share": 0.9047619047619048,
+      "alarm_mean_simple": -0.01456509954372113,
+      "overnight_supported": "yes"
+    },
+    {
+      "slice": "衰退_binary",
+      "n": 1078,
+      "n_thresh": 36,
+      "linear_oos_r2": 0.20189331432064972,
+      "linear_cw_vs_mean_p": 3.433919815165609e-13,
+      "thresh_only_oos_r2": 0.08051106035074651,
+      "alarm_n": 36,
+      "alarm_gap_down_share": 1.0,
+      "alarm_mean_simple": -0.01097674240595776,
+      "overnight_supported": "yes"
+    },
+    {
+      "slice": "非衰退",
+      "n": 2278,
+      "n_thresh": 67,
+      "linear_oos_r2": 0.22120107696636926,
+      "linear_cw_vs_mean_p": 9.142797630090627e-12,
+      "thresh_only_oos_r2": 0.11982352695469356,
+      "alarm_n": 67,
+      "alarm_gap_down_share": 0.8955223880597015,
+      "alarm_mean_simple": -0.013639244895556086,
+      "overnight_supported": "yes"
+    },
+    {
+      "slice": "2013-01-11_to_2019-12-31",
+      "n": 1697,
+      "n_thresh": 38,
+      "linear_oos_r2": 0.21929883713096332,
+      "linear_cw_vs_mean_p": 2.029343360021585e-11,
+      "thresh_only_oos_r2": 0.09837305038293731,
+      "alarm_n": 38,
+      "alarm_gap_down_share": 0.9473684210526315,
+      "alarm_mean_simple": -0.014719261509288031,
+      "overnight_supported": "yes"
+    },
+    {
+      "slice": "2020-01-01_to_2026-11-09",
+      "n": 1659,
+      "n_thresh": 65,
+      "linear_oos_r2": 0.20824123161607877,
+      "linear_cw_vs_mean_p": 9.249401244915134e-11,
+      "thresh_only_oos_r2": 0.11189040905811254,
+      "alarm_n": 65,
+      "alarm_gap_down_share": 0.9230769230769231,
+      "alarm_mean_simple": -0.01153323380405834,
+      "overnight_supported": "yes"
+    }
+  ],
+  "sh_17c_fwd5_incl_complete_clock": [
+    {
+      "slice": "complete_window",
+      "n": 3352,
+      "n_trigger_or": 215,
+      "trigger_or_share_down": 0.28837209302325584,
+      "nontrigger_or_share_down": 0.21517373286579536,
+      "or_event_plus_volmix_brier_skill_vs_volmix": -0.006835345396075221,
+      "or_event_plus_volmix_brier_dm_vs_volmix_p": 0.0037787045983661777,
+      "vol_brier_skill_vs_climate": 0.05921121739143731,
+      "week_rule_supported": "no"
+    },
+    {
+      "slice": "衰退",
+      "n": 1078,
+      "n_trigger_or": 67,
+      "trigger_or_share_down": 0.22388059701492538,
+      "nontrigger_or_share_down": 0.20474777448071216,
+      "or_event_plus_volmix_brier_skill_vs_volmix": -0.008097590123082643,
+      "or_event_plus_volmix_brier_dm_vs_volmix_p": 0.03142268474745777,
+      "vol_brier_skill_vs_climate": 0.02114546617306745,
+      "week_rule_supported": "no"
+    },
+    {
+      "slice": "滞胀",
+      "n": 664,
+      "n_trigger_or": 51,
+      "trigger_or_share_down": 0.29411764705882354,
+      "nontrigger_or_share_down": 0.19249592169657423,
+      "or_event_plus_volmix_brier_skill_vs_volmix": -0.008040018187100095,
+      "or_event_plus_volmix_brier_dm_vs_volmix_p": 0.1535517621238457,
+      "vol_brier_skill_vs_climate": 0.09119406469775249,
+      "week_rule_supported": "no"
+    },
+    {
+      "slice": "过热",
+      "n": 1026,
+      "n_trigger_or": 59,
+      "trigger_or_share_down": 0.3050847457627119,
+      "nontrigger_or_share_down": 0.23371251292657705,
+      "or_event_plus_volmix_brier_skill_vs_volmix": -0.007334042955438269,
+      "or_event_plus_volmix_brier_dm_vs_volmix_p": 0.09689197516190642,
+      "vol_brier_skill_vs_climate": 0.08601583286139136,
+      "week_rule_supported": "no"
+    },
+    {
+      "slice": "复苏",
+      "n": 584,
+      "n_trigger_or": 38,
+      "trigger_or_share_down": 0.3684210526315789,
+      "nontrigger_or_share_down": 0.2271062271062271,
+      "or_event_plus_volmix_brier_skill_vs_volmix": -0.00226313628346575,
+      "or_event_plus_volmix_brier_dm_vs_volmix_p": 0.6697992938195012,
+      "vol_brier_skill_vs_climate": 0.046636681422238424,
+      "week_rule_supported": "no"
+    },
+    {
+      "slice": "衰退_binary",
+      "n": 1078,
+      "n_trigger_or": 67,
+      "trigger_or_share_down": 0.22388059701492538,
+      "nontrigger_or_share_down": 0.20474777448071216,
+      "or_event_plus_volmix_brier_skill_vs_volmix": -0.008097590123082643,
+      "or_event_plus_volmix_brier_dm_vs_volmix_p": 0.03142268474745777,
+      "vol_brier_skill_vs_climate": 0.02114546617306745,
+      "week_rule_supported": "no"
+    },
+    {
+      "slice": "非衰退",
+      "n": 2274,
+      "n_trigger_or": 148,
+      "trigger_or_share_down": 0.31756756756756754,
+      "nontrigger_or_share_down": 0.22013170272812793,
+      "or_event_plus_volmix_brier_skill_vs_volmix": -0.006194145295207454,
+      "or_event_plus_volmix_brier_dm_vs_volmix_p": 0.03546800906079117,
+      "vol_brier_skill_vs_climate": 0.0774360169613234,
+      "week_rule_supported": "no"
+    },
+    {
+      "slice": "2013-01-11_to_2019-12-31",
+      "n": 1697,
+      "n_trigger_or": 63,
+      "trigger_or_share_down": 0.31746031746031744,
+      "nontrigger_or_share_down": 0.23194614443084455,
+      "or_event_plus_volmix_brier_skill_vs_volmix": -0.004013328953312856,
+      "or_event_plus_volmix_brier_dm_vs_volmix_p": 0.1624173078994714,
+      "vol_brier_skill_vs_climate": 0.06342016467498723,
+      "week_rule_supported": "no"
+    },
+    {
+      "slice": "2020-01-01_to_2026-11-09",
+      "n": 1655,
+      "n_trigger_or": 152,
+      "trigger_or_share_down": 0.27631578947368424,
+      "nontrigger_or_share_down": 0.19693945442448438,
+      "or_event_plus_volmix_brier_skill_vs_volmix": -0.009893514445283191,
+      "or_event_plus_volmix_brier_dm_vs_volmix_p": 0.009104196633513304,
+      "vol_brier_skill_vs_climate": 0.05460713643428605,
+      "week_rule_supported": "no"
+    }
+  ],
+  "bh_family_size": 36,
+  "bh_q_lt_010": [
+    {
+      "test": "21a_on_linear_cw_vs_mean",
+      "slice": "complete_window",
+      "n": 3356,
+      "stat": 0.20055560965082897,
+      "p": 0.0,
+      "bh_q": 0.0
+    },
+    {
+      "test": "21a_fwd5_incl_linear_brier_dm_vs_volmix",
+      "slice": "complete_window",
+      "n": 3352,
+      "stat": -0.0591555186059487,
+      "p": 1.2380778021037997e-06,
+      "bh_q": 4.952311208415199e-06
+    },
+    {
+      "test": "17c_fwd5_incl_or_brier_dm_vs_volmix",
+      "slice": "complete_window",
+      "n": 3352,
+      "stat": -0.006835345396075221,
+      "p": 0.0037787045983661777,
+      "bh_q": 0.007557409196732355
+    },
+    {
+      "test": "21a_on_linear_cw_vs_mean",
+      "slice": "衰退",
+      "n": 1078,
+      "stat": 0.18717375773679634,
+      "p": 1.311395436687235e-12,
+      "bh_q": 1.573674524024682e-11
+    },
+    {
+      "test": "21a_fwd5_excl_linear_cw_vs_mean",
+      "slice": "衰退",
+      "n": 1078,
+      "stat": 0.0037854293337149514,
+      "p": 0.003411264488429655,
+      "bh_q": 0.007223854210792211
+    },
+    {
+      "test": "17c_fwd5_incl_or_brier_dm_vs_volmix",
+      "slice": "衰退",
+      "n": 1078,
+      "stat": -0.008097590123082643,
+      "p": 0.03142268474745777,
+      "bh_q": 0.053867459567070466
+    },
+    {
+      "test": "21a_on_linear_cw_vs_mean",
+      "slice": "滞胀",
+      "n": 668,
+      "stat": 0.28865907794724344,
+      "p": 6.542990286706463e-05,
+      "bh_q": 0.00021413422756493878
+    },
+    {
+      "test": "21a_fwd5_incl_linear_brier_dm_vs_volmix",
+      "slice": "滞胀",
+      "n": 664,
+      "stat": -0.10268414270744741,
+      "p": 2.1018864119896898e-05,
+      "bh_q": 7.566791083162883e-05
+    },
+    {
+      "test": "21a_on_linear_cw_vs_mean",
+      "slice": "过热",
+      "n": 1026,
+      "stat": 0.1445765696507023,
+      "p": 8.208800301723329e-07,
+      "bh_q": 3.693960135775498e-06
+    },
+    {
+      "test": "21a_fwd5_incl_linear_brier_dm_vs_volmix",
+      "slice": "过热",
+      "n": 1026,
+      "stat": -0.08851489341114305,
+      "p": 0.00024202063985013364,
+      "bh_q": 0.0006702110026619085
+    },
+    {
+      "test": "21a_on_linear_cw_vs_mean",
+      "slice": "复苏",
+      "n": 584,
+      "stat": 0.24868144979609097,
+      "p": 0.00027670584853156655,
+      "bh_q": 0.0007115293247954568
+    },
+    {
+      "test": "21a_fwd5_incl_linear_brier_dm_vs_volmix",
+      "slice": "复苏",
+      "n": 584,
+      "stat": -0.046828867665877905,
+      "p": 0.05427092978297265,
+      "bh_q": 0.08140639467445897
+    },
+    {
+      "test": "21a_on_linear_cw_vs_mean",
+      "slice": "衰退_binary",
+      "n": 1078,
+      "stat": 0.18717375773679634,
+      "p": 1.311395436687235e-12,
+      "bh_q": 1.573674524024682e-11
+    },
+    {
+      "test": "21a_fwd5_excl_linear_cw_vs_mean",
+      "slice": "衰退_binary",
+      "n": 1078,
+      "stat": 0.0037854293337149514,
+      "p": 0.003411264488429655,
+      "bh_q": 0.007223854210792211
+    },
+    {
+      "test": "17c_fwd5_incl_or_brier_dm_vs_volmix",
+      "slice": "衰退_binary",
+      "n": 1078,
+      "stat": -0.008097590123082643,
+      "p": 0.03142268474745777,
+      "bh_q": 0.053867459567070466
+    },
+    {
+      "test": "21a_on_linear_cw_vs_mean",
+      "slice": "非衰退",
+      "n": 2278,
+      "stat": 0.2083507361618555,
+      "p": 7.528555556746142e-11,
+      "bh_q": 6.775700001071527e-10
+    },
+    {
+      "test": "21a_fwd5_incl_linear_brier_dm_vs_volmix",
+      "slice": "非衰退",
+      "n": 2274,
+      "stat": -0.08148768338962586,
+      "p": 3.37418740486347e-08,
+      "bh_q": 1.7352963796440702e-07
+    },
+    {
+      "test": "17c_fwd5_incl_or_brier_dm_vs_volmix",
+      "slice": "非衰退",
+      "n": 2274,
+      "stat": -0.006194145295207454,
+      "p": 0.03546800906079117,
+      "bh_q": 0.05803856028129464
+    },
+    {
+      "test": "21a_on_linear_cw_vs_mean",
+      "slice": "2013-01-11_to_2019-12-31",
+      "n": 1697,
+      "stat": 0.2098621527590817,
+      "p": 1.0504352943030426e-10,
+      "bh_q": 7.563134118981906e-10
+    },
+    {
+      "test": "21a_fwd5_incl_linear_brier_dm_vs_volmix",
+      "slice": "2013-01-11_to_2019-12-31",
+      "n": 1697,
+      "stat": -0.0615632710667664,
+      "p": 0.0015354403615988825,
+      "bh_q": 0.0036850568678373176
+    },
+    {
+      "test": "21a_fwd5_excl_linear_cw_vs_mean",
+      "slice": "2013-01-11_to_2019-12-31",
+      "n": 1697,
+      "stat": 0.0015339103780394048,
+      "p": 0.05188291452741378,
+      "bh_q": 0.08120804012986504
+    },
+    {
+      "test": "21a_on_linear_cw_vs_mean",
+      "slice": "2020-01-01_to_2026-11-09",
+      "n": 1659,
+      "stat": 0.1888524239659285,
+      "p": 1.0837315489453658e-09,
+      "bh_q": 6.502389293672195e-09
+    },
+    {
+      "test": "21a_fwd5_incl_linear_brier_dm_vs_volmix",
+      "slice": "2020-01-01_to_2026-11-09",
+      "n": 1655,
+      "stat": -0.05654706254903208,
+      "p": 7.418721110441871e-05,
+      "bh_q": 0.00022256163331325614
+    },
+    {
+      "test": "17c_fwd5_incl_or_brier_dm_vs_volmix",
+      "slice": "2020-01-01_to_2026-11-09",
+      "n": 1655,
+      "stat": -0.009893514445283191,
+      "p": 0.009104196633513304,
+      "bh_q": 0.017250056779288366
+    }
+  ]
+}

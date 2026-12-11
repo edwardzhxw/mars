@@ -1,0 +1,18 @@
+{
+  "orphanides_van_norden_2002_journal": {
+    "citation": "Orphanides, A., and van Norden, S. (2002). The Unreliability of Output-Gap Estimates in Real Time. Review of Economics and Statistics, 84(4), 569-583.",
+    "publisher_pdf": "not obtained this round",
+    "local_primary": "scratch/papers/orphanides_van_norden_cirano_2001s-57.pdf",
+    "primary_source": "https://www.cirano.qc.ca/pdf/publication/2001s-57.pdf",
+    "primary_note": "CIRANO Scientific Series 2001s-57, November 2001, same title as the 2002 article; acknowledges the editor and referees. Tables cited in notes are from this manuscript, not the MIT Press typeset pages.",
+    "local_earlier_wp": "scratch/papers/orphanides_van_norden_feds1999-38.pdf",
+    "earlier_wp_url": "https://www.federalreserve.gov/pubs/feds/1999/199938/199938pap.pdf",
+    "earlier_wp_note": "FEDS 1999-38, August 1999, earlier title The Reliability of Output Gap Estimates in Real Time. Definitions of Real-Time / Quasi-Real / Quasi-Final / Final are already present. Bank of Canada WP 99-6 returned HTTP 403."
+  },
+  "zheng_wang_2010": {
+    "citation": "郑挺国、王霞（2010）。中国产出缺口的实时估计及其可靠性研究。《经济研究》第 10 期，pp.129-142。",
+    "attempted_url": "https://econpub.xmu.edu.cn/research/repec/upload/20101029132597055475115776.pdf",
+    "result": "HTTP 504 twice (about 60s and earlier retry). No Wayback snapshot. SOE/WISE landing pages have abstract only, no PDF attachment. Not obtained; reading not completed. No numbers cited from secondary snippets."
+  },
+  "pit_calendar": "research-progress/2026-12-03-macro-release-vintage/results/daily_point_in_time_regimes.csv"
+}

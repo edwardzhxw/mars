@@ -1,0 +1,74 @@
+{
+  "created_at": "2026-12-08T14:30:00+08:00",
+  "note": "sha256 of this round's new files. Index files research-progress/README.md and study-notes/README.md are append-only on top of the remote main version and are not hashed here.",
+  "sync_files": {
+    "ashare-forecast/research-progress/2026-12-08-interval-macro-r2/README.md": {
+      "sha256": "f2b63cd36577ab83fb30628de955590a5c9f6b84cdb11b190d45fcf00b32d201",
+      "bytes": 10779
+    },
+    "ashare-forecast/research-progress/2026-12-08-interval-macro-r2/edward-summary.md": {
+      "sha256": "6e603ab94cd9bd90ba2498dd9426bb2c4206117d2cb20ca30cbc45dd404cf7ae",
+      "bytes": 1065
+    },
+    "ashare-forecast/research-progress/2026-12-08-interval-macro-r2/FILE-LIST.md": {
+      "sha256": "5ca3a990b84e9c66c187e58ec0417f6c824de27ec02bdf539c9153bab258d2b4",
+      "bytes": 1458
+    },
+    "ashare-forecast/research-progress/2026-12-08-interval-macro-r2/protocol.json": {
+      "sha256": "5b798b98118137defefac0a21b49961d5496ed8356c944ca35b86d58fbb801d1",
+      "bytes": 4597
+    },
+    "ashare-forecast/research-progress/2026-12-08-interval-macro-r2/requirements.txt": {
+      "sha256": "7c3194b101c68d4c524948fd09ec3dff5e7ecf54f11e8ccc23440ff932a604e7",
+      "bytes": 13
+    },
+    "ashare-forecast/research-progress/2026-12-08-interval-macro-r2/run_experiment.py": {
+      "sha256": "f7abd93235e03383f4b6c7ee95828a7f0659d90b2445090f5c9750f2258f4a60",
+      "bytes": 14908
+    },
+    "ashare-forecast/research-progress/2026-12-08-interval-macro-r2/source-urls.json": {
+      "sha256": "902bf841a7b2db52f6c8532f262ad5fa90fc94ff9868b4fc1b9bdcc87207a51f",
+      "bytes": 587
+    },
+    "ashare-forecast/research-progress/2026-12-08-interval-macro-r2/inputs/daily_point_in_time_regimes.csv": {
+      "sha256": "177b16deace8e998f371bec4f206e17a79ed6efefaefee897d237fd71b265706",
+      "bytes": 1102677
+    },
+    "ashare-forecast/research-progress/2026-12-08-interval-macro-r2/results/by_regime.csv": {
+      "sha256": "c2512f4ea337814f7419945f9d13ab97093c11f5661b51927241d121aedf08da",
+      "bytes": 642516
+    },
+    "ashare-forecast/research-progress/2026-12-08-interval-macro-r2/results/highlights.json": {
+      "sha256": "02f6faf2c4ca637a8d5cd41e776f7b8a9450ceb19460405d0e2065530f9088e0",
+      "bytes": 62658
+    },
+    "ashare-forecast/research-progress/2026-12-08-interval-macro-r2/results/highlights.txt": {
+      "sha256": "17e985c7eb1bcacc647ab43329527dcae2c64408da2b8b96193b50a642d68788",
+      "bytes": 5304
+    },
+    "ashare-forecast/research-progress/2026-12-08-interval-macro-r2/results/input-manifest.json": {
+      "sha256": "ae01acf6ee4395903124c566cfeacd3aa39ca0417c13cc22b11b22681df80b1d",
+      "bytes": 545
+    },
+    "ashare-forecast/research-progress/2026-12-08-interval-macro-r2/results/primary_bh_family.csv": {
+      "sha256": "a454d1b893f75657e754a847a840d7b99ec3bbfed7214475f9f5b6112a772074",
+      "bytes": 628
+    },
+    "ashare-forecast/research-progress/2026-12-08-interval-macro-r2/results/replication.json": {
+      "sha256": "dd965c1e923facff20128579d47d9612522fe48cca7167ac2d860e6f99b52e04",
+      "bytes": 2576
+    },
+    "ashare-forecast/research-progress/2026-12-08-interval-macro-r2/results/sh_h5_end_quadrant_x_volbin.csv": {
+      "sha256": "0d003fbef0a1ccba13c36d1cb264ce72af170679906a1750933a642ac9a420aa",
+      "bytes": 3706
+    },
+    "ashare-forecast/research-progress/2026-12-08-interval-macro-r2/results/volbin_composition_sh_h5.csv": {
+      "sha256": "85d049b5fc6cdfd0b61b796cfb87a1f04ac3cc647ba55e04166543133191a331",
+      "bytes": 292
+    },
+    "ashare-forecast/study-notes/2026-12-08-weekday-interval-macro-r2.md": {
+      "sha256": "7f3af17480916ad59fb25c0ca1408d69ebd7820e04c14f0d90dfb84127ed9d16",
+      "bytes": 3805
+    }
+  }
+}

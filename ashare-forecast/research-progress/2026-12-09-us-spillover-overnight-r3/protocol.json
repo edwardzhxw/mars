@@ -1,0 +1,36 @@
+{
+  "title": "C-2026-11-21-a 隔夜渠道第三轮独立复核：逐年剔除、非重叠奇偶日、替代来源、滚动窗口与 Giacomini–Rossi 波动检验",
+  "created_at": "2026-12-09T14:30:00+08:00",
+  "timezone_report": "Asia/Shanghai",
+  "candidate": "C-2026-11-21-a (overnight linear channel only)",
+  "not_in_scope": ["C-2026-11-17-c event or-rule (first and macro second round negative)", "1-week three-class translation (negative vs vol-mix)", "C-2026-11-14-a interval"],
+  "status": "research only; third-round-style stability checks; not a formal adoption; methodology and published probabilities unchanged",
+  "data_cutoff": "2026-11-09",
+  "disclosure": "Before writing this protocol, the runner computed exploratory calendar-year OOS R2 of the frozen sh-spx overnight linear predictions and saw negative values in 2014 and 2024 (2024 dominated by 2024-10-08, the post-National-Day reopening gap). The pass/fail rules below use standard third-round ingredients already listed on 11-21/11-24/12-07 (non-overlapping, leave-one-year-out, alternative source) and were not tuned to those years.",
+  "object": {
+    "model": "linear: overnight log return ~ 1 + accumulated US log shock (main alignment)",
+    "benchmark": "expanding-window historical mean of the overnight log return",
+    "training": "expanding window, minimum 504 settled observations (same as 11-24)",
+    "primary_pair": "sh x spx",
+    "robustness_pairs": ["hs300 x spx", "sh x ndx (NASDAQ-100, not Composite)"]
+  },
+  "checks": {
+    "R_replication": "re-implement expanding OOS from the frozen 11-24 panel; must match frozen pred file linear OOS R2 0.250469 (sh x spx) within 1e-9",
+    "Y_calendar_year": "calendar-year OOS R2 and Clark-West p on frozen forecasts; descriptive of stability",
+    "L_leave_one_year_out": "pooled OOS R2 after dropping each calendar year; CW p",
+    "N_non_overlapping": "split OOS origins into odd/even index (within OOS sequence); also report every-5th-day phases 0..4. Overnight horizon is 1 day, so daily origins do not overlap; the split checks sensitivity to sample thinning.",
+    "A_alternative_source": {
+      "cn_target": "replace SSE / CSI300 open and previous close with Sina daily series; same dates; re-estimate expanding linear and historical mean",
+      "us_shock": "rebuild accumulated US shock from Yahoo ^GSPC (downloaded 2026-12-09), same timezone rule (US close 16:00 America/New_York strictly between previous CN 15:00 and CN 09:30 Asia/Shanghai); re-estimate"
+    },
+    "W_rolling_window": "rolling training window of 504 and 1260 settled observations instead of expanding; OOS origins identical to expanding",
+    "F_fluctuation": "Giacomini-Rossi (2010) fluctuation test as described in Rossi (2021, JEL 59(4)) Algorithm 7, on the Clark-West-adjusted loss differential d = e_mean^2 - e_lin^2 + (yhat_lin - yhat_mean)^2; centered rolling windows with mu = m/P in {0.1, 0.2, 0.3}; statistic sum(d_window)/(sqrt(m)*sqrt(LRV)), LRV = full-sample HAC Bartlett with bandwidth floor(P^0.3)+1 (implementation follows the public grtest.m of Viselli); two-sided critical values from grtest.m (5%: 3.393, 3.179, 3.012). Report max and min of the path."
+  },
+  "decision_rule": {
+    "support_stable": "All of: every leave-one-year-out pooled OOS R2 > 0; both odd and even non-overlapping halves OOS R2 > 0; alternative CN and US sources keep OOS R2 > 0; rolling-window variants keep OOS R2 > 0; no calendar year with OOS R2 <= 0; fluctuation path never below the negative two-sided 5% critical value.",
+    "support_but_unstable": "Pooled and leave-one-year-out and alternative-source checks positive, but at least one calendar year has OOS R2 <= 0 or the fluctuation path crosses below the negative critical value.",
+    "overturned": "Any of leave-one-year-out, non-overlapping halves, or alternative sources gives OOS R2 <= 0 for the primary pair.",
+    "note": "Even 'support_stable' would not authorize formal adoption; formal adoption needs separate sign-off. Results do not change 1-week/1-month probabilities."
+  },
+  "multiple_testing": "BH-FDR at 10% over the primary-pair family: calendar-year CW tests (21) + odd/even (2). Leave-one-year-out and phases reported with raw CW p only."
+}

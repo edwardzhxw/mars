@@ -1,0 +1,138 @@
+{
+  "n_checks": 18,
+  "n_ok": 18,
+  "details": [
+    {
+      "check": "paired_summary",
+      "asset": "sh_index_daily_em",
+      "h": 5,
+      "type": "end",
+      "ok": true
+    },
+    {
+      "check": "paired_summary",
+      "asset": "sh_index_daily_em",
+      "h": 5,
+      "type": "path",
+      "ok": true
+    },
+    {
+      "check": "paired_summary",
+      "asset": "sh_index_daily_em",
+      "h": 20,
+      "type": "end",
+      "ok": true
+    },
+    {
+      "check": "paired_summary",
+      "asset": "sh_index_daily_em",
+      "h": 20,
+      "type": "path",
+      "ok": true
+    },
+    {
+      "check": "paired_summary",
+      "asset": "hs300_daily_em",
+      "h": 5,
+      "type": "end",
+      "ok": true
+    },
+    {
+      "check": "paired_summary",
+      "asset": "hs300_daily_em",
+      "h": 5,
+      "type": "path",
+      "ok": true
+    },
+    {
+      "check": "paired_summary",
+      "asset": "hs300_daily_em",
+      "h": 20,
+      "type": "end",
+      "ok": true
+    },
+    {
+      "check": "paired_summary",
+      "asset": "hs300_daily_em",
+      "h": 20,
+      "type": "path",
+      "ok": true
+    },
+    {
+      "check": "paired_summary",
+      "asset": "csi500",
+      "h": 5,
+      "type": "end",
+      "ok": true
+    },
+    {
+      "check": "paired_summary",
+      "asset": "csi500",
+      "h": 5,
+      "type": "path",
+      "ok": true
+    },
+    {
+      "check": "paired_summary",
+      "asset": "csi500",
+      "h": 20,
+      "type": "end",
+      "ok": true
+    },
+    {
+      "check": "paired_summary",
+      "asset": "csi500",
+      "h": 20,
+      "type": "path",
+      "ok": true
+    },
+    {
+      "check": "paired_summary",
+      "asset": "cyb",
+      "h": 5,
+      "type": "end",
+      "ok": true
+    },
+    {
+      "check": "paired_summary",
+      "asset": "cyb",
+      "h": 5,
+      "type": "path",
+      "ok": true
+    },
+    {
+      "check": "paired_summary",
+      "asset": "cyb",
+      "h": 20,
+      "type": "end",
+      "ok": true
+    },
+    {
+      "check": "paired_summary",
+      "asset": "cyb",
+      "h": 20,
+      "type": "path",
+      "ok": true
+    },
+    {
+      "check": "11-30_transitions",
+      "asset": "sh_index_daily_em",
+      "h": 5,
+      "type": "end",
+      "side": "lower",
+      "rate_base": 0.0953800298062593,
+      "rate_mix": 0.1013412816691505,
+      "ok": true
+    },
+    {
+      "check": "11-30_transitions",
+      "asset": "sh_index_daily_em",
+      "h": 20,
+      "type": "end",
+      "side": "upper",
+      "rate_base": 0.1002994011976047,
+      "rate_mix": 0.0793413173652694,
+      "ok": true
+    }
+  ]
+}

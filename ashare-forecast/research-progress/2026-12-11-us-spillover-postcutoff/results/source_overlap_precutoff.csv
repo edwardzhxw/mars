@@ -1,0 +1,14 @@
+pair,series,source,n,max_abs_open_diff,max_abs_close_diff,last_date,max_abs_shock_diff,n_diff_gt_1bp
+sh_spx,cn,sina,57,0.005000000000109139,0.005000000000109139,2026-12-10,,
+sh_spx,cn,tencent,23,0.0,0.0,2026-12-11,,
+sh_spx,us_shock,sina,204,,,2026-12-10,5.996927893506254e-08,0.0
+sh_spx,us_shock,tencent,204,,,2026-12-10,0.02871489265803,145.0
+hs300_spx,cn,sina,57,0.005000000000109139,0.005000000000109139,2026-12-10,,
+hs300_spx,cn,tencent,23,0.0,0.0,2026-12-11,,
+hs300_spx,cn,eastmoney,23,0.0,0.0,2026-12-11,,
+hs300_spx,us_shock,sina,204,,,2026-12-10,5.996927893506254e-08,0.0
+hs300_spx,us_shock,tencent,204,,,2026-12-10,0.02871489265803,145.0
+sh_ndx,cn,sina,57,0.005000000000109139,0.005000000000109139,2026-12-10,,
+sh_ndx,cn,tencent,23,0.0,0.0,2026-12-11,,
+sh_ndx,us_shock,sina,204,,,2026-12-10,3.856859703381399e-07,0.0
+sh_ndx,us_shock,tencent,204,,,2026-12-10,0.048866822412986,149.0

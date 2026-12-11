@@ -1,0 +1,11 @@
+{
+  "papers": [
+    {
+      "citation": "Corradi, V., Fosten, J., Gutknecht, D. (2023). Out-of-sample tests for conditional quantile coverage: an application to Growth-at-Risk. Journal of Econometrics 236(2), 105490.",
+      "url": "https://openaccess.city.ac.uk/id/eprint/33296/",
+      "pdf": "https://openaccess.city.ac.uk/id/eprint/33296/8/1-s2.0-S0304407623002063-main.pdf",
+      "local_copy": "scratch/papers/corradi_fosten_gutknecht_2023.pdf (not synced)",
+      "read_scope": "Sections 1, 2, 6, 7 read; Sections 3-5 structure only; appendix and supplement not read"
+    }
+  ]
+}

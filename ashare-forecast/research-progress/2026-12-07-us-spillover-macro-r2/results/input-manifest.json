@@ -1,0 +1,23 @@
+{
+  "pit_src": "/workspace/ashare-forecast/research-progress/2026-12-03-macro-release-vintage/results/daily_point_in_time_regimes.csv",
+  "pit_sha256": "177b16deace8e998f371bec4f206e17a79ed6efefaefee897d237fd71b265706",
+  "r1_dir": "/workspace/ashare-forecast/research-progress/2026-11-24-us-spillover-oos",
+  "r17_dir": "/workspace/ashare-forecast/research-progress/2026-11-27-us-composite-sox-17c",
+  "cutoff": "2026-11-09",
+  "input_files": {
+    "pred_sh__spx__main_on.csv.gz": "4aa85de7c3e5930506fa12d2f6ad4ee30924a885513b192778e468b96d1e12af",
+    "pred_sh__spx__main_ctc.csv.gz": "1fe5abb6cf5c4651b46c83441f12bc636cf352d31e7c1b11ff29bf7c8c184f7d",
+    "pred_sh__spx__main_fwd5_incl.csv.gz": "5c66c18684165da9521d46df868d012bb650f772df4903e6d904873e22261d36",
+    "pred_sh__spx__main_fwd5_excl.csv.gz": "deeeff703d77006621949899da96377164c2033c21938d011185a878c9224ee2",
+    "pred_sh__ndx__main_on.csv.gz": "6d650ef154edf9be9b137316c3d02591d86342de6138b20fac9e2f4e3df0110b",
+    "pred_sh__ndx__main_ctc.csv.gz": "1ce9b51c884630f3ca41d6c008a0da3e1497b591df765912073a2b19f492996e",
+    "pred_sh__ndx__main_fwd5_incl.csv.gz": "8946348672837c9c0ffd414b0709a9b3b95dfa4d85f173eb2c5040961bda32c5",
+    "pred_sh__ndx__main_fwd5_excl.csv.gz": "d1310be7663fa605be3e8e85f6124faa47528d76df7032697da82c6b1da0148f",
+    "pred_hs300__spx__main_on.csv.gz": "635c70fac65d8f7b0989606f4f9f95cd7a2baffcbe6117d17a53896809790dbd",
+    "pred_hs300__spx__main_ctc.csv.gz": "b9fc5c3515bc27b9b98a36c16ca9e21e0bf5919267877e3d927ab2b7cf5dfa69",
+    "pred_hs300__spx__main_fwd5_incl.csv.gz": "2373376d07292e59cd542c6b2426fcae8c8acd4afa323d4333181646a2942373",
+    "pred_hs300__spx__main_fwd5_excl.csv.gz": "31a3ff55624a7d0daeb7db85aa8dde07e4e6ce53a0cd548f73ababd023a4799a",
+    "pred_sh__main_fwd5_incl.csv.gz": "b34ad53d13beaa9a6df6b2916a9e8bcf1b685507bdc51eda0eeda1ff87087c79",
+    "pred_hs300__main_fwd5_incl.csv.gz": "56a2bd29906bedb988c7c405e21121a3bdfa0e94f44fb08407497d3bd21b566c"
+  }
+}

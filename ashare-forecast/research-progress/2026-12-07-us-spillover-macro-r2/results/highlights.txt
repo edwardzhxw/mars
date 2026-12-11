@@ -1,0 +1,34 @@
+REPLICATION OK [{"check": "sh_spx_main_on_full_oos_linear_r2", "expected": 0.250469, "observed": 0.25046925499020045, "n_expected": 5042, "n_observed": 5042, "ok": true}, {"check": "sh_17c_fwd5_incl_full_oos_or_skill_vs_volmix_negative", "observed": -0.004377096666329683, "ok": true}]
+
+21a overnight sh-spx complete_clock:
+complete_window: n=3356 R2=0.2006 CW_p=0 alarm=103 gapdown=0.941747572815534 supported=yes
+衰退: n=1078 R2=0.1872 CW_p=1.311e-12 alarm=36 gapdown=1.0 supported=yes
+滞胀: n=668 R2=0.2887 CW_p=6.543e-05 alarm=28 gapdown=0.8928571428571429 supported=yes
+过热: n=1026 R2=0.1446 CW_p=8.209e-07 alarm=18 gapdown=0.8888888888888888 supported=yes
+复苏: n=584 R2=0.2487 CW_p=0.0002767 alarm=21 gapdown=0.9523809523809523 supported=yes
+衰退_binary: n=1078 R2=0.1872 CW_p=1.311e-12 alarm=36 gapdown=1.0 supported=yes
+非衰退: n=2278 R2=0.2084 CW_p=7.529e-11 alarm=67 gapdown=0.9104477611940298 supported=yes
+2013-01-11_to_2019-12-31: n=1697 R2=0.2099 CW_p=1.05e-10 alarm=38 gapdown=0.9473684210526315 supported=yes
+2020-01-01_to_2026-11-09: n=1659 R2=0.1889 CW_p=1.084e-09 alarm=65 gapdown=0.9384615384615385 supported=yes
+
+21a fwd5_incl vs vol-mix sh-spx complete_clock:
+complete_window: n=3352 skill_vs_volmix=-5.9156% DM_p=1.238e-06 supported=no
+衰退: n=1078 skill_vs_volmix=-1.5361% DM_p=0.4524 supported=no
+滞胀: n=664 skill_vs_volmix=-10.2684% DM_p=2.102e-05 supported=no
+过热: n=1026 skill_vs_volmix=-8.8515% DM_p=0.000242 supported=no
+复苏: n=584 skill_vs_volmix=-4.6829% DM_p=0.05427 supported=no
+衰退_binary: n=1078 skill_vs_volmix=-1.5361% DM_p=0.4524 supported=no
+非衰退: n=2274 skill_vs_volmix=-8.1488% DM_p=3.374e-08 supported=no
+2013-01-11_to_2019-12-31: n=1697 skill_vs_volmix=-6.1563% DM_p=0.001535 supported=no
+2020-01-01_to_2026-11-09: n=1655 skill_vs_volmix=-5.6547% DM_p=7.419e-05 supported=no
+
+17c or+volmix vs vol-mix sh complete_clock:
+complete_window: n=3352 trig=215 skill_vs_volmix=-0.6835% DM_p=0.003779 supported=no
+衰退: n=1078 trig=67 skill_vs_volmix=-0.8098% DM_p=0.03142 supported=no
+滞胀: n=664 trig=51 skill_vs_volmix=-0.8040% DM_p=0.1536 supported=no
+过热: n=1026 trig=59 skill_vs_volmix=-0.7334% DM_p=0.09689 supported=no
+复苏: n=584 trig=38 skill_vs_volmix=-0.2263% DM_p=0.6698 supported=no
+衰退_binary: n=1078 trig=67 skill_vs_volmix=-0.8098% DM_p=0.03142 supported=no
+非衰退: n=2274 trig=148 skill_vs_volmix=-0.6194% DM_p=0.03547 supported=no
+2013-01-11_to_2019-12-31: n=1697 trig=63 skill_vs_volmix=-0.4013% DM_p=0.1624 supported=no
+2020-01-01_to_2026-11-09: n=1655 trig=152 skill_vs_volmix=-0.9894% DM_p=0.009104 supported=no

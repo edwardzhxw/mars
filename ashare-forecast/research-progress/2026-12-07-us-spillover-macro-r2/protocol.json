@@ -1,0 +1,70 @@
+{
+  "title": "C-2026-11-21-a / C-2026-11-17-c 宏观阶段第二轮：用当时齐备的增长-通胀时钟切分已冻结的第一轮样本外预测",
+  "created_at": "2026-12-07T14:00:00+08:00",
+  "timezone_report": "Asia/Shanghai",
+  "candidates": ["C-2026-11-21-a", "C-2026-11-17-c"],
+  "status": "research only; second round on frozen first-round OOS predictions; not a formal adoption or rejection of v1.2; methodology and published probabilities unchanged",
+  "formal_model_unchanged": true,
+  "published_one_month_probs": {"down": 0.28, "flat": 0.56, "up": 0.16, "settle": "2026-12-08"},
+  "data_cutoff": "2026-11-09",
+  "cutoff_note": "All joined series are clipped to cn_date <= 2026-11-09. The 12-03 PIT file's 2026-11-10 row is dropped. No new prices, no re-estimation, no first-print vintage.",
+  "rationale": "11-24 registered that a US-spillover second round must wait for macro publication timing. 12-03/12-04 built complete_clock (publication-lag / quasi-real-time). This round uses that clock on frozen first-round predictions. First-print vintage remains a separately registered gap and is not done here.",
+  "design": {
+    "no_reestimation": true,
+    "main_clock": "complete_clock from 2026-12-03-macro-release-vintage/results/daily_point_in_time_regimes.csv",
+    "main_sample": "dates with complete_clock non-null and cn_date between 2013-01-11 and 2026-11-09 inclusive, intersected with each frozen prediction file",
+    "label_contrast": "shift1_clock robustness is evaluated on the SAME main_sample dates, so differences come from labels not from sample composition. An extra shift1_longer table on dates where shift1 is non-null is diagnostic only.",
+    "secondary_clock": "complete_mc (money-credit) on dates where both complete_clock and complete_mc are non-null, inside the main sample. Not used for pass/fail.",
+    "lookahead_diagnostic": "split the main sample by clock_lookahead; diagnostic only",
+    "alignment": "main only (not lastday)",
+    "primary_pair": "sh + spx",
+    "also_report": ["sh + ndx (NASDAQ-100, not Composite)", "hs300 + spx as robustness"],
+    "21a_models_main": ["linear", "thresh_only"],
+    "21a_models_also_report": ["hist_mean", "asymmetric", "linear_thresh"],
+    "21a_targets": ["on", "ctc", "fwd5_incl", "fwd5_excl"],
+    "17c_main_spec": "or_event_plus_volmix on sh, main, fwd5_incl",
+    "17c_also_report": ["ixic_event_plus_volmix", "sox_event_plus_volmix", "vol_mix", "climate", "hs300 main fwd5_incl or_event_plus_volmix"],
+    "slices": {
+      "windows": ["complete_window", "2013-01-11_to_2019-12-31", "2020-01-01_to_2026-11-09"],
+      "clock_values": ["衰退", "滞胀", "过热", "复苏"],
+      "binary": ["衰退", "非衰退"]
+    },
+    "min_period_n": 30,
+    "min_alarm_n": 10
+  },
+  "metrics": {
+    "regression": "Same OOS R2, Clark-West vs expanding historical mean, and Diebold-Mariano on squared errors as 2026-11-24-us-spillover-oos (imported functions). Newey-West lags: 5 for overnight/same-day, 10 for 5-day overlapping targets.",
+    "three_class_21a": "On fwd5_incl only: Brier and Brier skill vs expanding historical frequencies and vs vol-mix; DM on Brier differences, NW lags=10. Skill vs vol-mix is pre-registered for the 1-week translation question (11-24 summarized skill vs hist, and compared vol-mix in the write-up).",
+    "three_class_17c": "Imported 11-27 summarize_three_class: Brier skill of or_event_plus_volmix vs vol-mix and vs climate, DM, NW lags=10.",
+    "descriptives": "Overnight gap-down share and mean simple return on US threshold events, by slice. A high gap-down rate alone is not supporting evidence for changing 1-week or 1-month probabilities.",
+    "multiple_testing": "BH-FDR within the pre-registered main family below. Overlapping 5-day returns are not treated as independent. Quadrant and window slices are not independent."
+  },
+  "bh_family": {
+    "21a_overnight_skill": "sh, spx, main, target=on, linear Clark-West vs mean, one-sided p, on slices: complete_window, four complete_clock quadrants, 衰退 vs 非衰退, 2013-01-11_to_2019-12-31, 2020-01-01_to_2026-11-09 (9 tests)",
+    "21a_week_translation": "sh, spx, main, target=fwd5_incl, linear Brier DM vs vol-mix, two-sided p, same 9 slices (9 tests)",
+    "21a_placebo": "sh, spx, main, target=fwd5_excl, linear Clark-West vs mean, one-sided p, same 9 slices (9 tests)",
+    "17c_week_rule": "sh, main, target=fwd5_incl, or_event_plus_volmix Brier DM vs vol-mix, two-sided p, same 9 slices (9 tests)",
+    "total": 36,
+    "not_in_family": "NASDAQ-100, HS300, shift1, complete_mc, lookahead split, thresh_only, other 17c rules, alarm descriptives"
+  },
+  "research_pass_rule": {
+    "note": "Research-layer only. Passing a slice does not change v1.2 or the event layer. Failing a slice is recorded, not hidden.",
+    "overnight_supported_in_slice": "linear OOS R2 > 0 and Clark-West one-sided p < 0.05 and n >= 30",
+    "week_translation_21a_supported_in_slice": "linear Brier skill vs vol-mix > 0 and two-sided DM p < 0.05 and n >= 30. A positive skill vs historical frequencies alone is not enough, because vol-mix already beats hist in round 1.",
+    "week_rule_17c_supported_in_slice": "or_event_plus_volmix Brier skill vs vol-mix > 0 and two-sided DM p < 0.05 and n >= 30",
+    "overall": "Round 1's overnight support is confirmed in this second round only if it holds in the complete_window and is not confined to a single quadrant or a single subperiod. Round 1's rejection of 1-week / 1-month translation is reversed only if week_translation_21a (and/or 17c) is supported in the complete_window and is not clearly negative in both 2013-19 and 2020-26. Otherwise the first-round qualitative conclusions stand, with any regime nuance reported as a research-layer qualification, not as adoption."
+  },
+  "exclusions": [
+    "No re-estimation of expanding-window models by regime",
+    "No first-print / numerical vintage",
+    "No VIX",
+    "No change to methodology, predictions, ashare-sim, or learning/",
+    "No trading",
+    "US recession / NBER states are not this round's clock (Rapach 2013 uses monthly US leading and is a different horizon and sample; any paper reading is kept separate from these A-share tests)",
+    "Tuesday YouTube and weekend study notes are not modified"
+  ],
+  "replication": {
+    "21a": "Recompute 11-24 published full_oos / 2014-2019 / 2020-2026 / common_ndx_oos_window summaries on the frozen files before any regime slice. linear_oos_r2 for sh-spx-main-on full_oos must match 0.250469 to 6 decimal places.",
+    "17c": "Recompute 11-27 sh-main-fwd5_incl full_oos or_event_plus_volmix Brier skill vs vol-mix and confirm the sign is negative (or the published magnitude, if reproduced)."
+  }
+}

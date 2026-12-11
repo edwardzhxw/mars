@@ -1,0 +1,130 @@
+{
+  "research-progress/2026-12-04-macro-pit-recession-clim/README.md": {
+    "sha256": "c8cfb82ee802e68d5c40d857c6e2c18a88becf3c8c89cab867643140f41927bd",
+    "bytes": 8810
+  },
+  "research-progress/2026-12-04-macro-pit-recession-clim/edward-summary.md": {
+    "sha256": "20cfd487bd4211b5563f6da46519995639eb7a84d349b2a2b2b752455299dca2",
+    "bytes": 1315
+  },
+  "research-progress/2026-12-04-macro-pit-recession-clim/protocol.json": {
+    "sha256": "a5e03678579102c5a9d58ff78035de5ff6422138bf3d45caa03dcdad0e1e822f",
+    "bytes": 8948
+  },
+  "research-progress/2026-12-04-macro-pit-recession-clim/requirements.txt": {
+    "sha256": "48eca3ac464aaee6b2fb2af1e6b640653d73597d660da92cb5982cfd94fc91ce",
+    "bytes": 25
+  },
+  "research-progress/2026-12-04-macro-pit-recession-clim/results/bootstrap_main.csv": {
+    "sha256": "14a88301200ac393669baa42e0b37a82dc1ab918720595f045d4ab217eb77615",
+    "bytes": 2652
+  },
+  "research-progress/2026-12-04-macro-pit-recession-clim/results/bootstrap_round2_untilted.csv": {
+    "sha256": "90af542ad6bebf2b0b2d37b7fd93464ad90419c162dca814d5e50cbe8f90d815",
+    "bytes": 1119
+  },
+  "research-progress/2026-12-04-macro-pit-recession-clim/results/consistency_shift1_vs_clk_obs.csv": {
+    "sha256": "c3db53c247ac1cac1fe9584b6889ee5cdff2a40408e480c5e908df71a1a5a61b",
+    "bytes": 132
+  },
+  "research-progress/2026-12-04-macro-pit-recession-clim/results/disagreement_days.csv": {
+    "sha256": "9f2b51954a32d832f0ac95ce3e627571b11f536387b159b4dd485b4abe5f4dfd",
+    "bytes": 31753
+  },
+  "research-progress/2026-12-04-macro-pit-recession-clim/results/disagreement_summary.csv": {
+    "sha256": "e4fb7dffeb16e0afdbdad11ad9dbcb47f379861c4c615cf8ec5c06b3e472b84b",
+    "bytes": 297
+  },
+  "research-progress/2026-12-04-macro-pit-recession-clim/results/dropped_vs_original_1M.csv": {
+    "sha256": "56b645cca16ec1ad8a0717474209e2b8065a22f888cc91c090e86fa4f974487a",
+    "bytes": 323
+  },
+  "research-progress/2026-12-04-macro-pit-recession-clim/results/dropped_vs_original_1W.csv": {
+    "sha256": "2d1ce666aafb468b3a8e1d4b8d608a9df6f86aeaef5448cd99034738aeb6c4c7",
+    "bytes": 325
+  },
+  "research-progress/2026-12-04-macro-pit-recession-clim/results/highlights.json": {
+    "sha256": "1e19c0a433f2cd040d91499910b8c8b48a0a0aeeb776865a3a16ee5e98a22a19",
+    "bytes": 20884
+  },
+  "research-progress/2026-12-04-macro-pit-recession-clim/results/main_skill_table.csv": {
+    "sha256": "24dcda38e0e93ea801543b352254ea7570d4844af542cc5bbdc3213471844200",
+    "bytes": 6544
+  },
+  "research-progress/2026-12-04-macro-pit-recession-clim/results/metadata.json": {
+    "sha256": "319bf7c0af236d7f3407d178c39d5c8b0dabbe1cb32bd139dba36c050dda4c60",
+    "bytes": 1295
+  },
+  "research-progress/2026-12-04-macro-pit-recession-clim/results/replication.csv": {
+    "sha256": "d899a64e019152253604b4137d204f7299aeda55dd4c1cbaa55590e567dccb4a",
+    "bytes": 1330
+  },
+  "research-progress/2026-12-04-macro-pit-recession-clim/results/replication.json": {
+    "sha256": "6f8bc3c516e8381a8769e5ae94900afe82c233ed0e450ca4fa92ac6a434bf85a",
+    "bytes": 203
+  },
+  "research-progress/2026-12-04-macro-pit-recession-clim/results/round2_untilted_skill.csv": {
+    "sha256": "bcc038b42a0812aac1bf4172ef44138ed8579175a8df0d5ebe76b8eb60f175ee",
+    "bytes": 6917
+  },
+  "research-progress/2026-12-04-macro-pit-recession-clim/results/trigger_counts.csv": {
+    "sha256": "a3a5fd8933f1ff076ee0fe8d36dee12af99e3b8692592dfbff208cb8ef8a53a8",
+    "bytes": 672
+  },
+  "research-progress/2026-12-04-macro-pit-recession-clim/results/trigger_counts_round2.csv": {
+    "sha256": "b9e7e33450798e2fdf398910db00ffb1d85231d074dfef24705a12c5dbdac835",
+    "bytes": 1576
+  },
+  "research-progress/2026-12-04-macro-pit-recession-clim/results/weekly_sample_1m.csv": {
+    "sha256": "c671fbe66cd6b72ad89d7435f5d04f1fa202fa489e9a9ef536747c462f330c71",
+    "bytes": 220567
+  },
+  "research-progress/2026-12-04-macro-pit-recession-clim/results/weekly_sample_1w.csv": {
+    "sha256": "940500951c78e5be2967c58b1e03a7076b42b90f79972d96544acb7ea4606a3f",
+    "bytes": 221356
+  },
+  "research-progress/2026-12-04-macro-pit-recession-clim/run.log": {
+    "sha256": "1ba54c872045836b3fcb06d8278463d24a387ce67d7e0e60abcdad54973330ed",
+    "bytes": 15160
+  },
+  "research-progress/2026-12-04-macro-pit-recession-clim/run_experiment.py": {
+    "sha256": "a1299739fd5cef3af66cfbf0c538e956a2b899b29d780d0472d8004be7fa33e8",
+    "bytes": 38873
+  },
+  "research-progress/2026-12-04-macro-pit-recession-clim/scratch/papers/orphanides_van_norden_cirano_2001s-57.pdf": {
+    "sha256": "1b04bdce314a0bfe649880c2cf5c5834a047a4fa7df289d041337df63edf65bb",
+    "bytes": 338832
+  },
+  "research-progress/2026-12-04-macro-pit-recession-clim/scratch/papers/orphanides_van_norden_cirano_2001s-57.txt": {
+    "sha256": "ee7c24b895cfa33b0e533f7df69f3d1a415a77683db5de08fec49b73f91c9ef4",
+    "bytes": 92272
+  },
+  "research-progress/2026-12-04-macro-pit-recession-clim/scratch/papers/orphanides_van_norden_feds1999-38.pdf": {
+    "sha256": "0cd0060927fa5bd5831cff7ef9679abfae4033f7e465b112e113debe93de6619",
+    "bytes": 296166
+  },
+  "research-progress/2026-12-04-macro-pit-recession-clim/scratch/papers/orphanides_van_norden_feds1999-38.txt": {
+    "sha256": "8b6e2162b90b4006a49a5c1d918f44cb66517d5a703a9bb869e7c1e08d8633c0",
+    "bytes": 88055
+  },
+  "research-progress/2026-12-04-macro-pit-recession-clim/source-urls.json": {
+    "sha256": "9a3a49f76f5cb948ed9bc124c86d5ea767dafdae9e9165a41c7e38444cf5dc9d",
+    "bytes": 1687
+  },
+  "research-progress/README.md": {
+    "sha256": "97c4fb9f34db12be1ba8209e3e2a85f7377608a610251722c202347928b89910",
+    "bytes": 5635
+  },
+  "study-notes/README.md": {
+    "sha256": "c8ac0c37cf2d524dd0a8aaf58d0e723e8c18345eb3bed5941bd9333ed3df9b2c",
+    "bytes": 11777
+  },
+  "study-notes/2026-12-04-weekday-macro-pit-recession-clim.md": {
+    "sha256": "73d04a4c6287cf0bdaf22335cbd4586164bcdd4b3c8a37e8ea48c41084d55678",
+    "bytes": 6243
+  },
+  "research-progress/2026-12-04-macro-pit-recession-clim/FILE-LIST.md": {
+    "sha256": "1f4e068d52316e33f4ca9492c72734f17beafe671701cb7e49f57563524382c6",
+    "bytes": 3325
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "hatemi_j_2024": {
+    "title": "On the Asymmetric Volatility Connectedness",
+    "author": "Abdulnasser Hatemi-J",
+    "version": "arXiv:2404.12997, May 2024",
+    "arxiv_abs": "https://arxiv.org/abs/2404.12997",
+    "arxiv_pdf": "https://arxiv.org/pdf/2404.12997",
+    "ideas": "https://ideas.repec.org/p/arx/papers/2404.12997.html",
+    "read_scope": "Full 14-page PDF (text, Tables 2-4, Figures 1-3, references). Not a video. Series tickers on FRED are not named in the paper.",
+    "local_scratch": "scratch/papers/hatemi_j_2024_2404.12997.pdf (not in suggested GitHub sync)"
+  },
+  "rapach_strauss_zhou_2013": {
+    "title": "International Stock Return Predictability: What Is the Role of the United States?",
+    "status": "PDF not obtained this round (SSRN Cloudflare 403; Wayback Delivery.cfm 404). Not treated as completed reading; no table numbers cited.",
+    "ssrn": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1508484",
+    "doi": "https://doi.org/10.1111/jofi.12041"
+  },
+  "upstream": {
+    "pit_clocks": "research-progress/2026-12-03-macro-release-vintage/results/daily_point_in_time_regimes.csv",
+    "frozen_21a": "research-progress/2026-11-24-us-spillover-oos/results/",
+    "frozen_17c": "research-progress/2026-11-27-us-composite-sox-17c/results/"
+  }
+}

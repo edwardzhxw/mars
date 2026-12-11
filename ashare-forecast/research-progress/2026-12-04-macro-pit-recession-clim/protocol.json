@@ -1,0 +1,153 @@
+{
+  "experiment": "Re-run adopted recession_clim on point-in-time complete_clock vs shift1_clock, using the 2026-12-03 planned-release calendar. Quasi-real-time (final values + planned publication dates), not true vintages. Do not retune sigma-mix.",
+  "created_at_shanghai": "2026-12-04T14:15:44+08:00",
+  "status": "executed; research-layer robustness only, not a formal adoption or rejection",
+  "cutoff": "2026-11-10",
+  "timezone": "Asia/Shanghai",
+  "formal_model": "v1.2",
+  "do_not_retune_sigma_mix": true,
+  "no_true_vintage": true,
+  "inputs_readonly": {
+    "pit_regimes": "research-progress/2026-12-03-macro-release-vintage/results/daily_point_in_time_regimes.csv",
+    "r1_weekly_1w": "backtest/results/r1_daily5_oos.csv",
+    "r1_weekly_1m": "backtest/results/v1_daily_oos.csv",
+    "monthly_panel": "backtest/results/monthly_panel.csv",
+    "sh_index": "data/sh_index_daily_em.csv",
+    "official_round1_skills": "backtest/results/r3_calib_skill.csv and backtest/validation-2026-11-11.md sections 1 and 2.1"
+  },
+  "pre_registered_primary": {
+    "asset": "Shanghai Composite (上证综指)",
+    "sample_window": "2013-01-01 through 2026-11-10, Asia/Shanghai",
+    "protocol": "Round-1 published tilted three-class (15_round1_v12.py build_weekly): p_tilt=0.5*p_dir+0.5*base; 1W dir_shrink=0.3; 1M dir_shrink=1.0; climate and z from vol3_row/zframe; evaluation dates from r1_daily5_oos.csv (h=5) and v1_daily_oos.csv (h=20).",
+    "horizons": [
+      {
+        "name": "1W",
+        "h": 5,
+        "band": 0.015
+      },
+      {
+        "name": "1M",
+        "h": 20,
+        "band": 0.03
+      }
+    ],
+    "comparison": "On the same v1.1 probabilities and climate, trigger recession_clim with shift1_clock versus complete_clock (if quadrant is 衰退, replace with climate; otherwise keep v1.1). mixed_clock is robustness only, not the primary specification.",
+    "label_alignment": "For each evaluation date t, use the row in daily_point_in_time_regimes.csv with date==t. Do not use month-end labels alone.",
+    "primary_metrics": [
+      "Brier skill vs climate",
+      "Brier increment vs v1.1",
+      "skill on the recession subset",
+      "whether 2013-19 and 2020-26 subperiod skills deteriorate relative to the shift1 rule and relative to v1.1"
+    ],
+    "sample_filters": {
+      "original_published": "All dates in r1_daily5_oos.csv / v1_daily_oos.csv (published N=671 / 669).",
+      "calendar_complete_primary": "Same dates further restricted to t>=2013-01-04 and prior-month PMI and PPI both present in the planned calendar (pmi_Tm1_in_calendar and ppi_Tm1_in_calendar), matching the 2026-12-03 primary sample rule. If this drops observations vs 671/669, report BOTH samples and the dropped dates."
+    }
+  },
+  "pre_registered_replication": {
+    "requirement": "Before any complete_clock comparison, reproduce published Shanghai skills on the original sample using shift1_clock or the original clk_obs=monthly_panel['clock'].shift(1) aligned to the sample date's month. Target values rounded to 4 decimals as in r3_calib_skill.csv / validation-2026-11-11.md.",
+    "targets": {
+      "1W_full": {
+        "N": 671,
+        "skill_v11": 0.0361,
+        "skill_recession_clim": 0.0507
+      },
+      "1W_recession": {
+        "N": 216,
+        "skill_v11": -0.0438,
+        "skill_recession_clim": 0.0
+      },
+      "1W_2013_19": {
+        "skill_v11": 0.0557,
+        "skill_recession_clim": 0.07
+      },
+      "1W_2020_26": {
+        "skill_v11": 0.0129,
+        "skill_recession_clim": 0.0278
+      },
+      "1M_full": {
+        "N": 669,
+        "skill_v11": 0.0206,
+        "skill_recession_clim": 0.0257
+      },
+      "1M_recession": {
+        "N": 216,
+        "skill_v11": -0.0157,
+        "skill_recession_clim": 0.0
+      },
+      "1M_2013_19": {
+        "skill_v11": 0.0352,
+        "skill_recession_clim": 0.0352
+      },
+      "1M_2020_26": {
+        "skill_v11": 0.0039,
+        "skill_recession_clim": 0.015
+      }
+    },
+    "tolerance": "Must match after rounding to 4 decimal places (or absolute difference <= 5e-5 before rounding). If replication fails, STOP the complete_clock comparison, report the discrepancy, and do not retune the protocol to force a match.",
+    "do_not_rebuild": "Do not rerun inventory, Rapach, Mondrian, temperature scaling, or isotonic regression. Do not re-estimate sigma-mix weights."
+  },
+  "pre_registered_consistency": {
+    "check": "Within the original weekly samples, count and explain disagreements between daily_point_in_time_regimes.shift1_clock at date==t and monthly_panel['clock'].shift(1) aligned to t.to_period('M'). Do not silently pick one side."
+  },
+  "pre_registered_robustness": {
+    "status": "Multiple-testing / descriptive. Cannot by itself pass, strengthen, or retire the official v1.2 rule.",
+    "clocks": [
+      "mixed_clock"
+    ],
+    "subsets": [
+      "dom 1-10 (early month)",
+      "dom >= 16 (mid-to-late month)",
+      "Fridays (is_friday)",
+      "clock_lookahead=True",
+      "days where shift1_clock != complete_clock"
+    ],
+    "round2_untilted": {
+      "protocol": "16_round2_v12.py weekly_probs: every 5 trading days, no directional tilt. Shanghai Composite is the object of interest. CSI 500 and ChiNext are comparison only; the existing conclusion that the rule is not applied to mid/small-cap indices is retained.",
+      "warning": "r4 skills are not interchangeable with round-1 point estimates (e.g. r4 Shanghai h=5 recession v11 skill is -1.33%, not -4.38%). Do not attach r4 bootstrap numbers to round-1 point estimates."
+    },
+    "bootstrap": {
+      "method": "Circular block bootstrap, similar to 16/16b: reps=2000, blk=26 for weekly samples at both 1W and 1M.",
+      "seeds": {
+        "main_tilted_round1": 4,
+        "round2_untilted": 2
+      },
+      "main_spec_sample": "Must be run on the round-1 tilted weekly sample. Do not reuse r4_calib_bootstrap.csv.",
+      "report": [
+        "percentiles of skill vs climate and P(skill>0)",
+        "increment of complete_clock rule vs the shift1 rule (Brier_shift1 - Brier_complete) and P(increment>0)"
+      ]
+    }
+  },
+  "trigger_log": [
+    "Counts of recession triggers under shift1 vs complete (and mixed).",
+    "How often shift1 fires early (clock_Tm1 not yet ready / recession_early_fire).",
+    "Whether complete_clock cancels or delays those early triggers, and whether it adds triggers shift1 does not have.",
+    "Realized returns and three-class outcomes on disagreement days."
+  ],
+  "overlap_limitation": "h=20 origins are 5 sessions apart, so 1M evaluation windows overlap. Block bootstrap is used for this. Do not treat 1M observations as independent.",
+  "quasi_real_time_limitation": "Macro values remain current-panel final values. Only the date at which a month is treated as readable moves, following the planned NBS calendar. This is publication-lag / quasi-real-time, not a true first-release vintage. The planned calendar itself may differ from actual release times (already declared on 2026-12-03); this limitation is inherited and not re-audited this round.",
+  "decision_rule": "This round cannot change v1.2 official probabilities, cannot retune sigma-mix, and cannot declare the recession_clim rule passed, strengthened, or retired at the official layer. A change in research-layer skill is only a point-in-time robustness result.",
+  "papers": {
+    "primary": "Orphanides, A., and van Norden, S. (2002). The Unreliability of Output-Gap Estimates in Real Time. Review of Economics and Statistics, 84(4), 569-583. Prefer a verifiable PDF (author page, Bank of Canada / Fed working paper, or publisher). If only a working-paper version is obtainable, record that fact and do not cite journal-table numbers that were not actually read.",
+    "secondary": "郑挺国、王霞（2010）《中国产出缺口的实时估计及其可靠性研究》，《经济研究》第 10 期，pp.129-142. Retry XMU WISE/SOE or author pages. If download fails again, write 未取得，不算完成阅读, and do not cite specific numbers from secondary descriptions.",
+    "fallback_if_ovn_missing": "Chauvet and Piger real-time recession dating, only if Orphanides-van Norden cannot be obtained, and label it as a substitute.",
+    "do_not_reread_as_new": [
+      "Croushore-Stark (1999)",
+      "Sinclair (2012)"
+    ]
+  },
+  "forbidden": [
+    "methodology/ changes",
+    "predictions/ changes",
+    "edits to backtest/ scripts or backtest/results official files",
+    "edits to data/ panels, ashare-sim/, top-level learning/, or other-dated research directories",
+    "rewriting existing paragraphs in research-progress/README.md or study-notes/README.md",
+    "trades or simulation-book changes",
+    "retuning sigma-mix weights",
+    "claiming official-rule adoption, strengthening, or retirement",
+    "git clone or git push",
+    "Tuesday YouTube or weekend study topics"
+  ],
+  "executed_at_shanghai": "2026-12-04T14:26:13+08:00"
+}

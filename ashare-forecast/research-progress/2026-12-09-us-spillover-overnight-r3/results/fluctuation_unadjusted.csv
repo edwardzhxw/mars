@@ -1,0 +1,10 @@
+mu,m,hac_bw,n_windows,min_stat,min_center,max_stat,max_center,crit_5pct_two_sided,n_windows_below_neg_crit5,n_windows_above_pos_crit5,share_windows_negative,pair,note
+0.1,504,13,4539,-0.20588724725643687,2014-06-30,8.57442856355305,2008-11-13,3.393,0,574,0.04406256884776383,sh_spx,diagnostic only; unadjusted loss differential; critical values assume the CW-type statistic
+0.2,1008,13,4035,0.7544382255142472,2023-03-07,7.910339628604985,2009-11-09,3.179,0,795,0.0,sh_spx,diagnostic only; unadjusted loss differential; critical values assume the CW-type statistic
+0.3,1513,13,3529,1.1549925863591868,2023-04-26,6.701290519170164,2010-09-16,3.012,0,1120,0.0,sh_spx,diagnostic only; unadjusted loss differential; critical values assume the CW-type statistic
+0.1,480,13,4321,-0.1798347958387888,2014-06-30,8.40154704530427,2008-11-07,3.393,0,470,0.03077991205739412,hs300_spx,diagnostic only; unadjusted loss differential; critical values assume the CW-type statistic
+0.2,960,13,3841,0.7884345325240921,2013-08-23,7.816662891955806,2009-12-31,3.179,0,503,0.0,hs300_spx,diagnostic only; unadjusted loss differential; critical values assume the CW-type statistic
+0.3,1440,13,3361,1.3606409133582065,2023-03-03,6.874194477798087,2010-07-06,3.012,0,1023,0.0,hs300_spx,diagnostic only; unadjusted loss differential; critical values assume the CW-type statistic
+0.1,259,11,2330,-1.1253531118315176,2024-06-11,5.104402377322082,2019-08-28,3.393,0,383,0.15021459227467812,sh_ndx,diagnostic only; unadjusted loss differential; critical values assume the CW-type statistic
+0.2,518,11,2072,-0.5668734024424803,2024-02-23,6.861441208205825,2019-02-21,3.179,0,680,0.04777992277992278,sh_ndx,diagnostic only; unadjusted loss differential; critical values assume the CW-type statistic
+0.3,777,11,1812,0.7031929241563185,2024-01-29,6.08744556905419,2019-08-26,3.012,0,940,0.0,sh_ndx,diagnostic only; unadjusted loss differential; critical values assume the CW-type statistic

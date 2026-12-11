@@ -1,0 +1,12 @@
+{
+  "frozen_predictions": "research-progress/2026-11-24-interval-round1/results/oos_predictions.csv.gz",
+  "frozen_predictions_sha256": "5b8de1862df24d4400ad58aec6e49b9a09d50b928272be38f5b0183f0b2ed6eb",
+  "pit_clock": "research-progress/2026-12-08-interval-macro-r2/inputs/daily_point_in_time_regimes.csv",
+  "pit_clock_sha256": "177b16deace8e998f371bec4f206e17a79ed6efefaefee897d237fd71b265706",
+  "cutoff": "2026-11-09",
+  "main_start": "2013-01-11",
+  "dropped_before_start_rows": 34,
+  "dropped_before_start_dates": [
+    "2013-01-07"
+  ]
+}

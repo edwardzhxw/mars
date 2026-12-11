@@ -1,0 +1,17 @@
+对象,时钟源,分组,N,目标N,技能_v11,目标_v11,技能_recession_clim,目标_recession_clim,N匹配,v11匹配,规则匹配,通过
+1W,clk_obs,全,671,671,0.0361,0.0361,0.0507,0.0507,True,True,True,True
+1W,clk_obs,2013-19,341,341,0.0557,0.0557,0.07,0.07,True,True,True,True
+1W,clk_obs,2020-26,330,330,0.0129,0.0129,0.0278,0.0278,True,True,True,True
+1W,clk_obs,衰退,216,216,-0.0438,-0.0438,0.0,0.0,True,True,True,True
+1W,shift1_clock,全,671,671,0.0361,0.0361,0.0507,0.0507,True,True,True,True
+1W,shift1_clock,2013-19,341,341,0.0557,0.0557,0.07,0.07,True,True,True,True
+1W,shift1_clock,2020-26,330,330,0.0129,0.0129,0.0278,0.0278,True,True,True,True
+1W,shift1_clock,衰退,216,216,-0.0438,-0.0438,0.0,0.0,True,True,True,True
+1M,clk_obs,全,669,669,0.0206,0.0206,0.0257,0.0257,True,True,True,True
+1M,clk_obs,2013-19,341,341,0.0352,0.0352,0.0352,0.0352,True,True,True,True
+1M,clk_obs,2020-26,328,328,0.0039,0.0039,0.015,0.015,True,True,True,True
+1M,clk_obs,衰退,216,216,-0.0157,-0.0157,0.0,0.0,True,True,True,True
+1M,shift1_clock,全,669,669,0.0206,0.0206,0.0257,0.0257,True,True,True,True
+1M,shift1_clock,2013-19,341,341,0.0352,0.0352,0.0352,0.0352,True,True,True,True
+1M,shift1_clock,2020-26,328,328,0.0039,0.0039,0.015,0.015,True,True,True,True
+1M,shift1_clock,衰退,216,216,-0.0157,-0.0157,0.0,0.0,True,True,True,True

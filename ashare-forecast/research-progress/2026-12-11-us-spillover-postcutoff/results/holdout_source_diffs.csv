@@ -1,0 +1,8 @@
+pair,variant,n,max_abs_log_on_diff,max_abs_us_log_diff
+sh_spx,primary_sina_cn_sina_us,23,0.0,0.0
+sh_spx,alt_tencent_cn_tencent_us,23,2.4567269064834293e-06,1.1102230246251565e-16
+hs300_spx,primary_sina_cn_sina_us,23,0.0,0.0
+hs300_spx,alt_tencent_cn_tencent_us,23,2.0117304345896626e-06,1.1102230246251565e-16
+hs300_spx,alt_eastmoney_cn_sina_us,23,2.0117304345896626e-06,0.0
+sh_ndx,primary_sina_cn_sina_us,23,0.0,0.0
+sh_ndx,alt_tencent_cn_tencent_us,23,2.4567269064834293e-06,3.703458866105569e-07

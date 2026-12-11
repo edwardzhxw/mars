@@ -1,0 +1,34 @@
+{
+  "downloaded_at": "2026-12-11 14:13-14:15 Asia/Shanghai (see inputs/download-log.txt for each request)",
+  "cn": {
+    "sina_sse": {"url": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_x=/CN_MarketDataService.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=80", "file": "inputs/sina_sh000001.json", "status": "200"},
+    "sina_csi300": {"url": "https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_x=/CN_MarketDataService.getKLineData?symbol=sh000300&scale=240&ma=no&datalen=80", "file": "inputs/sina_sh000300.json", "status": "200"},
+    "tencent_sse": {"url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,2026-10-01,2026-12-11,80,qfq", "file": "inputs/tencent_sh000001.json", "status": "200"},
+    "tencent_csi300": {"url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000300,day,2026-10-01,2026-12-11,80,qfq", "file": "inputs/tencent_sh000300.json", "status": "200"},
+    "eastmoney_sse": {"url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.000001&fields1=f1,f2,f3,f4,f5,f6&fields2=f51,f52,f53,f54,f55,f56,f57&klt=101&fqt=0&beg=20261001&end=20261211", "status": "failed: connection closed (SSL unexpected eof), retried on 33./91./7. hosts and with urllib; no file"},
+    "eastmoney_csi300": {"url": "https://33.push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.000300&fields1=f1,f2,f3,f4,f5,f6&fields2=f51,f52,f53,f54,f55,f56,f57&klt=101&fqt=0&beg=20261001&end=20261211", "file": "inputs/em_33_1.000300.json", "status": "200 (also push2his and 91. hosts)"}
+  },
+  "us": {
+    "sina_spx": {"url": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var%20_x=/US_MinKService.getDailyK?symbol=.INX&___qn=3", "file": "inputs/sina_us_INX.js", "status": "200", "identity": "S&P 500"},
+    "sina_ndx": {"url": "https://stock.finance.sina.com.cn/usstock/api/jsonp.php/var%20_x=/US_MinKService.getDailyK?symbol=.NDX&___qn=3", "file": "inputs/sina_us_NDX.js", "status": "200", "identity": "NASDAQ-100, not Composite"},
+    "tencent_spx": {"url": "https://web.ifzq.gtimg.cn/appstock/app/usfqkline/get?param=usINX,day,2026-10-01,2026-12-11,80,qfq", "file": "inputs/tencent_usINX.json", "status": "200"},
+    "tencent_ndx": {"url": "https://web.ifzq.gtimg.cn/appstock/app/usfqkline/get?param=us.NDX,day,2026-10-01,2026-12-11,80,qfq", "file": "inputs/tencent_us.NDX.json", "status": "200"},
+    "yahoo": {"url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC (and query2, %5ENDX)", "status": "HTTP 429 Too Many Requests; responses kept in scratch/ (not synced)"},
+    "stooq": {"url": "https://stooq.com/q/d/l/?s=%5EGSPC&d1=20261001&d2=20261211&i=d", "status": "JS browser-verification page; kept in scratch/ (not synced)"},
+    "fred": {"url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500 / NASDAQ100", "status": "timeout; no file"}
+  },
+  "monitoring_crosscheck": "monitoring/2026-11-11-close-check.md, 2026-11-12-close-check.md, 2026-11-16-close-check.md, 2026-11-17-close-check.md, 2026-11-20-preopen-check.md, 2026-11-27-preopen-check.md, 2026-11-30-close-check.md, 2026-12-01..2026-12-04 close-check, 2026-12-07..2026-12-09 close-check, 2026-12-11-preopen-urgent-scan.md",
+  "frozen_inputs": "11-24 panels/predictions copied from research-progress/2026-12-09-us-spillover-overnight-r3/inputs/ (identical sha256 to 2026-11-24-us-spillover-oos/results/)",
+  "paper": {
+    "citation": "Chen Y, Yu L, Gang J (2021). Half-day trading and spillovers. Frontiers of Business Research in China 15:1.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7887722/",
+    "pdf_attempts": ["https://link.springer.com/content/pdf/10.1186/s11782-021-00097-7.pdf (returned HTML)", "https://europepmc.org/articles/PMC7887722?pdf=render (HTTP 403)"],
+    "read_scope": "PMC HTML full text: abstract, start of introduction, linear model and BEKK notes, data and variables, linear results (Table 5), DCC mean equation (Table 6), robustness sub-periods, COVID-19 case, Stock Connect explanation, conclusions; not read word by word",
+    "local_copy": "scratch/papers/chen_pmc.html, chen_pmc.txt (not synced)"
+  },
+  "paper_considered_not_read": {
+    "citation": "Aye G, Balcilar M, Gupta R (2017). International stock return predictability: Is the role of U.S. time-varying? Empirica 44(1):121-146. Working paper EMU WP 15-07.",
+    "url": "http://repec.economics.emu.edu.tr/RePEc/emu/wpaper/15-07.pdf",
+    "status": "download failed (empty reply over http; TLS dh key too small over https); only abstract seen in search results, not counted as read"
+  }
+}

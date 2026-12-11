@@ -1,0 +1,22 @@
+{
+  "status": "executed; research-layer robustness only; not a formal adoption or rejection",
+  "started_at_shanghai": "2026-12-04T14:24:42+08:00",
+  "finished_at_shanghai": "2026-12-04T14:26:13+08:00",
+  "cutoff": "2026-11-10",
+  "timezone": "Asia/Shanghai",
+  "formal_model": "v1.2 unchanged",
+  "sigma_mix_weights": "unchanged (0.5, 0.5)",
+  "replication": {
+    "passed": true,
+    "clk_obs_passed": true,
+    "shift1_clock_passed": true,
+    "both_passed": true,
+    "notes": [],
+    "targets_source": "backtest/results/r3_calib_skill.csv and validation-2026-11-11.md"
+  },
+  "quasi_real_time": true,
+  "true_vintage": false,
+  "overlap_note": "h=20 origins are 5 sessions apart so 1M windows overlap; block bootstrap is used for this.",
+  "round2_warning": "16 untilted skills are not interchangeable with round-1 tilted point estimates. r4 Shanghai h=5 recession v11 skill is -1.33%, not -4.38%.",
+  "script_note": "First execution rebuilt v1.1 probabilities and passed replication, then failed on numpy int64 JSON encoding when writing highlights. The skill/bootstrap CSVs were already written. highlights.json and metadata.json were completed from those CSVs with a JSON encoder; probabilities were not recomputed. run_experiment.py was patched so a clean rerun would also serialize."
+}

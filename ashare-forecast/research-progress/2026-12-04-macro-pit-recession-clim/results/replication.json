@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "clk_obs_passed": true,
+  "shift1_clock_passed": true,
+  "both_passed": true,
+  "notes": [],
+  "targets_source": "backtest/results/r3_calib_skill.csv and validation-2026-11-11.md"
+}

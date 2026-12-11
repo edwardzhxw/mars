@@ -1,0 +1,30 @@
+{
+  "papers": [
+    {
+      "citation": "Rossi, B. (2021). Forecasting in the Presence of Instabilities: How We Know Whether Models Predict Well and How to Improve Them. Journal of Economic Literature 59(4), 1135-1190.",
+      "url": "https://crei.cat/wp-content/uploads/2022/03/FPI_-pub-1.pdf",
+      "doi": "https://doi.org/10.1257/jel.20201479",
+      "local_copy": "scratch/papers/rossi_jel2021.pdf (not synced)",
+      "read_scope": "Section 3.2 Relative Forecasting Ability (fluctuation test, pockets of predictability) and Technical Appendix Algorithms 7 (fluctuation test) and 8 (one-time reversal test), including footnote 89 on the Clark-West adjustment. Other sections only skimmed from the abstract; not a full read."
+    },
+    {
+      "citation": "Giacomini, R. and Rossi, B. (2010). Forecast Comparisons in Unstable Environments. Journal of Applied Econometrics 25(4), 595-620.",
+      "url": "https://econ.duke.edu/~brossi/GiacominiRossi08.pdf",
+      "status": "Original PDF not obtained this round (Duke host returned HTTP 500 via curl and 404 via httpFetch). Known only through Rossi (2021) Algorithm 7. Critical values taken from the public implementation grtest.m (Viselli), not checked against the original table."
+    }
+  ],
+  "critical_values_source": {
+    "file": "scratch/papers/viselli_grtest.m (not synced)",
+    "url": "https://github.com/andreaviselli/comparing-predictive-ability-very-short-instability/blob/main/grtest.m",
+    "two_sided_5pct": {"0.1": 3.393, "0.2": 3.179, "0.3": 3.012}
+  },
+  "data": {
+    "frozen_panels_and_predictions": "research-progress/2026-11-24-us-spillover-oos/results/ (copied into inputs/)",
+    "cn_sina": "data/sh_index_daily_sina.csv, data/hs300_daily_sina.csv (copied into inputs/)",
+    "us_yahoo_gspc": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=946684800&period2=1893456000&interval=1d",
+      "downloaded": "2026-12-09 Asia/Shanghai",
+      "identity": "S&P 500 (^GSPC)"
+    }
+  }
+}
